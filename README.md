@@ -32,6 +32,8 @@ rfqs.csv ────────► fill-probability logit + constant-elasticit
                          report.json ──► FastAPI ──► React dashboard
 ```
 
+A study guide covering the bond math, design decisions, tests and likely interview questions is in [`docs/explainer.html`](docs/explainer.html). Open it directly in a browser.
+
 ## Code map (`src/bondengine/`)
 
 | Module | Responsibility |
