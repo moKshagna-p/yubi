@@ -125,7 +125,8 @@ async def report_upload(securities: UploadFile = File(...), quotes: UploadFile =
                 body = await up.read()
                 if len(body) > 20_000_000:
                     raise HTTPException(413, f"{name} exceeds 20 MB")
-                (Path(d) / name).write_bytes(body)
+                if body:  # browsers send an empty part for an unused optional file input
+                    (Path(d) / name).write_bytes(body)
         try:
             return engine.finite(engine.run(Path(d)))
         except (KeyError, ValueError) as e:

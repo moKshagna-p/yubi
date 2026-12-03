@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/public-sans";
+
+@theme {
+  --color-paper: #eef1ef;
+  --color-sheet: #f8faf9;
+  --color-ink: #14304a;
+  --color-ink-soft: #3c5468;
+  --color-engrave: #2e6f66;
+  --color-engrave-light: #9cc3bb;
+  --color-seal: #a8322b;
+  --color-muted: #6b7c86;
+  --color-rule: #cfd8d6;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-sans: "Public Sans Variable", system-ui, sans-serif;
+}
+
+html { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+body { margin: 0; }
+:focus-visible { outline: 2px solid var(--color-engrave); outline-offset: 2px; }
+input, select { font: inherit; color: inherit; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.draw path.engraved { stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: draw 1.4s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }

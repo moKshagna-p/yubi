@@ -1,0 +1,154 @@
+import { useMemo, useState } from 'react'
+import { CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, Scatter, Tooltip, XAxis, YAxis } from 'recharts'
+import { api, fmt, years, type BondRow, type Report } from './api'
+
+export const RATING_COLOR: Record<string, string> = {
+  SOV: '#14304a', SDL: '#5b7fa3', AAA: '#2e6f66', 'AA+': '#6f9a5a', AA: '#a7862b', A: '#c0652f', BBB: '#a8322b',
+}
+const REASON: Record<string, string> = {
+  unknown_id: 'Security not in the term-sheet file', invalid_value: 'Missing, zero or negative price or size', stale: 'Older than one day',
+  future_timestamp: 'Timestamp after the valuation time', outlier: 'Yield far from the other quotes for this bond', crossed: 'Live bid above live ask',
+  no_yield: 'No yield reproduces this price', matured: 'Bond has matured', bad_side: 'Side is not bid, ask or trade',
+}
+
+type Col = { key: keyof BondRow; label: string; dp?: number; pct?: boolean }
+const COLS: Col[] = [
+  { key: 'id', label: 'Security' }, { key: 'rating', label: 'Rating' }, { key: 'maturity', label: 'Maturity' },
+  { key: 'clean', label: 'Clean', dp: 4 }, { key: 'ytm', label: 'Yield %', dp: 4, pct: true }, { key: 'ytw', label: 'Worst %', dp: 4, pct: true },
+  { key: 'modified', label: 'Mod. dur', dp: 3 }, { key: 'convexity', label: 'Convexity', dp: 2 }, { key: 'z_spread_bp', label: 'Z-spread bp', dp: 1 },
+  { key: 'n_quotes', label: 'Quotes', dp: 0 },
+]
+
+export function Market({ report, onReport }: { report: Report; onReport: (r: Report) => void }) {
+  const markets = [...new Set(report.bonds.map(b => b.market))].sort()
+  const [mk, setMk] = useState(markets.includes('IN') ? 'IN' : markets[0])
+  const [sort, setSort] = useState<{ key: keyof BondRow; asc: boolean }>({ key: 'maturity', asc: true })
+  const [uploadErr, setUploadErr] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+
+  const bonds = useMemo(() => report.bonds.filter(b => b.market === mk), [report, mk])
+  const sorted = useMemo(() => [...bonds].sort((a, b) => {
+    const x = a[sort.key] ?? -Infinity, y = b[sort.key] ?? -Infinity
+    return (x < y ? -1 : x > y ? 1 : 0) * (sort.asc ? 1 : -1)
+  }), [bonds, sort])
+  const curve = report.curves[mk]
+  const byRating = useMemo(() => {
+    const g: Record<string, { t: number; y: number; id: string }[]> = {}
+    for (const b of bonds) (g[b.rating] ??= []).push({ t: years(b.settlement, b.maturity), y: b.ytm * 100, id: b.id })
+    return g
+  }, [bonds])
+
+  async function upload(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setBusy(true); setUploadErr(null)
+    try { onReport(await api.upload(new FormData(e.currentTarget))) } catch (x) { setUploadErr((x as Error).message) } finally { setBusy(false) }
+  }
+
+  return (
+    <div className="grid gap-10">
+      <div className="flex flex-wrap items-baseline justify-between gap-4">
+        <p className="max-w-2xl text-ink-soft">
+          {report.quotes.accepted} of {report.quotes.total} quotes passed validation across {report.n_securities} securities, valued at {report.as_of.replace('T', ' ')}.
+          Each bond is priced at the median of its clean quotes; sovereign bonds fit the curve and everything else is measured as a spread over it.
+        </p>
+        <div role="tablist" aria-label="Market" className="flex gap-1">
+          {markets.map(m => (
+            <button key={m} role="tab" aria-selected={m === mk} onClick={() => setMk(m)}
+              className={`h-8 rounded-sm px-3 text-sm ${m === mk ? 'bg-ink text-sheet' : 'border border-rule hover:bg-rule/50'}`}>{{ IN: 'India', US: 'United States', UK: 'United Kingdom' }[m] ?? m}</button>
+          ))}
+        </div>
+      </div>
+
+      <section>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-display text-2xl font-semibold">Yield curve</h2>
+          <p className="text-sm text-muted">
+            {curve ? `Nelson-Siegel fit to ${curve.n_bonds} sovereign bonds, ${fmt(curve.rmse_bp, 2)} bp RMSE` : 'Fewer than four sovereign bonds: no curve fitted, spreads unavailable'}
+          </p>
+        </div>
+        <div className="mt-4 h-80">
+          <ResponsiveContainer>
+            <ComposedChart margin={{ top: 8, right: 16, bottom: 16, left: 0 }}>
+              <CartesianGrid stroke="var(--color-rule)" vertical={false} />
+              <XAxis type="number" dataKey="t" domain={[0, 'dataMax']} tickFormatter={v => `${v}y`} stroke="var(--color-muted)" fontSize={12} allowDuplicatedCategory={false} />
+              <YAxis type="number" domain={['auto', 'auto']} tickFormatter={v => `${v.toFixed(1)}%`} stroke="var(--color-muted)" fontSize={12} width={52} />
+              <Tooltip formatter={(v) => `${Number(v).toFixed(3)}%`} labelFormatter={v => `${Number(v).toFixed(2)} years`} contentStyle={{ background: 'var(--color-sheet)', border: '1px solid var(--color-rule)', borderRadius: 2 }} />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
+              {curve && <Line data={curve.points.map(p => ({ t: p.t, y: p.par * 100 }))} dataKey="y" name="Fitted par curve" stroke="var(--color-ink)" dot={false} strokeWidth={1.5} isAnimationActive={false} />}
+              {Object.entries(byRating).map(([r, pts]) => (
+                <Scatter key={r} data={pts} dataKey="y" name={r} fill={RATING_COLOR[r] ?? '#666'} isAnimationActive={false} />
+              ))}
+            </ComposedChart>
+          </ResponsiveContainer>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="font-display text-2xl font-semibold">Securities</h2>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[56rem] text-sm">
+            <thead className="text-left text-xs text-muted">
+              <tr>
+                {COLS.map(c => (
+                  <th key={c.key} className={`py-2 font-normal ${c.dp !== undefined ? 'text-right' : ''}`} aria-sort={sort.key === c.key ? (sort.asc ? 'ascending' : 'descending') : 'none'}>
+                    <button className="hover:text-ink" onClick={() => setSort(s => ({ key: c.key, asc: s.key === c.key ? !s.asc : true }))}>
+                      {c.label}{sort.key === c.key ? (sort.asc ? ' ▲' : ' ▼') : ''}
+                    </button>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {sorted.map(b => (
+                <tr key={b.id} className="border-t border-rule/70">
+                  {COLS.map(c => {
+                    const v = b[c.key]
+                    if (c.key === 'id') return (
+                      <td key={c.key} className="py-1.5">
+                        <div>{b.id}</div>
+                        <div className="text-xs text-muted">{b.issuer}{b.callable ? ', callable' : ''}{b.amortizing ? ', amortizing' : ''}{b.ex_coupon ? ', ex-coupon' : ''}</div>
+                      </td>)
+                    if (c.key === 'rating') return <td key={c.key}><span className="inline-block size-2 rounded-full mr-1.5" style={{ background: RATING_COLOR[b.rating] }} />{b.rating}</td>
+                    return <td key={c.key} className={c.dp !== undefined ? 'text-right' : ''}>{typeof v === 'number' ? fmt(c.pct ? v * 100 : v, c.dp) : v == null ? '–' : String(v)}</td>
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div className="grid gap-10 lg:grid-cols-2">
+        <section>
+          <h2 className="font-display text-2xl font-semibold">Rejected quotes</h2>
+          {report.quotes.rejected.length === 0 ? <p className="mt-2 text-ink-soft">Every quote passed validation.</p> : (
+            <ul className="mt-3 grid gap-2 text-sm">
+              {report.quotes.rejected.map((q, i) => (
+                <li key={i} className="border-l-2 border-seal pl-3">
+                  <div><span className="font-medium">{q.id}</span> <span className="text-muted">{q.side} at {q.clean ?? 'blank'}</span></div>
+                  <div className="text-seal">{REASON[q.reason] ?? q.reason}</div>
+                </li>
+              ))}
+            </ul>
+          )}
+          {report.security_errors.length > 0 && (
+            <ul className="mt-4 grid gap-1 text-sm text-seal">{report.security_errors.map(e => <li key={e.line}>Term sheet line {e.line} ({e.id}): {e.reason}</li>)}</ul>
+          )}
+        </section>
+        <section>
+          <h2 className="font-display text-2xl font-semibold">Value your own book</h2>
+          <p className="mt-2 text-sm text-ink-soft">Upload CSVs in the same layout as <code>data/sample</code>. The whole pipeline reruns on your data.</p>
+          <form onSubmit={upload} className="mt-4 grid gap-3 text-sm">
+            {[['securities', 'Term sheets', true], ['quotes', 'Quotes', true], ['rfqs', 'RFQ history (optional)', false]].map(([n, l, req]) => (
+              <label key={n as string} className="grid gap-1"><span className="text-ink-soft">{l}</span>
+                <input type="file" name={n as string} accept=".csv" required={req as boolean} className="text-sm file:mr-3 file:h-8 file:rounded-sm file:border file:border-rule file:bg-sheet file:px-3" />
+              </label>
+            ))}
+            <button disabled={busy} className="mt-1 h-9 w-fit rounded-sm bg-ink px-4 text-sheet disabled:opacity-50">{busy ? 'Valuing…' : 'Value book'}</button>
+            {uploadErr && <p role="alert" className="text-seal">{uploadErr}</p>}
+          </form>
+        </section>
+      </div>
+    </div>
+  )
+}
