@@ -1,0 +1,20 @@
+# Indian bond-market floating holidays (NSE/RBI). Fixed-date national holidays
+# (Jan 26, May 1, Aug 15, Oct 2, Dec 25), Apr 14 and Good Friday are rule-based in calendars.py.
+# Source: NSE trading-holiday circulars. 2026 list is best-effort; verify against the published circular.
+2025-02-26  # Mahashivratri
+2025-03-14  # Holi
+2025-03-31  # Id-ul-Fitr
+2025-04-10  # Mahavir Jayanti
+2025-08-27  # Ganesh Chaturthi
+2025-10-21  # Diwali Laxmi Pujan
+2025-10-22  # Balipratipada
+2025-11-05  # Guru Nanak Jayanti
+2026-03-03  # Holi
+2026-03-26  # Ram Navami
+2026-03-31  # Mahavir Jayanti
+2026-05-28  # Bakri Id
+2026-06-26  # Muharram
+2026-09-14  # Ganesh Chaturthi
+2026-10-20  # Dussehra
+2026-11-10  # Diwali Balipratipada
+2026-11-24  # Guru Nanak Jayanti
