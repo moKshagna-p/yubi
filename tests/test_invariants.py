@@ -9,7 +9,7 @@ from hypothesis import assume, given, settings, strategies as st
 from bondengine.bond import Bond
 from bondengine.calendars import BDC, is_business_day
 from bondengine.daycount import DayCount, add_months
-from bondengine.pricing import Batch, analyze, dirty_price, settlement_amount, solve_yield
+from bondengine.pricing import Batch, analyze, bill_price, bill_yield, dirty_price, settlement_amount, solve_yield
 
 CALS = ["IN", "US", "WKND"]
 
@@ -163,3 +163,10 @@ def test_rejects_unreachable_price_and_bad_settlement():
         analyze(b, date(2026, 1, 1), clean=-5)
     with pytest.raises(ValueError, match="settlement"):
         analyze(b, date(2036, 1, 1), yield_=0.07)
+
+
+def test_tbill_364_day_basis():
+    # 91-day Indian T-bill at 6.50%: P = 100 / (1 + 0.065 * 91 / 364) = 100 / 1.01625
+    s, m = date(2026, 12, 4), date(2027, 3, 5)
+    assert bill_price(0.065, s, m) == pytest.approx(100 / 1.01625, abs=1e-12)
+    assert bill_yield(bill_price(0.065, s, m), s, m) == pytest.approx(0.065, abs=1e-14)

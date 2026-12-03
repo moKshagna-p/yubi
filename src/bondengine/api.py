@@ -140,10 +140,5 @@ def run_benchmark(n: int = 20_000) -> dict:
     return engine.finite(bench.run(n, ql_sample=min(n, 1000)))
 
 
-@app.get("/api/health")
-def health() -> dict:
-    return {"ok": True}
-
-
 if WEB.exists():
     app.mount("/", StaticFiles(directory=WEB, html=True), name="web")

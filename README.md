@@ -1,6 +1,6 @@
 # Yubi Bond Desk: high-precision bond pricing engine
 
-Problem 1: deterministic, high-throughput bond pricing with full term-sheet conventions, day counts, cash-flow schedules and price elasticity of demand. Every price is checked against QuantLib on every test run.
+Problem 1: deterministic, high-throughput bond pricing with full term-sheet conventions, day counts, cash-flow schedules and price elasticity of demand. Each test run checks prices against QuantLib on 1,500 random bonds.
 
 ## Run it
 
@@ -8,7 +8,7 @@ Problem 1: deterministic, high-throughput bond pricing with full term-sheet conv
 make run
 ```
 
-This builds the pinned container, prices the sample market end to end (validation, pricing, curve fit, spreads, demand), benchmarks 100,000 bonds against QuantLib, prints the report, and then serves the dashboard at **http://localhost:8000**. The end-to-end run takes about 25 s after the build.
+This builds the pinned container, prices the sample market end to end (validation, pricing, curve fit, spreads, demand), benchmarks 100,000 bonds against QuantLib, prints the report, and then serves the dashboard at http://localhost:8000. The end-to-end run takes about 25 s after the build.
 
 | Command | What it does |
 |---|---|
@@ -48,7 +48,7 @@ rfqs.csv ────────► fill-probability logit + constant-elasticit
 | `api.py` | FastAPI: `/api/price`, `/api/report` (GET sample, POST upload), `/api/benchmark`, `/api/meta` |
 | `sample.py` | Seeded synthetic market with injected anomalies and known ground truth |
 
-`web/` is the dashboard (Vite, React, TypeScript, Tailwind, Recharts).
+`web/` is the dashboard (Vite, React, TypeScript, Tailwind, Recharts). It uses no component library: native selects, date inputs and popovers (term definitions, anchored with CSS anchor positioning), plus a small WAI-ARIA tabs component.
 
 ## Conventions
 
@@ -74,6 +74,6 @@ Upload your own files on the Market valuation tab, or `POST /api/report` with mu
 ## Tests (`tests/`)
 
 - `test_quantlib_parity.py`: 3,000 random day-count cases and 1,500 random bonds (all day counts, frequencies, stubs, ex-coupon) match QuantLib to 1e-9 on price, 1e-10 on accrued, plus duration and convexity; amortising bonds; US calendar 2000–2050.
-- `test_invariants.py`: property tests for the yield ⇄ price round trip, monotonicity and convexity, analytic versus finite-difference risk, schedule shape, par at coupon dates, bit-identical batch versus scalar, ex-coupon, amortisation, yield to worst, exact settlement decimals, rejection of invalid input.
+- `test_invariants.py`: property tests for the yield ⇄ price round trip, monotonicity and convexity, analytic versus finite-difference risk, schedule shape, par at coupon dates, bit-identical batch versus scalar, ex-coupon, amortisation, yield to worst, exact settlement decimals, rejection of invalid input, T-bill pricing on a 364-day basis.
 - `test_pipeline.py`: out-of-sample seeds. Quote hygiene precision and recall, curve and spread recovery against ground truth, elasticity confidence-interval coverage across 40 markets, determinism.
 - `test_api.py`: HTTP validation (422s with reasons), round trip, upload.

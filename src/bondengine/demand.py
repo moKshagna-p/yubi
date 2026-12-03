@@ -1,6 +1,6 @@
 """Price elasticity of demand, estimated from RFQ (request-for-quote) history.
 
-Two complementary models, both closed-form or Newton (deterministic, no RNG):
+Two models, both fitted deterministically (closed form or Newton, no random numbers):
 
 1. Constant-elasticity demand on filled RFQs
        ln(Q_filled / Q_requested) = a + eps * ln(P_quote / P_fair) + u

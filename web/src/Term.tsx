@@ -3,7 +3,7 @@ import { useId, type ReactNode } from 'react'
 // Plain-language definitions, matched to how the engine computes each number.
 const GLOSSARY = {
   'Clean price': 'Quoted price per 100 face, without accrued interest. Bonds trade on clean price so the quote does not jump on coupon dates.',
-  'Dirty price': 'Clean price plus accrued interest: what the buyer actually pays per 100 face. It equals the present value of the remaining cash flows.',
+  'Dirty price': 'Clean price plus accrued interest: what the buyer pays per 100 face. It equals the present value of the remaining cash flows.',
   'Accrued interest': 'Coupon earned by the seller since the last coupon date, measured with the bond\'s day count. Negative when the bond trades ex-coupon.',
   'Yield to maturity': 'The single rate, compounded once per coupon period, that discounts every remaining cash flow to the dirty price.',
   'Yield to worst': 'The lowest yield over maturity and every call date. Issuers call when it suits them, so this is the yield a buyer can count on.',

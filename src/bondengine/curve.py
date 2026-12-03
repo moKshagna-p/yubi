@@ -1,4 +1,4 @@
-"""Nelson-Siegel zero curve fitted to bond prices, Z-spreads and rich/cheap.
+"""Nelson-Siegel zero curve fitted to bond prices, and Z-spreads over it.
 
 z(t) = b0 + b1 * L1(t/tau) + b2 * L2(t/tau),  L1(x) = (1-e^-x)/x,  L2 = L1 - e^-x
 Bond model dirty price = sum CF * exp(-z(t) t)   (continuous compounding, ACT/365F t).

@@ -30,7 +30,7 @@ export function Demand({ demand }: { demand: NonNullable<Report['demand']> }) {
                 <XAxis dataKey="m" type="number" tickFormatter={v => `${v} bp`} stroke="var(--color-muted)" fontSize={12} />
                 <YAxis yAxisId="f" tickFormatter={v => `${v}%`} stroke="var(--color-muted)" fontSize={12} width={48} />
                 <YAxis yAxisId="p" orientation="right" stroke="var(--color-muted)" fontSize={12} width={40} />
-                <Tooltip labelFormatter={v => `Markup ${v} bp`} formatter={(v, n) => [n === 'fill' ? `${Number(v).toFixed(1)}%` : `${Number(v).toFixed(2)} bp`, n === 'fill' ? 'Fill probability' : 'Expected earn per RFQ']}
+                <Tooltip labelFormatter={v => `Markup ${v} bp`} formatter={(v, n) => [n === 'fill' ? `${Number(v).toFixed(1)}%` : `${Number(v).toFixed(2)} bp`, n === 'fill' ? 'Fill probability' : 'Expected earnings per RFQ']}
                   contentStyle={{ background: 'var(--color-sheet)', border: '1px solid var(--color-rule)', borderRadius: 2 }} />
                 <Line yAxisId="f" dataKey="fill" stroke="var(--color-ink)" dot={false} strokeWidth={1.5} isAnimationActive={false} />
                 <Line yAxisId="p" dataKey="pnl" stroke="var(--color-engrave)" dot={false} strokeWidth={2} isAnimationActive={false} />
@@ -48,7 +48,7 @@ export function Demand({ demand }: { demand: NonNullable<Report['demand']> }) {
           </label>
           <dl className="grid gap-3">
             <div><dt className="text-xs text-muted"><Term name="Fill probability" /></dt><dd className="font-display text-3xl">{fmt(pr(markup) * 100, 1)}%</dd></div>
-            <div><dt className="text-xs text-muted">Expected earn per request</dt><dd className="font-display text-3xl">{fmt(markup * pr(markup), 2)} bp</dd></div>
+            <div><dt className="text-xs text-muted">Expected earnings per request</dt><dd className="font-display text-3xl">{fmt(markup * pr(markup), 2)} bp</dd></div>
             <div className="border-t border-rule pt-3"><dt className="text-xs text-muted">Best markup</dt>
               <dd className="text-lg">{fmt(ff.optimal_markup_bp, 1)} bp, fills {fmt(ff.fill_prob_at_optimum * 100, 0)}%, earns {fmt(best, 2)} bp</dd></div>
             <div><dt className="text-xs text-muted">Sensitivity per bp of markup</dt><dd className="text-lg">{fmt(ff.b, 4)} <Term name="Log-odds">log-odds</Term> (±{fmt(1.96 * ff.stderr_b, 4)})</dd></div>
@@ -63,7 +63,7 @@ export function Demand({ demand }: { demand: NonNullable<Report['demand']> }) {
           <span className="text-ink-soft">(95% interval {fmt(-ce.ci95[1], 1)}% to {fmt(-ce.ci95[0], 1)}%, {ce.n} filled trades, R² {fmt(ce.r2, 2)}).</span>
         </p>
         <p className="mt-3 text-ink-soft">
-          Institutional bond demand is extremely price-elastic: the bond is a near-perfect substitute for the same issuer's other lines.
+          An elasticity this far above 1 means a small markup loses a large share of the size.
           {ce.optimal_markup_pct != null && <> With this elasticity the profit-maximising markup on size alone is {fmt(ce.optimal_markup_pct * 100, 1)} bp (the Lerner rule, P/c = ε/(1+ε)).</>}
         </p>
       </section>

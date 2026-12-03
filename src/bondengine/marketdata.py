@@ -1,5 +1,5 @@
 """CSV market data: term sheets, quotes, RFQs. Every row is validated at the
-boundary; bad quotes are rejected with a reason instead of poisoning the curve."""
+boundary; bad quotes are rejected with a reason so they never reach the curve fit."""
 from __future__ import annotations
 
 import csv
@@ -96,7 +96,7 @@ def _num(s: str) -> float:
 def clean_quotes(quotes: list[Quote], secs: dict[str, Security], as_of: datetime, settle: dict[str, date],
                  max_age: timedelta = timedelta(days=1), mad_k: float = 6.0) -> tuple[list[Quote], list[dict]]:
     """Reject: unknown id, bad side, non-finite/non-positive values, stale, matured,
-    unsolvable yield, crossed markets, and per-bond robust yield outliers (fat fingers)."""
+    unsolvable yield, crossed markets, and yield outliers by median absolute deviation per bond (fat fingers)."""
     ok, rejected = [], []
 
     def reject(q: Quote, why: str) -> None:
@@ -152,5 +152,4 @@ def load_rfqs(path: Path) -> dict[str, np.ndarray]:
         rows = list(csv.DictReader(f))
     cols = ("quote_price", "fair_price", "qty_requested", "qty_filled")
     data = {c: np.array([_num(r[c]) for r in rows]) for c in cols}
-    data["id"] = np.array([r["id"] for r in rows])
     return data

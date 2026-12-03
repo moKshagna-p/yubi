@@ -28,7 +28,7 @@ export default function App() {
       <header className="flex flex-wrap items-end justify-between gap-6 border-b border-ink py-6">
         <div>
           <h1 className="font-display text-3xl font-bold tracking-tight">Yubi Bond Desk</h1>
-          <p className="text-sm text-ink-soft">Deterministic fixed-income pricing, checked against QuantLib on every build.</p>
+          <p className="text-sm text-ink-soft">Deterministic fixed-income pricing, tested against QuantLib.</p>
         </div>
         <Tabs prefix="main" label="Sections" tabs={TABS} value={tab} onChange={setTab} className="flex flex-wrap gap-x-6 gap-y-2"
           tabClass={on => `border-b-2 pb-1 text-sm ${on ? 'border-ink font-semibold' : 'border-transparent text-ink-soft hover:text-ink'}`} />

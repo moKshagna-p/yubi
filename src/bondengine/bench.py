@@ -72,7 +72,7 @@ def run(n: int = 100_000, ql_sample: int = 2_000) -> dict:
 
     out = {
         "env": {"python": platform.python_version(), "numpy": np.__version__, "machine": platform.machine(),
-                "processor": platform.processor() or platform.machine(), "cpus": os.cpu_count(), "threads": 1},
+                "cpus": os.cpu_count(), "threads": 1},
         "n_bonds": n, "chunk": CHUNK,
         "cashflow_build_us_per_bond": t_build / n * 1e6,
         "price_from_yield_bonds_per_sec": n / t_price,
