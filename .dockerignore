@@ -1,0 +1,8 @@
+.venv
+.git
+**/__pycache__
+.pytest_cache
+.hypothesis
+out
+web/node_modules
+web/dist
