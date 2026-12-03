@@ -74,22 +74,21 @@ def _act_act_isda(d1: date, d2: date) -> float:
     return yf
 
 
-def icma_periods(d1: date, d2: date, ref_end: date, freq: int, eom: bool, dc: DayCount = DayCount.ACT_ACT_ICMA) -> float:
+def icma_periods(d1: date, d2: date, anchor: date, k_end: int, freq: int, eom: bool, dc: DayCount = DayCount.ACT_ACT_ICMA) -> float:
     """Number of (possibly fractional) coupon periods in [d1, d2].
 
-    Notional regular periods are generated backward from ``ref_end`` (the coupon
-    date closing the period that contains d2); each overlap contributes
-    overlap/period_length, measured in the convention's day count. Handles
-    regular periods, partial periods (accrual, discount exponents) and short or
-    long front stubs uniformly.
+    Notional regular periods lie on the grid rolled back from ``anchor``
+    (maturity): period j ends at anchor - (k_end + j) * 12/freq months, so
+    end-of-month clamping never drifts. Each overlap contributes
+    overlap / period_length. Handles regular, partial and short/long stub periods.
     """
     if d1 >= d2:
         return 0.0
     step = 12 // freq
-    total, k = 0.0, 0
-    end = ref_end
+    total, k = 0.0, k_end
+    end = add_months(anchor, -step * k, eom)
     while end > d1:
-        start = add_months(ref_end, -step * (k + 1), eom)
+        start = add_months(anchor, -step * (k + 1), eom)
         a, b = max(start, d1), min(end, d2)
         if b > a:
             total += _days(dc, a, b) / _days(dc, start, end)
@@ -115,5 +114,5 @@ def year_fraction(dc: DayCount, d1: date, d2: date, ref_end: date | None = None,
     if dc is DayCount.ACT_ACT_ICMA:
         if ref_end is None or not freq:
             raise ValueError("ACT/ACT ICMA needs ref_end and freq")
-        return icma_periods(d1, d2, ref_end, freq, eom) / freq
+        return icma_periods(d1, d2, ref_end, 0, freq, eom) / freq
     return days_30_360(dc, d1, d2) / 360

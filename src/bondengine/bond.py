@@ -31,6 +31,7 @@ class Period:
     pay: date          # adjusted payment date
     regular: bool
     notional: float    # outstanding during the period, per 100 original face
+    k: int             # end date = maturity rolled back k periods
 
 
 @dataclass(frozen=True)
@@ -99,9 +100,11 @@ class Bond:
     def periods(self) -> tuple[Period, ...]:
         amort = dict(self.amortization)
         out, start, notional = [], self.issue, 100.0
-        for end in self.coupon_dates:
-            regular = add_months(end, -self.step, self._eom) == start
-            out.append(Period(start, end, adjust(self.calendar, end, self.bdc), regular, notional))
+        n = len(self.coupon_dates)
+        for i, end in enumerate(self.coupon_dates):
+            k = n - 1 - i
+            regular = add_months(self.maturity, -self.step * (k + 1), self._eom) == start
+            out.append(Period(start, end, adjust(self.calendar, end, self.bdc), regular, notional, k))
             notional -= amort.get(end, 0.0)
             start = end
         return tuple(out)
@@ -111,7 +114,7 @@ class Bond:
         if self.day_count is DayCount.ACT_ACT_ICMA:
             if p.regular:
                 return (d2 - d1).days / (p.end - p.start).days / self.freq
-            return icma_periods(d1, d2, p.end, self.freq, self._eom) / self.freq
+            return icma_periods(d1, d2, self.maturity, p.k, self.freq, self._eom) / self.freq
         return year_fraction(self.day_count, d1, d2)
 
     def coupon_amount(self, p: Period) -> float:

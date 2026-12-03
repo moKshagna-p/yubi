@@ -90,3 +90,40 @@ def test_price_risk_parity(b, frac, y):
     assert abs(ours.modified - ql.BondFunctions.duration(q, rate, ql.Duration.Modified, qs)) < 1e-9
     assert abs(ours.macaulay - ql.BondFunctions.duration(q, rate, ql.Duration.Macaulay, qs)) < 1e-9
     assert abs(ours.convexity - ql.BondFunctions.convexity(q, rate, qs)) < 1e-7 * max(1, ours.convexity)
+
+
+@settings(max_examples=300, deadline=None)
+@given(b=bonds(), frac=st.floats(0.0, 0.999), y=st.floats(0.0, 0.25), cuts=st.lists(st.floats(1, 20), max_size=4))
+def test_amortizing_parity(b, frac, y, cuts):
+    dates_ = [p.end for p in b.periods[:-1]]
+    am = tuple(zip(dates_[-len(cuts):], cuts)) if cuts and len(dates_) >= len(cuts) else ()
+    assume(am and b.ex_days == 0)
+    b = Bond(b.issue, b.maturity, b.coupon, b.freq, b.day_count, calendar="NULL", bdc=BDC.UNADJUSTED,
+             first_coupon=b.first_coupon, settle_days=0, amortization=am)
+    settle = b.issue + timedelta(days=int(frac * (b.maturity - b.issue).days))
+    assume(settle < b.maturity)
+    sched = ql.Schedule(qd(b.issue), qd(b.maturity), ql.Period(QL_FREQ[b.freq]), ql.NullCalendar(), ql.Unadjusted, ql.Unadjusted,
+                        ql.DateGeneration.Backward, False, qd(b.first_coupon) if b.first_coupon else ql.Date())
+    q = ql.AmortizingFixedRateBond(0, [p.notional for p in b.periods], sched, [b.coupon], QL_DC[b.day_count], ql.Unadjusted, qd(b.issue))
+    qs = qd(settle)
+    ql.Settings.instance().evaluationDate = qs
+    dc, f = QL_DC[b.day_count], QL_FREQ[b.freq]
+    ours = analyze(b, settle, yield_=y)
+    assert abs(ours.clean - ql.BondFunctions.cleanPrice(q, y, dc, ql.Compounded, f, qs)) < 1e-9
+    assert abs(ours.accrued - ql.BondFunctions.accruedAmount(q, qs)) < 1e-10
+
+
+# QuantLib's GovernmentBond calendar also closes on one-off days (presidential
+# funerals, 9/11, Hurricane Sandy); those are not rule-derivable and are excluded.
+QL_AD_HOC = {date(2001, 9, 11), date(2001, 9, 12), date(2004, 6, 11), date(2007, 1, 2), date(2012, 10, 30), date(2018, 12, 5), date(2025, 1, 9)}
+
+
+def test_us_calendar_matches_quantlib():
+    from bondengine.calendars import is_business_day
+    qcal = ql.UnitedStates(ql.UnitedStates.GovernmentBond)
+    d, diffs = date(2000, 1, 1), []
+    while d < date(2050, 1, 1):
+        if d not in QL_AD_HOC and is_business_day("US", d) != qcal.isBusinessDay(qd(d)):
+            diffs.append(d)
+        d += timedelta(days=1)
+    assert diffs == []

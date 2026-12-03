@@ -52,15 +52,19 @@ def _us_holidays(y: int) -> frozenset[date]:
     h = {
         _nth_weekday(y, 1, 0, 3),   # MLK
         _nth_weekday(y, 2, 0, 3),   # Presidents
-        easter(y) - timedelta(days=2),  # Good Friday
         _nth_weekday(y, 5, 0, -1),  # Memorial
         _observed(date(y, 7, 4)),
         _nth_weekday(y, 9, 0, 1),   # Labor
         _nth_weekday(y, 10, 0, 2),  # Columbus
-        _observed(date(y, 11, 11)),
         _nth_weekday(y, 11, 3, 4),  # Thanksgiving
         _observed(date(y, 12, 25)),
     }
+    gf = easter(y) - timedelta(days=2)
+    if not (gf.month == 4 and gf.day <= 7):  # SIFMA: early close only when it is jobs-report Friday
+        h.add(gf)
+    vet = date(y, 11, 11)
+    if vet.weekday() != 5:  # Veterans Day: Sunday -> Monday, Saturday not moved
+        h.add(_observed(vet))
     ny = date(y, 1, 1)
     if ny.weekday() != 5:  # SIFMA: Sat New Year is not moved to Fri Dec 31
         h.add(_observed(ny))
