@@ -175,3 +175,15 @@ class Flows:
     accrued: float         # per 100 outstanding; negative when trading ex-coupon
     freq: int
 
+
+
+# Market convention presets. Values a term sheet does not override come from here.
+PRESETS: dict[str, dict] = {
+    "IN_GSEC": dict(freq=2, day_count=DayCount.THIRTY_360_BB, calendar="IN", bdc=BDC.FOLLOWING, settle_days=1),
+    "IN_SDL": dict(freq=2, day_count=DayCount.THIRTY_360_BB, calendar="IN", bdc=BDC.FOLLOWING, settle_days=1),
+    "IN_CORP": dict(freq=1, day_count=DayCount.ACT_ACT_ICMA, calendar="IN", bdc=BDC.FOLLOWING, settle_days=1),
+    "US_TSY": dict(freq=2, day_count=DayCount.ACT_ACT_ICMA, calendar="US", bdc=BDC.FOLLOWING, settle_days=1, eom=True),
+    "US_CORP": dict(freq=2, day_count=DayCount.THIRTY_360_US, calendar="US", bdc=BDC.FOLLOWING, settle_days=1, eom=True),
+    "EUROBOND": dict(freq=1, day_count=DayCount.THIRTY_E_360, calendar="WKND", bdc=BDC.FOLLOWING, settle_days=2),
+    "UK_GILT": dict(freq=2, day_count=DayCount.ACT_ACT_ICMA, calendar="WKND", bdc=BDC.FOLLOWING, settle_days=1, ex_days=7),
+}
