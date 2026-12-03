@@ -1,15 +1,16 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { fmt, type Report } from './api'
+import { Term } from './Term'
 
 export function Demand({ demand }: { demand: NonNullable<Report['demand']> }) {
   const ff = demand.fill_probability, ce = demand.constant_elasticity
   const [markup, setMarkup] = useState(Math.round(ff.optimal_markup_bp))
   const pr = (m: number) => 1 / (1 + Math.exp(-(ff.a + ff.b * m)))
-  const data = useMemo(() => Array.from({ length: 121 }, (_, i) => {
+  const data = Array.from({ length: 121 }, (_, i) => {
     const m = i * 0.5
     return { m, fill: pr(m) * 100, pnl: m * pr(m) }
-  }), [ff.a, ff.b])
+  })
   const best = ff.optimal_markup_bp * ff.fill_prob_at_optimum
 
   return (
@@ -46,11 +47,11 @@ export function Demand({ demand }: { demand: NonNullable<Report['demand']> }) {
             <input type="range" min={0} max={60} value={markup} onChange={e => setMarkup(Number(e.target.value))} className="accent-[var(--color-ink)]" />
           </label>
           <dl className="grid gap-3">
-            <div><dt className="text-xs text-muted">Fill probability</dt><dd className="font-display text-3xl">{fmt(pr(markup) * 100, 1)}%</dd></div>
+            <div><dt className="text-xs text-muted"><Term name="Fill probability" /></dt><dd className="font-display text-3xl">{fmt(pr(markup) * 100, 1)}%</dd></div>
             <div><dt className="text-xs text-muted">Expected earn per request</dt><dd className="font-display text-3xl">{fmt(markup * pr(markup), 2)} bp</dd></div>
             <div className="border-t border-rule pt-3"><dt className="text-xs text-muted">Best markup</dt>
               <dd className="text-lg">{fmt(ff.optimal_markup_bp, 1)} bp, fills {fmt(ff.fill_prob_at_optimum * 100, 0)}%, earns {fmt(best, 2)} bp</dd></div>
-            <div><dt className="text-xs text-muted">Sensitivity per bp of markup</dt><dd className="text-lg">{fmt(ff.b, 4)} log-odds (±{fmt(1.96 * ff.stderr_b, 4)})</dd></div>
+            <div><dt className="text-xs text-muted">Sensitivity per bp of markup</dt><dd className="text-lg">{fmt(ff.b, 4)} <Term name="Log-odds">log-odds</Term> (±{fmt(1.96 * ff.stderr_b, 4)})</dd></div>
           </dl>
         </div>
       </section>
@@ -58,7 +59,7 @@ export function Demand({ demand }: { demand: NonNullable<Report['demand']> }) {
       <section className="max-w-3xl">
         <h2 className="font-display text-2xl font-semibold">How much clients buy</h2>
         <p className="mt-3 text-lg">
-          A 1% rise in price over fair value cuts the filled size by <strong>{fmt(-ce.epsilon, 1)}%</strong>{' '}
+          A 1% rise in price over fair value cuts the <Term name="Demand elasticity">filled size</Term> by <strong>{fmt(-ce.epsilon, 1)}%</strong>{' '}
           <span className="text-ink-soft">(95% interval {fmt(-ce.ci95[1], 1)}% to {fmt(-ce.ci95[0], 1)}%, {ce.n} filled trades, R² {fmt(ce.r2, 2)}).</span>
         </p>
         <p className="mt-3 text-ink-soft">

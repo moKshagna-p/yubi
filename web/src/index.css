@@ -23,3 +23,9 @@ input, select { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 .draw path.engraved { stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: draw 1.4s ease-out forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Term definitions: native popover, anchored to the term where CSS anchor positioning exists, centred otherwise. */
+.tip { width: max-content; max-width: 20rem; white-space: normal; padding: 0.5rem 0.75rem; border: 1px solid var(--color-rule); border-radius: 2px; background: var(--color-sheet); color: var(--color-ink); font-size: 0.8125rem; line-height: 1.45; font-weight: 400; text-align: left; box-shadow: 0 4px 16px rgb(20 48 74 / 0.12); }
+@supports (position-area: top) {
+  .tip { inset: auto; margin: 6px 0; position-area: top; position-try-fallbacks: flip-block; }
+}

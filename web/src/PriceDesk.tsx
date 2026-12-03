@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { api, fmt, type PriceResult, type TermSheet } from './api'
 import { Engraved } from './Engraved'
+import { Term, type TermName } from './Term'
 
 type Example = TermSheet & { label: string; yield_pct: number }
 
@@ -32,7 +33,7 @@ function Field({ label, children, hint }: { label: string; children: React.React
     </label>
   )
 }
-const input = 'h-9 rounded-sm border border-rule bg-sheet px-2.5 outline-none focus:border-engrave'
+const input = 'h-9 w-full min-w-0 rounded-sm border border-rule bg-sheet px-2.5 outline-none focus:border-engrave'
 
 export function PriceDesk() {
   const [ts, setTs] = useState<TermSheet>(EXAMPLES.IN_GSEC)
@@ -125,37 +126,37 @@ export function PriceDesk() {
           <div className={err ? 'opacity-40' : ''}>
             <div className="flex flex-wrap items-end gap-x-12 gap-y-4">
               <div>
-                <div className="text-sm text-ink-soft">Clean price</div>
+                <div className="text-sm text-ink-soft"><Term name="Clean price" /></div>
                 <div className="font-display text-6xl font-semibold leading-none tracking-tight sm:text-7xl">{fmt(res.clean)}</div>
               </div>
               <div>
-                <div className="text-sm text-ink-soft">Yield to maturity</div>
+                <div className="text-sm text-ink-soft"><Term name="Yield to maturity" /></div>
                 <div className="font-display text-4xl font-medium leading-none">{fmt(res.yield_pct)}%</div>
               </div>
               {Object.keys(res.yield_to_call).length > 0 && (
                 <div>
-                  <div className="text-sm text-ink-soft">Yield to worst</div>
+                  <div className="text-sm text-ink-soft"><Term name="Yield to worst" /></div>
                   <div className="font-display text-4xl font-medium leading-none text-engrave">{fmt(res.ytw_pct)}%</div>
                 </div>
               )}
             </div>
             <p className="mt-3 text-sm text-ink-soft">
               Settles {new Date(res.settlement).toDateString().slice(4)}.
-              {res.ex_coupon && <span className="text-seal"> Trading ex-coupon: the next coupon stays with the seller.</span>}
-              {stub && <span> First period is an odd coupon from {res.schedule[0].start} to {res.schedule[0].end}.</span>}
+              {res.ex_coupon && <span className="text-seal"> Trading <Term name="Ex-coupon">ex-coupon</Term>: the next coupon stays with the seller.</span>}
+              {stub && <span> First period is an <Term name="Odd period">odd coupon</Term> from {res.schedule[0].start} to {res.schedule[0].end}.</span>}
             </p>
 
             <div className="mt-6"><Engraved points={res.price_yield} current={{ yield_pct: res.yield_pct, clean: res.clean }} /></div>
 
             <dl className="mt-6 grid grid-cols-2 gap-x-8 gap-y-4 border-t border-rule pt-5 sm:grid-cols-4">
-              {[
+              {([
                 ['Accrued interest', fmt(res.accrued, 6)], ['Dirty price', fmt(res.dirty, 6)],
                 ['Modified duration', `${fmt(res.modified, 4)} y`], ['Macaulay duration', `${fmt(res.macaulay, 4)} y`],
-                ['Convexity', fmt(res.convexity, 3)], ['DV01 per 100', fmt(res.dv01, 6)],
+                ['Convexity', fmt(res.convexity, 3)], ['DV01', fmt(res.dv01, 6), 'DV01 per 100'],
                 ['Price elasticity to yield', fmt(res.yield_elasticity, 4)],
-                ...Object.entries(res.yield_to_call).map(([d, y]) => [`Yield to call ${d}`, `${fmt(y)}%`]),
-              ].map(([k, v]) => (
-                <div key={k}><dt className="text-xs text-muted">{k}</dt><dd className="mt-0.5 text-lg">{v}</dd></div>
+                ...Object.entries(res.yield_to_call).map(([d, y]) => ['Yield to call', `${fmt(y)}%`, `Yield to call ${d}`]),
+              ] as [TermName, string, string?][]).map(([k, v, label]) => (
+                <div key={label ?? k}><dt className="text-xs text-muted"><Term name={k}>{label ?? k}</Term></dt><dd className="mt-0.5 text-lg">{v}</dd></div>
               ))}
             </dl>
 

@@ -4,6 +4,7 @@ import { Demand } from './Demand'
 import { Market } from './Market'
 import { Performance } from './Performance'
 import { PriceDesk } from './PriceDesk'
+import { panelProps, Tabs } from './Tabs'
 
 const TABS = [
   { id: 'price', label: 'Price a bond' },
@@ -29,21 +30,17 @@ export default function App() {
           <h1 className="font-display text-3xl font-bold tracking-tight">Yubi Bond Desk</h1>
           <p className="text-sm text-ink-soft">Deterministic fixed-income pricing, checked against QuantLib on every build.</p>
         </div>
-        <nav role="tablist" aria-label="Sections" className="flex flex-wrap gap-x-6 gap-y-2">
-          {TABS.map(t => (
-            <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
-              className={`border-b-2 pb-1 text-sm ${tab === t.id ? 'border-ink font-semibold' : 'border-transparent text-ink-soft hover:text-ink'}`}>{t.label}</button>
-          ))}
-        </nav>
+        <Tabs prefix="main" label="Sections" tabs={TABS} value={tab} onChange={setTab} className="flex flex-wrap gap-x-6 gap-y-2"
+          tabClass={on => `border-b-2 pb-1 text-sm ${on ? 'border-ink font-semibold' : 'border-transparent text-ink-soft hover:text-ink'}`} />
       </header>
-      <main className="pt-8">
+      <main className="pt-8"><div role="tabpanel" {...panelProps('main', tab)}>
         {tab === 'price' && <PriceDesk />}
         {needsReport && err && <p role="alert" className="text-seal">Could not load the market report: {err}</p>}
         {needsReport && !report && !err && <p className="text-ink-soft">Valuing the sample market…</p>}
         {tab === 'market' && report && <Market report={report} onReport={setReport} />}
         {tab === 'demand' && report && (report.demand ? <Demand demand={report.demand} /> : <p className="text-ink-soft">This book has no RFQ history. Upload an RFQ file on the market tab to estimate client demand.</p>)}
         {tab === 'performance' && <Performance />}
-      </main>
+      </div></main>
     </div>
   )
 }
