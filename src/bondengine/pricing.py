@@ -20,7 +20,8 @@ from .bond import Bond, Flows
 
 Y_MIN_FACTOR = -0.99   # lower yield bound as a multiple of freq (keeps 1+y/f > 0)
 Y_MAX = 10.0           # 1000% upper bound
-TOL = 1e-13
+TOL = 1e-15          # relative yield step
+PRICE_TOL = 1e-11    # absolute price per 100 (~1e-13 in yield)
 
 
 @dataclass(frozen=True)
@@ -41,15 +42,25 @@ class Batch:
         return cls(a, e, np.array([f.accrued for f in flows]), np.array([f.freq for f in flows], dtype=float))
 
 
+def rowsum(x: np.ndarray) -> np.ndarray:
+    """Left-to-right row sums. numpy's pairwise sum regroups additions by row
+    length, so zero-padding a bond into a wider batch could change the last bit;
+    fixed-order accumulation makes x + 0.0 exact and results batch-invariant."""
+    s = x[:, 0].copy()
+    for j in range(1, x.shape[1]):
+        s += x[:, j]
+    return s
+
+
 def dirty_price(b: Batch, y: np.ndarray) -> np.ndarray:
-    v = 1.0 / (1.0 + y / b.freq)
-    return (b.amounts * v[:, None] ** b.exponents).sum(axis=1)
+    base = 1.0 + y / b.freq
+    return rowsum(b.amounts * base[:, None] ** -b.exponents)
 
 
 def _price_and_slope(b: Batch, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     base = 1.0 + y / b.freq
     pv = b.amounts * base[:, None] ** -b.exponents
-    return pv.sum(axis=1), -(pv * b.exponents).sum(axis=1) / (b.freq * base)
+    return rowsum(pv), -rowsum(pv * b.exponents) / (b.freq * base)
 
 
 def solve_yield(b: Batch, dirty: np.ndarray, max_iter: int = 200) -> np.ndarray:
@@ -57,18 +68,23 @@ def solve_yield(b: Batch, dirty: np.ndarray, max_iter: int = 200) -> np.ndarray:
     lo, hi = Y_MIN_FACTOR * b.freq, np.full_like(dirty, Y_MAX)
     p_lo, p_hi = dirty_price(b, lo), dirty_price(b, hi)
     bad = ~((p_hi <= dirty) & (dirty <= p_lo)) | ~np.isfinite(dirty)
-    y = np.full_like(dirty, 0.05)
+    # first Newton step taken from y = 0 (closed form), a good start for any curve level
+    with np.errstate(divide="ignore", invalid="ignore"):
+        y = (rowsum(b.amounts) - dirty) / (rowsum(b.amounts * b.exponents) / b.freq)
+    y = np.clip(np.nan_to_num(y, nan=0.05), 0.5 * lo, 1.0)
     for _ in range(max_iter):
         p, dp = _price_and_slope(b, y)
         g = p - dirty
+        # Converged rows are frozen: at the root float noise flips sign(g), which
+        # would collapse the bracket and force a bisection jump away from it.
+        conv = np.abs(g) <= PRICE_TOL
         lo = np.where(g > 0, y, lo)   # price too high -> yield too low
         hi = np.where(g > 0, hi, y)
         with np.errstate(divide="ignore", invalid="ignore"):
-            step = np.where(dp != 0, g / dp, 0.0)
-        y_new = y - step
+            y_new = y - g / dp
         outside = ~((y_new > lo) & (y_new < hi))
-        y_new = np.where(outside, 0.5 * (lo + hi), y_new)
-        done = np.abs(y_new - y) <= TOL * (1 + np.abs(y))
+        y_new = np.where(conv, y, np.where(outside, 0.5 * (lo + hi), y_new))
+        done = conv | (np.abs(y_new - y) <= TOL * (1 + np.abs(y)))
         y = y_new
         if done.all():
             break
@@ -89,11 +105,10 @@ def risk(b: Batch, y: np.ndarray) -> Risk:
     f = b.freq
     base = 1.0 + y / f
     pv = b.amounts * base[:, None] ** -b.exponents
-    p = pv.sum(axis=1)
-    t = b.exponents / f[:, None]
-    mac = (pv * t).sum(axis=1) / p
+    p = rowsum(pv)
+    mac = rowsum(pv * b.exponents) / (p * f)
     mod = mac / base
-    conv = (pv * b.exponents * (b.exponents + 1)).sum(axis=1) / (p * f**2 * base**2)
+    conv = rowsum(pv * b.exponents * (b.exponents + 1)) / (p * f**2 * base**2)
     return Risk(p, p - b.accrued, mac, mod, conv, mod * p * 1e-4)
 
 

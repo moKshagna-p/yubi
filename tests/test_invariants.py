@@ -108,8 +108,8 @@ def test_batch_is_bit_identical_to_scalar(cases):
     assume(len(flows) >= 2)
     batch = dirty_price(Batch.of(flows), np.array(ys))
     single = [dirty_price(Batch.of([f]), np.array([y]))[0] for f, y in zip(flows, ys)]
-    # padding with zero flows must not perturb the sum
-    assert np.allclose(batch, single, rtol=1e-15, atol=0)
+    # padding with zero flows must not perturb a single bit
+    assert np.array_equal(batch, np.array(single))
     again = solve_yield(Batch.of(flows), batch)
     assert np.array_equal(again, solve_yield(Batch.of(flows), batch))  # deterministic
 
