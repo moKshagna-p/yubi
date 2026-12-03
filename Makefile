@@ -1,9 +1,10 @@
 IMAGE := yubi-bond-engine
+PORT ?= 8000
 
 .PHONY: run test report dev
 
-run:  ## build, price the sample market, benchmark, then serve http://localhost:8000
-	docker build -t $(IMAGE) . && docker run --rm -it -p 8000:8000 $(IMAGE)
+run:  ## build, price the sample market, benchmark, then serve http://localhost:$(PORT)
+	docker build -t $(IMAGE) . && docker run --rm -it -p $(PORT):8000 $(IMAGE)
 
 test:  ## full suite inside the pinned container
 	docker build -t $(IMAGE) . && docker run --rm $(IMAGE) pytest -q

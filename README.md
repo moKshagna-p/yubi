@@ -12,7 +12,7 @@ This builds the pinned container, prices the sample market end to end (validatio
 
 | Command | What it does |
 |---|---|
-| `make run` | Build, run the pipeline and benchmark, then serve the UI and API on :8000 |
+| `make run` | Build, run the pipeline and benchmark, then serve the UI and API on :8000 (`make run PORT=8010` if 8000 is taken) |
 | `make report` | Pipeline and benchmark only; exits when done (`out/report.json`, `out/bench.json`) |
 | `make test` | Full test suite inside the container |
 | `uv run pytest` | Same suite locally (Python 3.12, `uv sync` first) |
