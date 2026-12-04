@@ -1,3 +1,8 @@
+pub mod replay;
+
+#[cfg(target_arch = "wasm32")]
+mod wasm;
+
 pub const INVENTORY_LIMIT: i64 = 12;
 
 fn js_round(value: f64) -> i64 {
