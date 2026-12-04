@@ -24,7 +24,7 @@ COPY tests ./tests
 COPY data ./data
 COPY --from=web /web/dist ./web/dist
 ENV PATH=/app/.venv/bin:$PATH
-RUN useradd --create-home app && chown -R app /app
+RUN useradd --create-home app && chown app /app && chown -R app /app/data
 USER app
 EXPOSE 8000
 # Print the market-making benchmark, then serve the dashboard and API.
