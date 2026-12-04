@@ -1,4 +1,4 @@
-use serde_json::{Value, json};
+use serde_json::Value;
 use std::error::Error;
 use std::io::{self, BufRead, BufWriter, Read, Write};
 use std::process::ExitCode;
@@ -110,9 +110,13 @@ fn run() -> Result<(), Box<dyn Error>> {
         let text = std::str::from_utf8(payload).map_err(|_| "Invalid UTF-8")?;
         let tick = serde_json::from_str(text).map_err(|_| "Invalid JSON")?;
         session.apply_tick(&tick)?;
-        let quote =
-            json!({ "type": "quote", "seq": session.seq, "bid": session.bid, "ask": session.ask });
-        writeln!(output, "{quote}")?;
+        writeln!(
+            output,
+            "{{\"ask\":{},\"bid\":{},\"seq\":{},\"type\":\"quote\"}}",
+            Value::from(session.ask),
+            Value::from(session.bid),
+            session.seq,
+        )?;
         output.flush()?;
         line.clear();
     }
