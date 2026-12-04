@@ -1,64 +1,62 @@
-**Submission Header:** Problem 1 – High-Precision Bond Pricing Engine
+**Submission Header:** Problem 3 – Adversarial Market-Making Agent
 **Candidate Name:** _[Full Name]_
 **Institution & Roll Identifier:** _[VIT | Roll Number]_
 **GitHub Repository Link:** https://github.com/moKshagna-p/yubi
 **Target Commit Hash:** _[SHA]_
 
 ## 1. Problem Definition
-Turn a term sheet and a quote into a price that settles to the paisa: identical on every machine, true to market conventions (day counts, stubs, holidays, ex-coupon, amortisation, calls), fast enough to reprice a book every tick. "Elasticity" means both price sensitivity to yield and client demand versus quoted price.
+A market maker quotes a bid and an ask and earns the spread from ordinary traders. Informed traders trade only when the price is about to move through our quote, so each such fill loses (adverse selection). The agent must profit from ordinary flow, lose little to toxic flow, and respect an inventory limit.
 
 ## 2. Solution Approach with Use Case
-1. A dealer enters a term sheet, picks a preset (G-Sec, SDL, SEBI corporate, UST, gilt, Eurobond), and types a yield or price.
-2. It returns prices, accrued, yields to maturity and worst, risk, cash flows and exact settlement.
-3. For a book, uploaded quotes are cleaned, a sovereign curve is fitted, and each bond gets a Z-spread.
-4. From RFQ history the engine estimates fill probability and size elasticity, then recommends a markup.
+Before each event the agent quotes from past information only:
 
-Trade-off: float64 analytics (1e-13 relative error) with `Decimal` only at settlement. Exact arithmetic everywhere would cost about 100× throughput for no measurable gain.
+- **Width** = 2 ticks + 1.5 × an exponential average of absolute moves; volatility signals informed flow.
+- **Skew**: quotes shift one tick per 3 lots against inventory.
+- **Hard cap**: no quote that could take inventory past ±12 lots.
+
+Use case: calm markets get 3–4 tick quotes; during 5–9 tick bursts width reaches about 9 ticks, so informed traders cannot profit.
 
 ## 3. User Interface Design
-React dashboard: live pricing with price-yield curve and settlement; market valuation with fitted curve, filterable securities table, rejected quotes and CSV upload; a markup slider over the fill curve; a live QuantLib benchmark.
+React dashboard (shadcn/ui, RareUI, TradingView Lightweight Charts). Changing order flow, baseline, seed, informed share or jump size instantly recomputes P&L and inventory charts, KPI cards and a 500-seed held-out table.
 
 ## 4. System Architecture & Technical Approach
-- P = Σ CFᵢ(1+y/f)^−eᵢ, where eᵢ counts coupon periods on unadjusted dates; the first fraction is DSC = E − A (SIFMA). Stubs use ICMA notional periods anchored on maturity.
-- **Build once, price many.** Cash flows are built once per (bond, settlement date) into a padded N×M matrix. One NumPy kernel serves 1 or 10⁶ bonds; fixed-order row sums make padding bit-exact.
-- **Yield solving.** Vectorised Newton, guarded by a bisection bracket (P is monotone and convex); about 9 iterations per chunk.
-- **Curve.** Nelson-Siegel fitted by Gauss-Newton on duration-weighted errors over a fixed tau grid (deterministic).
-- **Demand.** OLS of ln(filled/requested) on ln(P/fair) with HC1 errors, plus an IRLS fill logit; the markup maximises markup × Pr(fill).
+- `quoting.ts`: the strategy, two pure functions.
+- `replay.ts`: seeded simulator (LCG, identical on every machine). Mixed flow switches regimes via a Markov chain; informed share and jump size are hidden from the strategy. All strategies face identical orders.
+- `scripts/quote-agent.mjs`: the strategy as a process over line-delimited JSON (tick in, quote out); reconciles every fill and halts on any inconsistency.
+- `scripts/benchmark.mjs`: the held-out evaluation printed by `make run`.
 
 ## 5. Invariants, Concurrency & Edge Conditions
-- Parity with QuantLib on 1,500 random bonds, amortising bonds included: price within 1e-9, accrued within 1e-10.
-- Yield ⇄ price round trip within 1e-9.
-- Price strictly decreasing and convex in yield.
-- Batch output bit-identical to scalar; reports identical on macOS and Linux.
-- Par at coupon dates. Yield to worst ≤ yield to maturity. Principal sums to par.
-- Settlement amounts are exact decimals.
+`pnpm test` gates the Docker build:
+- Same seed gives identical results; different seeds diverge.
+- |inventory| ≤ 12 always; at most one lot per event; fills equal inventory changes.
+- P&L equals cash + inventory × mid; drawdown matches a recomputation from the P&L path.
+- Unseen seeds, four perturbed markets: adaptive beats the 2-tick spread on mean P&L, win rate and drawdown, and the 4-tick spread on drawdown and worst run (≥1.5× its mean/σ outside toxic flow).
+- The 4-tick width is re-derived from tuning seeds; the toxic-flow formula matches the simulator.
+- Agent process: rejects malformed JSON, skipped ticks, invalid prices, inventory past the cap, fills at unquoted prices and unreconciled inventory, emitting nothing after a bad message.
 
-Concurrency: bonds and cash flows are immutable and the kernel is pure, so API threads share no mutable state and chunks can run in parallel without changing results.
-
-Edge cases: stubs, 31st and month-end rolls, February under 30/360 US, ex-coupon, zero coupons, negative yields; fat-finger, stale, crossed, negative or unknown quotes (422 with a reason).
-
-Out-of-sample seeds: 100% precision and recall on bad quotes, curves within 10bp, 95% elasticity intervals covering the truth in 97.5% of 40 markets.
+Concurrency: one sequential session per agent; replays share no state.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-Docker, Apple M-series aarch64, Python 3.12.12, NumPy 2.5.5, one thread, 100,000 random bonds:
+Seeds 5000–5999 (tuned on 1000–1499); 360 one-lot orders per run; no fees or latency; P&L in ticks. Baselines: the tightest spread (2 ticks) and the most profitable fixed width on tuning seeds (4). Adaptive / 2-tick / 4-tick:
 
-| Operation | Engine | QuantLib 1.44 | Speed-up |
-|---|---|---|---|
-| Price from yield | 3.9M bonds/s | 142k | 27.7× |
-| Yield from price | 332k bonds/s | 19.5k | 17.0× |
-| Full risk | 2.7M bonds/s | – | – |
-| Single bond, end to end | p50 83 µs, p99 306 µs | – | – |
+| Market | Flow | Mean P&L | Mean/σ | Max drawdown |
+|---|---|---|---|---|
+| Default | Mixed | 367 / 207 / 403 | 2.6 / 0.5 / 1.0 | 731 / 2,325 / 2,424 |
+| Default | Quiet | 614 / 522 / 632 | 9.9 / 3.1 / 3.9 | 111 / 400 / 371 |
+| Default | Toxic | −4 / −738 / −292 | 0.0 / −1.0 / −0.4 | 825 / 4,414 / 4,012 |
+| 90% informed | Toxic | −26 / −1,072 / −560 | −0.2 / −1.4 / −0.7 | 748 / 4,455 / 4,069 |
 
-Largest gap to QuantLib: 7.7e-13. Curve RMSE: 0.35bp (India), 0.28bp (US). Full pipeline plus benchmark: 21s.
+The 4-tick spread earns about 5% more outside toxic flow, with 2.5× worse mean/σ and 3× deeper drawdowns: our edge is risk, not raw profit. 22,000 replays run in 0.6 s.
 
 ## 7. Trade-Off Analysis & Scalability Limits
-- **NumPy over Rust:** the hot path is already vectorised C; Rust adds build risk for about 2–3×.
-- **Dense padding** wastes memory on mixed tenors; sorting by flow count limits it.
-- **At 10× (1M bonds)** the bottleneck is building cash flows in Python (125µs per bond, about 2 minutes per settlement roll). Fix: shift exponents day to day, vectorise schedules, shard chunks across processes.
+- **Rules over learning.** Two explainable parameters are hard to overfit; a learned policy would overfit the simulator.
+- **Breaking even is optimal under toxic flow.** Ordinary fills earn width w; informed fills lose |move| − w. Expected P&L per order is −2.16 at w=2, −0.87 at w=4 and 0 only at w≥9: no width profits, so stepping back is the best response.
+- **Simplified microstructure.** No queue position, latency, fees or multi-lot orders.
+- **Live venue unverified.** No protocol is published; the agent needs only an adapter.
 
 ## 8. AI Assistance Audit Log
-Tool: Claude Code (Claude Opus 5.5); conventions checked against QuantLib and SIFMA.
-- **First-period exponent.** The AI used yf(settle, next coupon). QuantLib parity failed on 31st-of-month settlements because 30/360 is not additive. Fixed to DSC = E − A.
-- **Solver bracket collapse.** Float noise at the root flipped the sign of the price error, collapsing the bracket and forcing bisection jumps: 26 iterations instead of 9. Fixed by freezing converged rows.
-- **Hidden nondeterminism.** NumPy's pairwise `sum` regroups by row length, so padding changed the last bit. Fixed-order accumulation; tests require exact equality.
-- **Elasticity design.** Regressing raw quantity let ticket size swamp the price signal (R² 0.007). Normalising by requested size gave R² 0.44.
+Tools: OpenAI Codex, Claude Code.
+- **Tests silently skipped.** The AI's script ran only the agent test. `pnpm test` covers both and gates the build.
+- **Strawman baseline.** Testing wider fixed spreads showed a 4-tick spread out-earned the agent; we added it as a baseline and restated the claim as risk-adjusted.
+- **Misleading parameter sweep.** An AI-written sweep reported identical results for five multipliers because Node's module cache reused the first strategy. With unique paths, stress loss fell from −92 to −4.
+- **Theme collision.** shadcn's `muted` token overrode our text colour; caught in diff review.
