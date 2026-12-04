@@ -5,5 +5,6 @@ __pycache__/
 .hypothesis/
 node_modules/
 web/dist/
+/rust-agent/target/
 .DS_Store
 out/

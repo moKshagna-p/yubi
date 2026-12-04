@@ -20,10 +20,46 @@ Use case: calm markets get 3–4 tick quotes; during 5–9 tick bursts width rea
 React dashboard (shadcn/ui, RareUI, TradingView Lightweight Charts). Changing order flow, baseline, seed, informed share or jump size instantly recomputes P&L and inventory charts, KPI cards and a 500-seed held-out table.
 
 ## 4. System Architecture & Technical Approach
-- `quoting.ts`: the strategy, two pure functions.
+- `web/src/quoting.ts` defines the strategy used by the dashboard, replay and TypeScript reference agent.
 - `replay.ts`: seeded simulator (LCG, identical on every machine). Mixed flow switches regimes via a Markov chain; informed share and jump size are hidden from the strategy. All strategies face identical orders.
-- `scripts/quote-agent.mjs`: the strategy as a process over line-delimited JSON (tick in, quote out); reconciles every fill and halts on any inconsistency.
+- `rust-agent` is the standalone Rust execution agent. It ports the same EWMA, quote width, inventory skew and fill reconciliation over the existing stdin/stdout protocol.
+- `web/scripts/quote-agent.mjs` runs the TypeScript reference over the same mock protocol.
 - `scripts/benchmark.mjs`: the held-out evaluation printed by `make run`.
+
+### Local mock venue contract
+
+Each sequential session starts at zero inventory. Send one UTF-8 JSON tick per line with LF or CRLF. `seq` starts at 1 and increments by 1. `mid` is an integer from 1 to 1,000,000,000 ticks. `inventory` is the position after the reported fill and must stay within ±12 lots. Use `fill: null` for no fill or `fill: { "side": "bid" | "ask", "price": ... }` for a one-lot fill at the price quoted on that side in the previous response.
+
+The process flushes one `{ "type": "quote", "seq": ..., "bid": ..., "ask": ... }` per accepted tick. A `null` price disables the side. EOF exits successfully. The first invalid message stops the session with exit code 1 and a diagnostic on stderr. Parity checks compare parsed quote fields, the rejection reason and the exit status. JSON key order and timing can differ.
+
+The Rust reader frames lines on LF and requires UTF-8. Node's input reader also accepts bare CR and can replace malformed UTF-8. JSON parser behavior can differ for values outside the mock wire fields, such as an unrelated field containing `1e400`.
+
+### Build and verify locally
+
+From the repository root with Rust/Cargo 1.94.1, Node 22.17.0 and pnpm. Cargo uses the exact versions in `rust-agent/Cargo.lock`. Add `--offline` to the Cargo build and test commands when the crates are cached.
+
+```sh
+cargo build --release --locked --manifest-path rust-agent/Cargo.toml
+cargo test --locked --manifest-path rust-agent/Cargo.toml
+RUST_QUOTE_AGENT="$PWD/rust-agent/target/release/quote-agent" pnpm -C web test
+printf '%s\n' '{"type":"tick","seq":1,"mid":1000,"inventory":0,"fill":null}' \
+  | rust-agent/target/release/quote-agent
+```
+
+### Walkthrough and execution benchmarks
+
+After building the Rust release binary, start the mock venue and open `http://127.0.0.1:4317/`. Choose either inventory-limit scenario, run the walkthrough, and download the aligned price and latency chart as a PNG. **Run speed test** measures the quiet, stressed, inventory-limit and price-bound workloads. The server listens on loopback and sends ticks to local processes.
+
+```sh
+pnpm -C web exec node scripts/mock-venue/server.mjs
+```
+
+The command-line benchmarks return JSON. The quote test measures 100,000 round trips per agent and workload after warm-up. The rejection test measures time to the first stderr diagnostic in 40 warmed sessions per agent and case. It reports process startup separately.
+
+```sh
+pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark-quote-agents.mjs
+pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark-quote-rejections.mjs
+```
 
 ## 5. Invariants, Concurrency & Edge Conditions
 `pnpm test` gates the Docker build:
@@ -33,6 +69,7 @@ React dashboard (shadcn/ui, RareUI, TradingView Lightweight Charts). Changing or
 - Unseen seeds, four perturbed markets: adaptive beats the 2-tick spread on mean P&L, win rate and drawdown, and the 4-tick spread on drawdown and worst run (≥1.5× its mean/σ outside toxic flow).
 - The 4-tick width is re-derived from tuning seeds; the toxic-flow formula matches the simulator.
 - Agent process: rejects malformed JSON, skipped ticks, invalid prices, inventory past the cap, fills at unquoted prices and unreconciled inventory, emitting nothing after a bad message.
+- With `RUST_QUOTE_AGENT` set, the same harness checks both agents. It covers 42 rejection cases, a 3,000-tick batch, quiet and stressed traces, price bounds, both inventory limits, negative skew, half-tick width rounding, partial writes and CRLF. A Rust unit test checks ties and the adjacent floating-point values.
 
 Concurrency: one sequential session per agent; replays share no state.
 
@@ -52,7 +89,7 @@ The 4-tick spread earns about 5% more outside toxic flow, with 2.5× worse mean/
 - **Rules over learning.** Two explainable parameters are hard to overfit; a learned policy would overfit the simulator.
 - **Breaking even is optimal under toxic flow.** Ordinary fills earn width w; informed fills lose |move| − w. Expected P&L per order is −2.16 at w=2, −0.87 at w=4 and 0 only at w≥9: no width profits, so stepping back is the best response.
 - **Simplified microstructure.** No queue position, latency, fees or multi-lot orders.
-- **Live venue unverified.** No protocol is published; the agent needs only an adapter.
+- **Live venue unverified.** The challenge brief says Problem 3 enters the bonus tournament automatically and describes a head-to-head live final. The Rust binary speaks the repository's local mock protocol. Official compatibility requires Yubi's wire specification or SDK and a sandbox for verification.
 
 ## 8. AI Assistance Audit Log
 Tools: OpenAI Codex, Claude Code.
