@@ -1,9 +1,9 @@
+use quote_agent::{INVENTORY_LIMIT, quote_distances, update_recent_move};
 use serde_json::Value;
 use std::error::Error;
 use std::io::{self, BufRead, BufWriter, Read, Write};
 use std::process::ExitCode;
 
-const INVENTORY_LIMIT: i64 = 12;
 const MAX_FRAME_BYTES: usize = 4096;
 const INVALID_TICK: &str = "Invalid tick or unexpected sequence";
 const INVALID_FILL: &str = "Fill does not match the preceding quote";
@@ -12,12 +12,6 @@ fn safe_integer(value: &Value) -> Option<i64> {
     const MAX_SAFE_INTEGER: f64 = 9_007_199_254_740_991.0;
     let number = value.as_f64()?;
     (number.abs() <= MAX_SAFE_INTEGER && number.fract() == 0.0).then_some(number as i64)
-}
-
-fn js_round(value: f64) -> i64 {
-    // Math.round breaks ties toward +∞. Adding 0.5 first can round a value just below a tie up.
-    let lower = value.floor();
-    lower as i64 + i64::from(value - lower >= 0.5)
 }
 
 #[derive(Default)]
@@ -61,12 +55,11 @@ impl Session {
 
         // Keep the arithmetic order from web/src/quoting.ts, including the two EWMA products.
         if let Some(previous_mid) = self.mid {
-            self.recent_move = 0.8 * self.recent_move + 0.2 * (mid - previous_mid).abs() as f64;
+            self.recent_move = update_recent_move(self.recent_move, previous_mid, mid);
         }
-        let width = 2 + js_round(self.recent_move * 1.5);
-        let skew = js_round(inventory as f64 / 3.0);
-        let bid = mid - (width + skew).max(1);
-        let ask = mid + (width - skew).max(1);
+        let (bid_distance, ask_distance) = quote_distances(self.recent_move, inventory);
+        let bid = mid - bid_distance;
+        let ask = mid + ask_distance;
 
         self.seq = seq;
         self.mid = Some(mid);
@@ -129,27 +122,6 @@ fn main() -> ExitCode {
         Err(error) => {
             eprintln!("Quoting session stopped: {error}");
             ExitCode::FAILURE
-        }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::js_round;
-
-    #[test]
-    fn matches_math_round_at_and_around_ties() {
-        for (input, expected) in [
-            (-2.5, -2),
-            ((-0.5_f64).next_down(), -1),
-            (-0.5, 0),
-            ((-0.5_f64).next_up(), 0),
-            (0.5_f64.next_down(), 0),
-            (0.5, 1),
-            (0.5_f64.next_up(), 1),
-            (1.5, 2),
-        ] {
-            assert_eq!(js_round(input), expected, "{input}");
         }
     }
 }
