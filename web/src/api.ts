@@ -78,7 +78,7 @@ async function call<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  price: (body: object) => call<PriceResult>('/api/price', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
+  price: (body: object, signal?: AbortSignal) => call<PriceResult>('/api/price', { signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
   report: () => call<Report>('/api/report'),
   upload: (form: FormData) => call<Report>('/api/report', { method: 'POST', body: form }),
   bench: (n: number) => call<Bench>(`/api/benchmark?n=${n}`, { method: 'POST' }),

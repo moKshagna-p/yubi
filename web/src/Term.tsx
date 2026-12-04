@@ -27,6 +27,11 @@ export type TermName = keyof typeof GLOSSARY
 
 /** A term with a dotted underline that explains itself on hover, focus or tap. */
 export function Term({ name, children }: { name: TermName; children?: ReactNode }) {
+  return <Tip title={name} text={GLOSSARY[name]}>{children ?? name}</Tip>
+}
+
+/** Any label that explains itself on hover, focus or tap, via a native popover (works on touch too). */
+export function Tip({ title, text, children, className }: { title: string; text: string; children: ReactNode; className?: string }) {
   const id = 'tip' + useId().replace(/[^\w-]/g, '')
   const toggle = (open: boolean) => {
     const el = document.getElementById(id)
@@ -38,12 +43,12 @@ export function Term({ name, children }: { name: TermName; children?: ReactNode 
       <button type="button" popoverTarget={id} popoverTargetAction="show" aria-describedby={id}
         onMouseEnter={show} onMouseLeave={hide} onFocus={show} onBlur={hide}
         style={{ anchorName: `--${id}` } as React.CSSProperties}
-        className="cursor-help text-left underline decoration-muted decoration-dotted underline-offset-[3px]">
-        {children ?? name}
+        className={className ?? 'cursor-help text-left underline decoration-muted-foreground decoration-dotted underline-offset-[3px]'}>
+        {children}
       </button>
       <span id={id} popover="auto" role="tooltip" style={{ positionAnchor: `--${id}` } as React.CSSProperties}
         className="tip">
-        <strong className="block font-semibold">{name}</strong>{GLOSSARY[name]}
+        <strong className="block font-semibold">{title}</strong>{text}
       </span>
     </>
   )

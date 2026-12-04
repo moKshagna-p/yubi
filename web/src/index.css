@@ -1,31 +1,156 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 @import "@fontsource-variable/bricolage-grotesque";
 @import "@fontsource-variable/public-sans";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 
+@custom-variant dark (&:is(.dark *));
+
+/* Bond desk palette. The market-making workspace has its own dark theme below. */
 @theme {
-  --color-paper: #eef1ef;
-  --color-sheet: #f8faf9;
-  --color-ink: #14304a;
-  --color-ink-soft: #3c5468;
-  --color-engrave: #2e6f66;
-  --color-engrave-light: #9cc3bb;
-  --color-seal: #a8322b;
-  --color-muted: #6b7c86;
-  --color-rule: #cfd8d6;
+  --color-paper: #f2f5f8;
+  --color-sheet: #ffffff;
+  --color-ink: #132b43;
+  --color-ink-soft: #425a70;
+  --color-engrave: #146f65;
+  --color-engrave-light: #8ccabf;
+  --color-seal: #a62f2b;
+  --color-rule: #d7e0e8;
   --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
   --font-sans: "Public Sans Variable", system-ui, sans-serif;
 }
 
-html { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
-body { margin: 0; }
+:root {
+  --background: #f2f5f8;
+  --foreground: #132b43;
+  --card: #ffffff;
+  --card-foreground: #132b43;
+  --popover: #ffffff;
+  --popover-foreground: #132b43;
+  --primary: #132b43;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf0f5;
+  --secondary-foreground: #132b43;
+  --muted: #eaf0f5;
+  --muted-foreground: #4c6174;
+  --accent: #e4f3ef;
+  --accent-foreground: #132b43;
+  --destructive: #a62f2b;
+  --border: #d7e0e8;
+  --input: #aebdcc;
+  --ring: #146f65;
+  --chart-1: #146f65;
+  --chart-2: #425a70;
+  --chart-3: #a62f2b;
+  --chart-4: #8ccabf;
+  --chart-5: #132b43;
+  --radius: 0.75rem;
+}
+
+/* Market-making page: true black, neutral greys, one green accent. main.tsx puts .dark on <html> for that page only. */
+.dark {
+  color-scheme: dark;
+  --radius: 0.5rem;
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --background: #000000;
+  --foreground: #ededed;
+  --card: #0a0a0a;
+  --card-foreground: #ededed;
+  --popover: #111111;
+  --popover-foreground: #ededed;
+  --primary: #ededed;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ededed;
+  --muted: #1f1f1f;
+  --muted-foreground: #a1a1a1;
+  --accent: #1a1a1a;
+  --accent-foreground: #ededed;
+  --destructive: #f87171;
+  --border: #1f1f1f;
+  --input: #2e2e2e;
+  --ring: #ededed;
+  --chart-1: #3ddc97;
+  --chart-2: #8f8f8f;
+  --good: #3ddc97;
+  --bad: #f87171;
+}
+.dark ::selection { background: rgb(61 220 151 / 0.3); }
+.dark :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.dark .tip { border: 1px solid #2e2e2e; border-radius: 8px; background: var(--popover); color: #a1a1a1; box-shadow: 0 16px 40px rgb(0 0 0 / 0.8); padding: 0.625rem 0.75rem; font-size: 0.8125rem; }
+.dark .tip strong { color: #ededed; font-weight: 500; margin-bottom: 0.125rem; }
+@supports (position-area: top) {
+  .dark .tip { max-width: min(18rem, calc(100vw - 2rem)); position-area: top span-right; position-try-fallbacks: top span-left, bottom span-right, bottom span-left; }
+}
+
+@theme inline {
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --font-heading: var(--font-display);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { @apply bg-background text-foreground font-sans; font-variant-numeric: tabular-nums; }
+  body { margin: 0; }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+}
+
 :focus-visible { outline: 2px solid var(--color-engrave); outline-offset: 2px; }
-input, select { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-.draw path.engraved { stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: draw 1.4s ease-out forwards; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
+@layer components {
+  .desk-width { @apply mx-auto w-full max-w-[91rem] px-4 sm:px-8 lg:px-10; }
+}
+.desk-tab[data-slot="tabs-trigger"] {
+  @apply h-12 min-w-0 gap-2 rounded-none px-1 text-xs text-muted-foreground sm:px-3 sm:text-sm;
+  @apply hover:text-foreground data-active:text-engrave after:bottom-[-1px] after:bg-engrave;
+  @apply focus-visible:border-transparent focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-engrave;
+}
+.desk-card[data-slot="card"] { @apply [--card-spacing:--spacing(4)] sm:[--card-spacing:--spacing(6)]; }
+.desk-control[data-slot="input"],
+.desk-control [data-slot="native-select"] { @apply h-10 rounded-md bg-card; }
+.desk-control [data-slot="native-select"] { @apply text-base md:text-sm; }
+.desk-table :is(th, td):first-child { @apply pl-4 sm:pl-6; }
+.desk-table :is(th, td):last-child { @apply pr-4 sm:pr-6; }
+.desk-table th { @apply text-xs text-ink-soft; }
+.cashflow-table :is(th, td) { @apply max-sm:px-0.5 max-sm:text-xs; }
+.cashflow-table :is(th, td):first-child { @apply max-sm:pl-3; }
+.cashflow-table :is(th, td):nth-child(4) { @apply max-sm:pr-3; }
+.dark :is(input, select) { font: inherit; color: inherit; }
 
 /* Term definitions: native popover, anchored to the term where CSS anchor positioning exists, centred otherwise. */
-.tip { width: max-content; max-width: 20rem; white-space: normal; padding: 0.5rem 0.75rem; border: 1px solid var(--color-rule); border-radius: 2px; background: var(--color-sheet); color: var(--color-ink); font-size: 0.8125rem; line-height: 1.45; font-weight: 400; text-align: left; box-shadow: 0 4px 16px rgb(20 48 74 / 0.12); }
+.tip { width: max-content; max-width: min(20rem, calc(100vw - 2rem)); white-space: normal; padding: 0.5rem 0.75rem; border: 1px solid var(--color-rule); border-radius: 8px; background: var(--color-sheet); color: var(--color-ink); font-size: 0.8125rem; line-height: 1.45; font-weight: 400; text-align: left; box-shadow: 0 4px 16px rgb(20 48 74 / 0.12); }
 @supports (position-area: top) {
   .tip { inset: auto; margin: 6px 0; position-area: top; position-try-fallbacks: flip-block; }
 }
