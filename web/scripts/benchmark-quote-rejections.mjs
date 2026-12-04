@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { spawn, spawnSync } from 'node:child_process'
+import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
@@ -14,11 +14,17 @@ const agents = {
 const tick = (seq, inventory = 0, fill = null) => JSON.stringify({ type: 'tick', seq, mid: 1000, inventory, fill })
 const warm = Array.from({ length: warmup }, (_, i) => tick(i + 1)).join('\n') + '\n'
 const next = tick(warmup + 1)
+const withExtra = next.slice(0, -1)
 const cases = {
   'Malformed JSON': ['{', /Invalid JSON/],
   'Sequence gap': [tick(warmup + 2), /unexpected sequence/],
   'Unquoted fill price': [tick(warmup + 1, 1, { side: 'bid', price: 997 }), /Fill does not match/],
   'Inventory mismatch': [tick(warmup + 1, -1), /Inventory does not reconcile/],
+  'Bare CR delimiter': [`${next}\r${tick(warmup + 2)}`, /Invalid frame delimiter/],
+  'Malformed UTF-8 in extra field': [Buffer.concat([
+    Buffer.from(withExtra + ',"extra":"'), Buffer.from([0xff]), Buffer.from('"}'),
+  ]), /Invalid UTF-8/],
+  'Overflowing JSON number in extra field': [withExtra + ',"extra":1e400}', /Invalid JSON/],
 }
 
 function percentiles(values) {
@@ -52,7 +58,7 @@ async function timeRejection([command, ...args], invalid, expected) {
   let message
   let stdinError
   child.stdin.on('error', error => { stdinError = error })
-  const bad = invalid + '\n' + next + '\n'
+  const bad = Buffer.concat([Buffer.from(invalid), Buffer.from(`\n${next}\n`)])
   quotes.on('line', () => {
     if (++count === warmup) {
       started = performance.now()
@@ -91,20 +97,4 @@ for (let i = 0; i < samples; i++) {
 const coldStartMs = Object.fromEntries(Object.entries(startup).map(([agent, values]) => [agent, percentiles(values)]))
 console.error('Measured process startup')
 
-const withExtra = tick(1).slice(0, -1)
-const parserInputs = {
-  'Bare CR delimiter': tick(1) + '\r' + tick(2) + '\r',
-  'Malformed UTF-8 in extra field': Buffer.concat([Buffer.from(withExtra + ',"extra":"'), Buffer.from([0xff]), Buffer.from('"}\n')]),
-  'Overflowing JSON number in extra field': withExtra + ',"extra":1e400}\n',
-}
-const outOfContract = Object.fromEntries(Object.entries(parserInputs).map(([name, input]) => [name,
-  Object.fromEntries(Object.entries(agents).map(([agent, [command, ...args]]) => {
-    const result = spawnSync(command, args, { input, encoding: 'utf8', timeout: 5000 })
-    assert.ifError(result.error)
-    assert.equal(result.signal, null)
-    return [agent, { exit: result.status, quotes: result.stdout.trim().split('\n').filter(Boolean).length,
-      diagnostic: result.stderr.trim() || null }]
-  })),
-]))
-
-console.log(JSON.stringify({ unit: 'us', warmup, samples, timings, coldStartMs, outOfContract }, null, 2))
+console.log(JSON.stringify({ unit: 'us', warmup, samples, timings, coldStartMs }, null, 2))

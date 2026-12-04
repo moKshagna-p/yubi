@@ -28,11 +28,15 @@ React dashboard (shadcn/ui, RareUI, TradingView Lightweight Charts). Changing or
 
 ### Local mock venue contract
 
-Each sequential session starts at zero inventory. Send one UTF-8 JSON tick per line with LF or CRLF. `seq` starts at 1 and increments by 1. `mid` is an integer from 1 to 1,000,000,000 ticks. `inventory` is the position after the reported fill and must stay within ±12 lots. Use `fill: null` for no fill or `fill: { "side": "bid" | "ask", "price": ... }` for a one-lot fill at the price quoted on that side in the previous response.
+Send one JSON tick per frame in well-formed UTF-8 without a byte order mark. End every frame with LF or CRLF. A raw CR is valid only as part of the CRLF terminator. The payload limit is 4,096 bytes, counted before UTF-8 decoding and excluding the terminator. A stream that exceeds the limit fails even while stdin is open.
 
-The process flushes one `{ "type": "quote", "seq": ..., "bid": ..., "ask": ... }` per accepted tick. A `null` price disables the side. EOF exits successfully. The first invalid message stops the session with exit code 1 and a diagnostic on stderr. Parity checks compare parsed quote fields, the rejection reason and the exit status. JSON key order and timing can differ.
+JSON supports up to 127 nested objects and arrays, counting the outer object. Strings must decode to Unicode scalar values. Every number must convert to a finite IEEE 754 binary64 value, including numbers in extra fields and fields overwritten by duplicate keys.
 
-The Rust reader frames lines on LF and requires UTF-8. Node's input reader also accepts bare CR and can replace malformed UTF-8. JSON parser behavior can differ for values outside the mock wire fields, such as an unrelated field containing `1e400`.
+Each sequential session starts at zero inventory. `seq` starts at 1 and increments by 1. `mid` is an integer from 1 to 1,000,000,000 ticks. `inventory` is the position after the reported fill and must stay within ±12 lots. Use `fill: null` for no fill or `fill: { "side": "bid" | "ask", "price": ... }` for a one-lot fill at the price quoted on that side in the previous response.
+
+The process flushes one `{ "type": "quote", "seq": ..., "bid": ..., "ask": ... }` line per accepted tick. A `null` price disables the side. EOF between frames exits successfully. An incomplete frame at EOF or any other invalid input stops the session with exit code 1 and a diagnostic on stderr. Only quotes for preceding valid frames can reach stdout. Parity checks compare parsed quote fields, the rejection reason and the exit status.
+
+Local recovery starts a fresh process with sequence 1, zero inventory and `fill: null`. Sequence, inventory, prior quotes and volatility history belong to the original process. Replay from the start in a fresh process if the mock venue needs to reconstruct that state.
 
 ### Build and verify locally
 
@@ -54,11 +58,16 @@ After building the Rust release binary, start the mock venue and open `http://12
 pnpm -C web exec node scripts/mock-venue/server.mjs
 ```
 
-The command-line benchmarks return JSON. The quote test measures 100,000 round trips per agent and workload after warm-up. The rejection test measures time to the first stderr diagnostic in 40 warmed sessions per agent and case. It reports process startup separately.
+The command-line benchmarks return JSON. The default quote test measures 100,000 round trips per agent and workload after warm-up. The rejection test measures time to the first stderr diagnostic in 40 warmed sessions per agent and case, and reports process startup separately.
+
+The bounded-load mode runs five sessions per agent and reader profile. Each session warms up for 2,000 ticks and measures 20,000 stressed ticks. The venue offers at most 2,048 ticks in one burst and reads all replies before offering another. The slow reader pauses stdout consumption for 8 ms at the start of each measured burst. Reports include throughput, mean and peak in-flight ticks, and p99 and p99.9 latency. In-flight ticks are those the venue has offered and still awaits. Latency starts at burst submission and includes pipe queueing and time the reader spends paused.
 
 ```sh
 pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark-quote-agents.mjs
 pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark-quote-rejections.mjs
+mkdir -p .codex/mock-venue-hardening
+pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning \
+  scripts/benchmark-quote-agents.mjs --bounded-load > .codex/mock-venue-hardening/bounded-load.json
 ```
 
 ## 5. Invariants, Concurrency & Edge Conditions
@@ -69,7 +78,7 @@ pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalW
 - Unseen seeds, four perturbed markets: adaptive beats the 2-tick spread on mean P&L, win rate and drawdown, and the 4-tick spread on drawdown and worst run (≥1.5× its mean/σ outside toxic flow).
 - The 4-tick width is re-derived from tuning seeds; the toxic-flow formula matches the simulator.
 - Agent process: rejects malformed JSON, skipped ticks, invalid prices, inventory past the cap, fills at unquoted prices and unreconciled inventory, emitting nothing after a bad message.
-- With `RUST_QUOTE_AGENT` set, the same harness checks both agents. It covers 42 rejection cases, a 3,000-tick batch, quiet and stressed traces, price bounds, both inventory limits, negative skew, half-tick width rounding, partial writes and CRLF. A Rust unit test checks ties and the adjacent floating-point values.
+- With `RUST_QUOTE_AGENT` set, the same harness checks both agents. It covers a 3,000-tick batch, quiet and stressed traces, price bounds, both inventory limits, negative skew and half-tick width rounding. Wire tests cover fragmented UTF-8 and CRLF, byte limits, incomplete frames, parser parity and rejection with valid input queued behind a bad frame. Recovery tests cover a fresh process after rejection, stale sequence and fill rejection, and quoting and fills in the fresh session. A Rust unit test checks ties and adjacent floating-point values.
 
 Concurrency: one sequential session per agent; replays share no state.
 
@@ -89,7 +98,7 @@ The 4-tick spread earns about 5% more outside toxic flow, with 2.5× worse mean/
 - **Rules over learning.** Two explainable parameters are hard to overfit; a learned policy would overfit the simulator.
 - **Breaking even is optimal under toxic flow.** Ordinary fills earn width w; informed fills lose |move| − w. Expected P&L per order is −2.16 at w=2, −0.87 at w=4 and 0 only at w≥9: no width profits, so stepping back is the best response.
 - **Simplified microstructure.** No queue position, latency, fees or multi-lot orders.
-- **Live venue unverified.** The challenge brief says Problem 3 enters the bonus tournament automatically and describes a head-to-head live final. The Rust binary speaks the repository's local mock protocol. Official compatibility requires Yubi's wire specification or SDK and a sandbox for verification.
+- **Live venue unverified.** The challenge brief says Problem 3 enters the bonus tournament automatically and describes a head-to-head live final. The Rust binary speaks the repository's local mock protocol. Verifying official Yubi reconnect, resync and cancellation requires the wire specification or SDK and a sandbox.
 
 ## 8. AI Assistance Audit Log
 Tools: OpenAI Codex, Claude Code.

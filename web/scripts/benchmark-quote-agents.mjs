@@ -7,6 +7,8 @@ import { INVENTORY_LIMIT, quoteDistances, updateRecentMove } from '../src/quotin
 const WARMUP = 2_000
 const SAMPLES = 20_000
 const RUNS = 5
+const MAX_IN_FLIGHT = 2_048
+const SLOW_READER_PAUSE_MS = 8
 const agents = {
   TypeScript: [process.execPath, '--experimental-strip-types', '--disable-warning=ExperimentalWarning',
     fileURLToPath(new URL('./quote-agent.mjs', import.meta.url))],
@@ -78,31 +80,51 @@ function makeTrace(scenario) {
   return { records, fillCount, peakInventory, lowInventory, highInventory, disabledBids, disabledAsks }
 }
 
-function measure([command, ...args], records) {
+function measure([command, ...args], records, batches, readerPauseMs = 0) {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, { stdio: ['pipe', 'pipe', 'inherit'], signal: AbortSignal.timeout(30_000) })
     const lines = createInterface({ input: child.stdout })
     const samples = new Float64Array(SAMPLES)
     let index = 0
+    let batchIndex = 0
+    let end = 0
     let start
+    let measuredAt
+    let completedAt
+    let maxInFlight = 0
+    let resume
 
     const send = () => {
+      const batch = batches?.[batchIndex++]
+      end = batch?.end ?? index + 1
+      const pauseReader = readerPauseMs > 0 && index >= WARMUP
+      if (pauseReader) lines.pause()
       start = performance.now()
-      child.stdin.write(records[index].input)
+      if (index >= WARMUP) {
+        measuredAt ??= start
+        maxInFlight = Math.max(maxInFlight, end - index)
+      }
+      child.stdin.write(batch?.input ?? records[index].input)
+      if (pauseReader) resume = setTimeout(() => lines.resume(), readerPauseMs)
     }
 
     child.once('error', reject)
-    child.stdin.once('error', reject)
+    child.stdin.once('error', error => {
+      child.kill()
+      reject(error)
+    })
     child.once('close', (code, signal) => {
+      clearTimeout(resume)
       if (code !== 0 || index !== records.length) {
         reject(new Error(`${command} closed at tick ${index} (${code ?? signal})`))
       } else {
-        resolve(samples)
+        resolve({ samples, durationMs: completedAt - measuredAt, maxInFlight })
       }
     })
 
     lines.on('line', line => {
-      const elapsed = (performance.now() - start) * 1000
+      const receivedAt = performance.now()
+      const elapsed = (receivedAt - start) * 1000
       try {
         const expected = records[index]
         const quote = JSON.parse(line)
@@ -110,8 +132,12 @@ function measure([command, ...args], records) {
           && quote.bid === expected.bid && quote.ask === expected.ask, `${command} quote mismatch at tick ${index + 1}`)
         if (index >= WARMUP) samples[index - WARMUP] = elapsed
         index++
-        if (index < records.length) send()
-        else child.stdin.end()
+        if (index === records.length) {
+          completedAt = receivedAt
+          child.stdin.end()
+        } else if (index === end) {
+          send()
+        }
       } catch (error) {
         child.kill()
         reject(error)
@@ -127,29 +153,87 @@ function percentiles(samples) {
   return { p50: quantile(0.5), p95: quantile(0.95), p99: quantile(0.99), p999: quantile(0.999) }
 }
 
-const scenarios = ['quiet', 'stress', 'limits', 'bounds']
-const traces = Object.fromEntries(scenarios.map(name => [name, makeTrace(name)]))
-const results = Object.fromEntries(scenarios.map(name => [name, { TypeScript: [], Rust: [] }]))
-for (let run = 0; run < RUNS; run++) {
-  const order = run % 2 === 0 ? scenarios : scenarios.toReversed()
-  for (const scenario of order) {
-    const names = (run + scenarios.indexOf(scenario)) % 2 === 0 ? ['TypeScript', 'Rust'] : ['Rust', 'TypeScript']
-    for (const name of names) {
-      results[scenario][name].push(await measure(agents[name], traces[scenario].records))
+async function benchmarkRoundTrips() {
+  const scenarios = ['quiet', 'stress', 'limits', 'bounds']
+  const traces = Object.fromEntries(scenarios.map(name => [name, makeTrace(name)]))
+  const results = Object.fromEntries(scenarios.map(name => [name, { TypeScript: [], Rust: [] }]))
+  for (let run = 0; run < RUNS; run++) {
+    const order = run % 2 === 0 ? scenarios : scenarios.toReversed()
+    for (const scenario of order) {
+      const names = (run + scenarios.indexOf(scenario)) % 2 === 0 ? ['TypeScript', 'Rust'] : ['Rust', 'TypeScript']
+      for (const name of names) {
+        const { samples } = await measure(agents[name], traces[scenario].records)
+        results[scenario][name].push(samples)
+      }
     }
+    console.error(`Finished round ${run + 1}/${RUNS}`)
   }
-  console.error(`Finished round ${run + 1}/${RUNS}`)
+
+  const summary = Object.fromEntries(Object.entries(results).map(([scenario, result]) => [scenario,
+    Object.fromEntries(Object.entries(result).map(([name, series]) => {
+      const pooled = new Float64Array(RUNS * SAMPLES)
+      series.forEach((samples, index) => pooled.set(samples, index * SAMPLES))
+      return [name, { pooled: percentiles(pooled), byRun: series.map(percentiles) }]
+    })),
+  ]))
+  return {
+    unit: 'us', seed: 9000, warmup: WARMUP, samples: SAMPLES, runs: RUNS,
+    traces: Object.fromEntries(Object.entries(traces).map(([name, { records: _records, ...coverage }]) => [name, coverage])),
+    summary,
+  }
 }
 
-const summary = Object.fromEntries(Object.entries(results).map(([scenario, result]) => [scenario,
-  Object.fromEntries(Object.entries(result).map(([name, series]) => {
-    const pooled = new Float64Array(RUNS * SAMPLES)
-    series.forEach((samples, index) => pooled.set(samples, index * SAMPLES))
-    return [name, { pooled: percentiles(pooled), byRun: series.map(percentiles) }]
-  })),
-]))
-console.log(JSON.stringify({
-  unit: 'us', seed: 9000, warmup: WARMUP, samples: SAMPLES, runs: RUNS,
-  traces: Object.fromEntries(Object.entries(traces).map(([name, { records, ...coverage }]) => [name, coverage])),
-  summary,
-}, null, 2))
+function loadStats(series) {
+  const pooled = new Float64Array(series.length * SAMPLES)
+  let durationMs = 0
+  let inFlightMs = 0
+  let maxInFlight = 0
+  for (const [index, run] of series.entries()) {
+    assert.ok(run.durationMs > 0 && run.maxInFlight === MAX_IN_FLIGHT)
+    pooled.set(run.samples, index * SAMPLES)
+    durationMs += run.durationMs
+    inFlightMs += run.samples.reduce((sum, us) => sum + us, 0) / 1000
+    maxInFlight = Math.max(maxInFlight, run.maxInFlight)
+  }
+  return {
+    quotesPerSecond: pooled.length / (durationMs / 1000),
+    maxInFlight, meanInFlight: inFlightMs / durationMs,
+    latency: percentiles(pooled),
+  }
+}
+
+async function benchmarkBoundedLoad() {
+  const { records, ...coverage } = makeTrace('stress')
+  const batches = []
+  for (let start = 0; start < records.length;) {
+    const end = Math.min(start + MAX_IN_FLIGHT, start < WARMUP ? WARMUP : records.length)
+    batches.push({ end, input: Buffer.concat(records.slice(start, end).map(record => record.input)) })
+    start = end
+  }
+
+  const profiles = ['burst', 'slowReader']
+  const results = { burst: { TypeScript: [], Rust: [] }, slowReader: { TypeScript: [], Rust: [] } }
+  for (let run = 0; run < RUNS; run++) {
+    for (const profile of run % 2 === 0 ? profiles : profiles.toReversed()) {
+      const pauseMs = profile === 'slowReader' ? SLOW_READER_PAUSE_MS : 0
+      const names = (run + profiles.indexOf(profile)) % 2 === 0 ? ['TypeScript', 'Rust'] : ['Rust', 'TypeScript']
+      for (const name of names) {
+        results[profile][name].push(await measure(agents[name], records, batches, pauseMs))
+      }
+    }
+    console.error(`Finished bounded-load round ${run + 1}/${RUNS}`)
+  }
+
+  const summary = Object.fromEntries(Object.entries(results).map(([profile, result]) => [profile,
+    Object.fromEntries(Object.entries(result).map(([name, series]) => [name, {
+      pooled: loadStats(series), byRun: series.map(run => loadStats([run])),
+    }])),
+  ]))
+  return {
+    unit: 'us', seed: 9000, warmup: WARMUP, samples: SAMPLES, runs: RUNS, maxInFlight: MAX_IN_FLIGHT,
+    slowReaderPauseMs: SLOW_READER_PAUSE_MS, trace: coverage, summary,
+  }
+}
+
+const report = process.argv.includes('--bounded-load') ? await benchmarkBoundedLoad() : await benchmarkRoundTrips()
+console.log(JSON.stringify(report, null, 2))
