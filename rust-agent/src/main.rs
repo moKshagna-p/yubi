@@ -1,9 +1,10 @@
-use serde_json::{Value, json};
+use serde_json::Value;
 use std::error::Error;
-use std::io::{self, BufRead, BufWriter, Write};
+use std::io::{self, BufRead, BufWriter, Read, Write};
 use std::process::ExitCode;
 
 const INVENTORY_LIMIT: i64 = 12;
+const MAX_FRAME_BYTES: usize = 4096;
 const INVALID_TICK: &str = "Invalid tick or unexpected sequence";
 const INVALID_FILL: &str = "Fill does not match the preceding quote";
 
@@ -79,15 +80,43 @@ impl Session {
 fn run() -> Result<(), Box<dyn Error>> {
     let mut input = io::stdin().lock();
     let mut output = BufWriter::new(io::stdout().lock());
-    let mut line = String::new();
+    let mut line = Vec::with_capacity(MAX_FRAME_BYTES + 1);
     let mut session = Session::default();
 
-    while input.read_line(&mut line)? != 0 {
-        let tick = serde_json::from_str(&line).map_err(|_| "Invalid JSON")?;
+    while input
+        .by_ref()
+        .take((MAX_FRAME_BYTES + 1) as u64)
+        .read_until(b'\n', &mut line)?
+        != 0
+    {
+        if line.ends_with(b"\n") {
+            line.pop();
+        } else if line.len() <= MAX_FRAME_BYTES {
+            return Err("Incomplete frame".into());
+        } else if !line.ends_with(b"\r") {
+            return Err("Frame too large".into());
+        } else {
+            // At the payload limit, a trailing CR only fits as part of CRLF.
+            match input.fill_buf()?.first() {
+                Some(b'\n') => input.consume(1),
+                Some(_) => return Err("Frame too large".into()),
+                None => return Err("Incomplete frame".into()),
+            }
+        }
+        let payload = line.strip_suffix(b"\r").unwrap_or(&line);
+        if payload.contains(&b'\r') {
+            return Err("Invalid frame delimiter".into());
+        }
+        let text = std::str::from_utf8(payload).map_err(|_| "Invalid UTF-8")?;
+        let tick = serde_json::from_str(text).map_err(|_| "Invalid JSON")?;
         session.apply_tick(&tick)?;
-        let quote =
-            json!({ "type": "quote", "seq": session.seq, "bid": session.bid, "ask": session.ask });
-        writeln!(output, "{quote}")?;
+        writeln!(
+            output,
+            "{{\"ask\":{},\"bid\":{},\"seq\":{},\"type\":\"quote\"}}",
+            Value::from(session.ask),
+            Value::from(session.bid),
+            session.seq,
+        )?;
         output.flush()?;
         line.clear();
     }
