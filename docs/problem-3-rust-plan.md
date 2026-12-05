@@ -36,3 +36,25 @@ pnpm -C web benchmark
 ```
 
 The web commands generate bindings and the Wasm module under `.codex/problem3-rust/generated`. `make dev` still launches the existing API and Vite. From a Git checkout, the native mock venue uses the release executable at `rust-agent/target/release/quote-agent`.
+
+## Completion audit (5 December 2026)
+
+All three implementation steps were already committed at `55c265e`. A fresh audit passed Rust formatting/unit tests, all 75 shared tests with the native Rust agent enabled, full replay parity, the production build, and held-out profitability checks. The 22,000-run CLI workload took 118 ms on this host; this isolated number is not a matched speedup claim.
+
+`pnpm -C web --silent benchmark:replay` now compares the unchanged TypeScript oracle with release Rust/Wasm on identical inputs, alternating engine order. It includes serialization and parsing, excludes loading/building, warms both engines, and emits raw timings plus latency percentiles. Two sequential passes each measured 32 paired 1,000-run batches and 10,000 full replay calls per scenario. Wasm won every aggregate batch pair in both passes. These are local timings, not exchange-latency guarantees.
+
+Repeat-pass medians and p99s (TypeScript → Rust/Wasm):
+
+| Scenario | 1,000-run batch median (ms) | Full replay median (µs) | Full replay p99 (µs) |
+|---|---:|---:|---:|
+| Mixed | 28.59 → 6.03 | 26.38 → 136.17 | 61.08 → 309.12 |
+| Quiet | 29.61 → 5.62 | 27.37 → 136.00 | 45.67 → 263.54 |
+| Toxic | 26.59 → 5.45 | 24.88 → 138.29 | 67.67 → 356.08 |
+
+The aggregate speedup does not carry over to the full replay API: formatting and parsing 361 chart points dominates the Wasm call. A separate 10,000-call mixed-flow probe measured median simulation-plus-encoding at 64.88 µs and JSON parsing alone at 62.08 µs. This is an explicit tradeoff of the small JSON adapter. Repeat p99.9 full replay latency ranged from 95–234 µs for TypeScript and 385–2348 µs for Wasm; garbage collection and scheduling tails are included. Batch p99/p99.9 are merely maxima with 32 samples, not reliable high-tail estimates.
+
+Native execution used the existing harness: seed 9000, five runs, 2,000 warm-up and 20,000 measured ticks/run, bursts bounded at 2,048 outstanding ticks. Rust/TypeScript pooled continuous throughput was 1,010,243/343,915 quotes/s, p99 2.29/8.22 ms, p99.9 2.61/9.11 ms. With an 8 ms reader pause per measured burst: 206,225/202,613 quotes/s, p99 10.69/12.21 ms, p99.9 10.88/17.39 ms. Single-tick stressed p99 was 12.13/36.71 µs, p99.9 27.88/66.63 µs. Quotes are validated against the same trace. Rejection timing also completed. Environment: Mac15,12 Apple Silicon, macOS arm64, Node 22.17.0, Rust 1.94.1, pnpm 10.13.1.
+
+The Docker definition now runs Rust unit tests, enables both native agents in shared tests and includes the release agent in the final image. Full-image verification is blocked by Colima's full container disk (28 MB free); no pruning or resize was performed. The three-minute end-to-end mandate remains unverified. The four-page assignment PDF was read in full. README maps the applicable submission requirements and the outstanding candidate details, reviewer access, freeze/deadline and official venue prerequisites. `SUBMISSION.md` follows all eight required sections within 800 words.
+
+No changes to Problem 1, live orders, new branches/worktrees, delegation or PRs were made. Independent review remains outstanding.

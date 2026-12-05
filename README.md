@@ -8,43 +8,97 @@ Problem 3: a quoting agent that earns the spread from ordinary traders while sta
 make run
 ```
 
-This builds the pinned container. The build runs the market-making test suite and fails if any test fails. The container prints the held-out benchmark (22,000 replays over unseen seeds and perturbed markets, under a second) and serves the dashboard at http://localhost:8000.
+This builds the pinned container. The build runs Rust unit tests and the shared market-making suite with both native agents, including Rust/Wasm replay parity, and fails if any test fails. The image includes `/usr/local/bin/quote-agent`. The container prints the held-out benchmark (22,000 replays over unseen seeds and perturbed markets, under a second) and serves the dashboard at http://localhost:8000.
 
 | Command | What it does |
 |---|---|
 | `make run` | Build and test, print the benchmark, serve the UI on :8000 (`make run PORT=8010` if 8000 is taken) |
 | `make test` | Build (runs the market-making tests), then the Python bond-engine suite in the container |
-| `make bench` | Benchmark only, locally (Node 22+ and pnpm) |
+| `make bench` | Benchmark only, locally (Rust/Wasm setup below, Node 22.17.0 and pnpm) |
 | `pnpm -C web test` | Market-making tests locally |
 | `make dev` | API on :8000 plus Vite dev server on :5173 |
+
+### Local Rust/Wasm setup
+
+Use Rust 1.94.1, Node 22.17.0 and pnpm 10.13.1. From a clean checkout:
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo install --locked wasm-bindgen-cli --version 0.2.130
+pnpm -C web install --frozen-lockfile
+cargo build --release --locked --manifest-path rust-agent/Cargo.toml
+RUST_QUOTE_AGENT="$PWD/rust-agent/target/release/quote-agent" pnpm -C web test
+pnpm -C web build
+pnpm -C web benchmark
+```
+
+All web dev/build/test/benchmark commands build release Wasm automatically. Generated bindings live in ignored `.codex/problem3-rust/generated`; the TypeScript replay stays as an independent test oracle. `RUST_QUOTE_AGENT` enables native Rust parity tests; without it, local tests cover the TypeScript agent and Rust/Wasm replay only.
+
+```sh
+# Native mock-protocol sample (no live orders):
+printf '%s\n' '{"type":"tick","seq":1,"mid":1000,"inventory":0,"fill":null}' | rust-agent/target/release/quote-agent
+# After make run builds the image, the same agent is available inside it:
+printf '%s\n' '{"type":"tick","seq":1,"mid":1000,"inventory":0,"fill":null}' | docker run --rm -i yubi quote-agent
+# Loopback walkthrough, inventory caps and execution speed tests:
+pnpm -C web exec node scripts/mock-venue/server.mjs
+# Matched TypeScript versus release Rust/Wasm, including adapter costs and tails:
+pnpm -C web --silent benchmark:replay
+# Native execution throughput, backpressure and latency percentiles:
+pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark-quote-agents.mjs --bounded-load
+```
+
+The walkthrough listens at http://127.0.0.1:4317/. Replay performance uses alternating paired engine order, identical seeds and settings, 10,000 full replay calls and 32 batches of 1,000 replays per scenario. It prints environment, throughput, latency percentiles and raw timings as JSON. Wasm serialization and JSON parsing are included; builds and initialization are excluded. Batch p99/p99.9 are just maxima of 32 samples. Results are local measurements, not live-trading latency guarantees.
 
 ## How it works
 
 ```
-seed ──► replay.ts: seeded order flow (calm / volatile regimes, informed + ordinary traders)
-              │  each event: quote first, then the order and price move arrive
+seed ──► rust-agent/src/replay.rs: seeded orders, fills, ledgers, P&L and drawdown
+              │  quote before observing the next order and price move
               ▼
-        quoting.ts: width = 2 + 1.5 × EWMA|move|; skew = inventory / 3; no quote past ±12 lots
-              │
-              ├──► adaptive ledger ─┐
-fixed 2 or 4 ──► baseline ledger ──┴─► P&L, drawdown, adverse fills, markout, inventory
-                                        │
-                     benchmark.mjs (held-out seeds)    MarketMaking.tsx (dashboard)
+        rust-agent/src/lib.rs: EWMA width, inventory skew, ±12-lot cap
+              ├──► main.rs: native stdin/stdout agent
+              └──► wasm.rs → market-domain.ts → dashboard and held-out benchmark
 
-quote-agent.mjs: the same quoting.ts as a process; JSON tick in → quote out; reconciles fills, halts on bad input
+web/src/replay.ts + quoting.ts: independent TypeScript oracle and reference agent
 ```
 
 | File | Responsibility |
 |---|---|
-| `web/src/quoting.ts` | The strategy: quote distances from recent volatility and inventory |
-| `web/src/replay.ts` | Seeded simulator, ledgers, drawdown, multi-seed `benchmark()` |
+| `rust-agent/src/lib.rs`, `replay.rs`, `wasm.rs` | Shared Rust strategy, simulation, statistics and Wasm exports |
+| `rust-agent/src/main.rs` | Native agent: framing, validation, fill reconciliation, per-quote flush |
+| `web/src/market-domain.ts` | Wasm adapter used by the dashboard and benchmark |
+| `web/src/quoting.ts` | Independent TypeScript quote oracle |
+| `web/src/replay.ts` | Independent TypeScript simulator and aggregate oracle |
+| `tests/test_rust_replay.mjs` | Full replay and ledger parity, aggregate tolerance, perturbed markets and seed wraparound |
 | `web/scripts/quote-agent.mjs` | Standalone agent over line-delimited JSON (local mock protocol) |
 | `web/scripts/benchmark.mjs` | Held-out benchmark printed by `make run` |
 | `web/src/MarketMaking.tsx` | Dashboard (shadcn/ui, RareUI, TradingView Lightweight Charts) |
 | `tests/test_market_making.mjs` | Determinism, inventory and P&L invariants, drawdown, robustness across perturbed markets vs both baselines, best fixed width re-derived from tuning seeds, toxic-flow edge formula vs simulator |
 | `tests/test_quote_agent.mjs` | Agent protocol: streaming, both inventory limits, rejection of malformed or inconsistent messages |
 
-Tuning used seeds 1000–1499 (both the 1.5 multiplier and the 4-tick baseline width). Reported results use seeds 5000–5999 and tests use 9000–9199. Under sustained toxic flow no fixed width has positive expected P&L (the benchmark prints the exact per-order edge), so breaking even is the best possible result there. The live tournament protocol has not been published, so the agent speaks a local JSON protocol.
+Tuning used seeds 1000–1499 (both the 1.5 multiplier and the 4-tick baseline width). Reported results use seeds 5000–5999 and tests use 9000–9199. Under sustained toxic flow no fixed width has positive expected P&L (the benchmark prints the exact per-order edge), so breaking even is the best possible result there. No official wire specification, SDK or sandbox was supplied; the agent speaks the local JSON protocol below.
+
+### Local mock venue contract
+
+Send one JSON tick per frame in well-formed UTF-8 without a byte order mark. End every frame with LF or CRLF. A raw CR is valid only as part of the CRLF terminator. The payload limit is 4,096 bytes, counted before UTF-8 decoding and excluding the terminator. A stream that exceeds the limit fails even while stdin is open.
+
+JSON supports up to 127 nested objects and arrays, counting the outer object. Strings must decode to Unicode scalar values. Every number must convert to a finite IEEE 754 binary64 value, including numbers in extra fields and fields overwritten by duplicate keys.
+
+Each sequential session starts at zero inventory. `seq` starts at 1 and increments by 1. `mid` is an integer from 1 to 1,000,000,000 ticks. `inventory` is the position after the reported fill and must stay within ±12 lots. Use `fill: null` for no fill or `fill: { "side": "bid" | "ask", "price": ... }` for a one-lot fill at the price quoted on that side in the previous response.
+
+The process flushes one `{ "type": "quote", "seq": ..., "bid": ..., "ask": ... }` line per accepted tick. A `null` price disables the side. EOF between frames exits successfully. An incomplete frame at EOF or any other invalid input stops the session with exit code 1 and a diagnostic on stderr. Only quotes for preceding valid frames can reach stdout. Parity checks compare parsed quote fields, the rejection reason and the exit status.
+
+Local recovery starts a fresh process with sequence 1, zero inventory and `fill: null`. Sequence, inventory, prior quotes and volatility history belong to the original process. Replay from the start in a fresh process if the mock venue needs to reconstruct that state.
+
+## Submission readiness against the assignment PDF
+
+- Problem 3 implementation, modular sources, pinned Cargo/pnpm lockfiles and Docker base images, invariant tests, unseen seeds, perturbed markets, UI and eight-section write-up are present. Problem 1 is outside this submission audit.
+- `make run` is the one-command build/test/sample-benchmark/dashboard path. **Its full-image build and the required three-minute end-to-end limit remain unverified:** this machine's Colima container disk is full (28 MB free). Cold installation of the pinned Wasm CLI also contributes build time. No images/volumes were pruned and no VM was resized.
+- The repository is **private**. Confirm designated reviewer access, or explicitly choose to make it public, before submitting its URL to the campus coordinator. No coordinator message or permission change has been made.
+- Fill the candidate's full name, institution and roll number in `SUBMISSION.md`; none is inferred. Freeze the chosen branch, obtain its exact SHA with `git rev-parse HEAD`, and supply that SHA in the coordinator submission. The document's SHA placeholder remains unresolved: a file cannot contain its own commit hash. Agree the report/hash convention with the coordinator and provide the final frozen SHA separately; submitting an earlier SHA would exclude later fixes.
+- The PDF states **Sunday, 5:00 PM IST**, but gives no calendar date. Confirm the applicable Sunday and do not push the submitted branch after that cutoff. A pushed branch here does not constitute submission.
+- Official tournament compatibility, reconnect/resync/cancellation and live opposing agents remain unverified without the venue specification/SDK and sandbox. No live orders were sent. Independent review remains outstanding; delegation was excluded.
+- Earlier AI tooling is recorded in `SUBMISSION.md`; exact engine versions for earlier sessions were not recorded and require candidate confirmation.
 
 ## Bond desk (Problem 1)
 

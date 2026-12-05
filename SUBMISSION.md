@@ -1,108 +1,45 @@
 **Submission Header:** Problem 3 – Adversarial Market-Making Agent
-**Candidate Name:** _[Full Name]_
-**Institution & Roll Identifier:** _[VIT | Roll Number]_
-**GitHub Repository Link:** https://github.com/moKshagna-p/yubi
-**Target Commit Hash:** _[SHA]_
+**Candidate Name:** _[Full Name required]_
+**Institution & Roll Identifier:** _[College | Roll Number required]_
+**GitHub Repository Link:** https://github.com/moKshagna-p/yubi (private; confirm reviewer access)
+**Target Commit Hash:** _[Fill the frozen implementation SHA before submission]_
 
 ## 1. Problem Definition
-A market maker quotes a bid and an ask and earns the spread from ordinary traders. Informed traders trade only when the price is about to move through our quote, so each such fill loses (adverse selection). The agent must profit from ordinary flow, lose little to toxic flow, and respect an inventory limit.
+Earn spreads from ordinary orders while limiting adverse-selection losses and inventory exposure. Sustained informed flow can make every trading width unprofitable; profitability is measured across unseen simulated markets, not promised in every regime.
 
 ## 2. Solution Approach with Use Case
-Before each event the agent quotes from past information only:
+1. Run `make run`: build, test, print the held-out evaluation and open http://localhost:8000.
+2. Compare adaptive quotes with fixed 2-tick and tuned 4-tick baselines on identical orders.
+3. Change flow, seed, informed share and jump size; inspect P&L, inventory, drawdown and adverse fills.
 
-- **Width** = 2 ticks + 1.5 × an exponential average of absolute moves; volatility signals informed flow.
-- **Skew**: quotes shift one tick per 3 lots against inventory.
-- **Hard cap**: no quote that could take inventory past ±12 lots.
-
-Use case: calm markets get 3–4 tick quotes; during 5–9 tick bursts width reaches about 9 ticks, so informed traders cannot profit.
+Before observing each order, width is `2 + round(1.5 × EWMA(|move|))`; EWMA weights the newest move by 0.2. Inventory shifts quotes one tick per three lots. Wider quotes during volatile bursts sacrifice fills to reduce toxic execution. A ±12-lot cap disables the exposed side.
 
 ## 3. User Interface Design
-React dashboard (shadcn/ui, RareUI, TradingView Lightweight Charts). Changing order flow, baseline, seed, informed share or jump size instantly recomputes P&L and inventory charts, KPI cards and a 500-seed held-out table.
+React controls, KPI cards, P&L/inventory charts and a 500-seed comparison use Rust/Wasm. Initialization failures display an error. A separate loopback mock venue demonstrates fills, inventory limits and execution speed.
 
 ## 4. System Architecture & Technical Approach
-- `web/src/quoting.ts` defines the strategy used by the dashboard, replay and TypeScript reference agent.
-- `replay.ts`: seeded simulator (LCG, identical on every machine). Mixed flow switches regimes via a Markov chain; informed share and jump size are hidden from the strategy. All strategies face identical orders.
-- `rust-agent` is the standalone Rust execution agent. It ports the same EWMA, quote width, inventory skew and fill reconciliation over the existing stdin/stdout protocol.
-- `web/scripts/quote-agent.mjs` runs the TypeScript reference over the same mock protocol.
-- `scripts/benchmark.mjs`: the held-out evaluation printed by `make run`.
-
-### Local mock venue contract
-
-Send one JSON tick per frame in well-formed UTF-8 without a byte order mark. End every frame with LF or CRLF. A raw CR is valid only as part of the CRLF terminator. The payload limit is 4,096 bytes, counted before UTF-8 decoding and excluding the terminator. A stream that exceeds the limit fails even while stdin is open.
-
-JSON supports up to 127 nested objects and arrays, counting the outer object. Strings must decode to Unicode scalar values. Every number must convert to a finite IEEE 754 binary64 value, including numbers in extra fields and fields overwritten by duplicate keys.
-
-Each sequential session starts at zero inventory. `seq` starts at 1 and increments by 1. `mid` is an integer from 1 to 1,000,000,000 ticks. `inventory` is the position after the reported fill and must stay within ±12 lots. Use `fill: null` for no fill or `fill: { "side": "bid" | "ask", "price": ... }` for a one-lot fill at the price quoted on that side in the previous response.
-
-The process flushes one `{ "type": "quote", "seq": ..., "bid": ..., "ask": ... }` line per accepted tick. A `null` price disables the side. EOF between frames exits successfully. An incomplete frame at EOF or any other invalid input stops the session with exit code 1 and a diagnostic on stderr. Only quotes for preceding valid frames can reach stdout. Parity checks compare parsed quote fields, the rejection reason and the exit status.
-
-Local recovery starts a fresh process with sequence 1, zero inventory and `fill: null`. Sequence, inventory, prior quotes and volatility history belong to the original process. Replay from the start in a fresh process if the mock venue needs to reconstruct that state.
-
-### Build and verify locally
-
-From the repository root with Rust/Cargo 1.94.1, Node 22.17.0 and pnpm. Cargo uses the exact versions in `rust-agent/Cargo.lock`. Add `--offline` to the Cargo build and test commands when the crates are cached.
-
-```sh
-cargo build --release --locked --manifest-path rust-agent/Cargo.toml
-cargo test --locked --manifest-path rust-agent/Cargo.toml
-RUST_QUOTE_AGENT="$PWD/rust-agent/target/release/quote-agent" pnpm -C web test
-printf '%s\n' '{"type":"tick","seq":1,"mid":1000,"inventory":0,"fill":null}' \
-  | rust-agent/target/release/quote-agent
-```
-
-### Walkthrough and execution benchmarks
-
-After building the Rust release binary, start the mock venue and open `http://127.0.0.1:4317/`. Choose either inventory-limit scenario, run the walkthrough, and download the aligned price and latency chart as a PNG. **Run speed test** measures the quiet, stressed, inventory-limit and price-bound workloads. The server listens on loopback and sends ticks to local processes.
-
-```sh
-pnpm -C web exec node scripts/mock-venue/server.mjs
-```
-
-The command-line benchmarks return JSON. The default quote test measures 100,000 round trips per agent and workload after warm-up. The rejection test measures time to the first stderr diagnostic in 40 warmed sessions per agent and case, and reports process startup separately.
-
-The bounded-load mode runs five sessions per agent and reader profile. Each session warms up for 2,000 ticks and measures 20,000 stressed ticks. The venue offers at most 2,048 ticks in one burst and reads all replies before offering another. The slow reader pauses stdout consumption for 8 ms at the start of each measured burst. Reports include throughput, mean and peak in-flight ticks, and p99 and p99.9 latency. In-flight ticks are those the venue has offered and still awaits. Latency starts at burst submission and includes pipe queueing and time the reader spends paused.
-
-```sh
-pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark-quote-agents.mjs
-pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark-quote-rejections.mjs
-mkdir -p .codex/mock-venue-hardening
-pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning \
-  scripts/benchmark-quote-agents.mjs --bounded-load > .codex/mock-venue-hardening/bounded-load.json
-```
+`rust-agent/src/lib.rs` shares quote math between the native sequential agent and replay. `replay.rs` generates seeded LCG orders, regime changes, one-lot fills, cash/inventory ledgers and sample-statistic summaries. Quotes use completed events only; hidden market parameters never reach the strategy. `wasm.rs` exposes the replay through `web/src/market-domain.ts` to the dashboard and CLI. The unchanged TypeScript replay is the parity oracle. Lockfiles and exact dependencies/base-image digests pin builds; README documents tool setup and the mock wire contract.
 
 ## 5. Invariants, Concurrency & Edge Conditions
-`pnpm test` gates the Docker build:
-- Same seed gives identical results; different seeds diverge.
-- |inventory| ≤ 12 always; at most one lot per event; fills equal inventory changes.
-- P&L equals cash + inventory × mid; drawdown matches a recomputation from the P&L path.
-- Unseen seeds, four perturbed markets: adaptive beats the 2-tick spread on mean P&L, win rate and drawdown, and the 4-tick spread on drawdown and worst run (≥1.5× its mean/σ outside toxic flow).
-- The 4-tick width is re-derived from tuning seeds; the toxic-flow formula matches the simulator.
-- Agent process: rejects malformed JSON, skipped ticks, invalid prices, inventory past the cap, fills at unquoted prices and unreconciled inventory, emitting nothing after a bad message.
-- With `RUST_QUOTE_AGENT` set, the same harness checks both agents. It covers a 3,000-tick batch, quiet and stressed traces, price bounds, both inventory limits, negative skew and half-tick width rounding. Wire tests cover fragmented UTF-8 and CRLF, byte limits, incomplete frames, parser parity and rejection with valid input queued behind a bad frame. Recovery tests cover a fresh process after rejection, stale sequence and fill rejection, and quoting and fills in the fresh session. A Rust unit test checks ties and adjacent floating-point values.
+Tests enforce |inventory| ≤12, one-lot fills, fill/inventory reconciliation, cash + inventory × mid P&L, recomputed drawdown and deterministic seeds. Full Rust/Wasm points and ledgers match TypeScript exactly; aggregates match within 1e−10 across regimes, perturbed markets, both baselines and 32-bit seed boundaries.
 
-Concurrency: one sequential session per agent; replays share no state.
+Both native agents face fragmented UTF-8, LF/CRLF, the 4,096-byte payload bound, malformed/nonfinite JSON, skipped sequences, unquoted fills, both caps and fresh-process recovery. Invalid input fails closed; accepted quotes flush immediately. Each process owns one sequential session; replays share no mutable state. Verification: 75 shared tests and Rust rounding tests pass.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-Seeds 5000–5999 (tuned on 1000–1499); 360 one-lot orders per run; no fees or latency; P&L in ticks. Baselines: the tightest spread (2 ticks) and the most profitable fixed width on tuning seeds (4). Adaptive / 2-tick / 4-tick:
+Apple Silicon Mac15,12; macOS arm64; Rust 1.94.1 release/Wasm, Node 22.17.0, pnpm 10.13.1. Tuning seeds 1000–1499; evaluation 5000–5999, 360 orders/run, no fees/latency. Adaptive / fixed-2 / fixed-4 mean P&L (ticks):
 
-| Market | Flow | Mean P&L | Mean/σ | Max drawdown |
-|---|---|---|---|---|
-| Default | Mixed | 367 / 207 / 403 | 2.6 / 0.5 / 1.0 | 731 / 2,325 / 2,424 |
-| Default | Quiet | 614 / 522 / 632 | 9.9 / 3.1 / 3.9 | 111 / 400 / 371 |
-| Default | Toxic | −4 / −738 / −292 | 0.0 / −1.0 / −0.4 | 825 / 4,414 / 4,012 |
-| 90% informed | Toxic | −26 / −1,072 / −560 | −0.2 / −1.4 / −0.7 | 748 / 4,455 / 4,069 |
+| Flow | Mean P&L | Maximum drawdown |
+|---|---|---|
+| Mixed | 367 / 207 / 403 | 731 / 2325 / 2424 |
+| Quiet | 614 / 522 / 632 | 111 / 400 / 371 |
+| Toxic | −4 / −738 / −292 | 825 / 4414 / 4012 |
 
-The 4-tick spread earns about 5% more outside toxic flow, with 2.5× worse mean/σ and 3× deeper drawdowns: our edge is risk, not raw profit. 22,000 replays run in 0.6 s.
+`pnpm -C web --silent benchmark:replay` alternates matched engine order. Two passes, each 32 paired 1,000-run batches/scenario, favor Wasm in every pair. Repeat mixed batch median: TypeScript 28.59 ms versus Wasm 6.03 ms. Full 361-point replay median/p99: 26.38/61.08 µs versus 136.17/309.12 µs (10,000 calls); serialization/parsing included, initialization excluded. Native bounded-load throughput: Rust 1.01M versus TypeScript 344k quotes/s; p99 2.29 versus 8.22 ms. With 8 ms reader pauses: 206k versus 203k quotes/s; p99 10.69 versus 12.21 ms. README gives reproduction commands.
 
 ## 7. Trade-Off Analysis & Scalability Limits
-- **Rules over learning.** Two explainable parameters are hard to overfit; a learned policy would overfit the simulator.
-- **Breaking even is optimal under toxic flow.** Ordinary fills earn width w; informed fills lose |move| − w. Expected P&L per order is −2.16 at w=2, −0.87 at w=4 and 0 only at w≥9: no width profits, so stepping back is the best response.
-- **Simplified microstructure.** No queue position, latency, fees or multi-lot orders.
-- **Live venue unverified.** The challenge brief says Problem 3 enters the bonus tournament automatically and describes a head-to-head live final. The Rust binary speaks the repository's local mock protocol. Verifying official Yubi reconnect, resync and cancellation requires the wire specification or SDK and a sandbox.
+Rules stay explainable; unseen markets test generalization. Fixed-4 earns more in default calm/mixed flow; adaptive improves risk, not universal profit. Full chart serialization outweighs Wasm compute savings. At 10× replay demand, point serialization/main-thread work becomes a bottleneck: move batches into a worker and transfer compact arrays. Native pipes/reader pauses dominate execution throughput; partition independent sessions before changing per-quote flush semantics. No fees, queue priority or multi-lot execution is modeled.
+
+Official integration needs the venue specification/SDK and sandbox; reconnect/resync/cancellation and live opposing agents remain unverified. Full Docker initialization and the PDF's three-minute requirement remain unverified because Colima is full. Independent review remains outstanding.
 
 ## 8. AI Assistance Audit Log
-Tools: OpenAI Codex, Claude Code.
-- **Tests silently skipped.** The AI's script ran only the agent test. `pnpm test` covers both and gates the build.
-- **Strawman baseline.** Testing wider fixed spreads showed a 4-tick spread out-earned the agent; we added it as a baseline and restated the claim as risk-adjusted.
-- **Misleading parameter sweep.** An AI-written sweep reported identical results for five multipliers because Node's module cache reused the first strategy. With unique paths, stress loss fell from −92 to −4.
-- **Theme collision.** shadcn's `muted` token overrode our text colour; caught in diff review.
+Recorded utilities: OpenAI Codex and Claude Code; this audit uses GPT-6.1-Sol. Earlier engine versions require confirmation. An AI comparison omitted the stronger fixed-width baseline. Testing widths 1–12 exposed fixed-4's higher mean profit; adding it corrected the claim to risk-adjusted performance. An AI sweep also reused Node's cached strategy module; unique module paths exposed differing results and corrected tuning.
