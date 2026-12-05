@@ -23,7 +23,7 @@ React controls, KPI cards, P&L/inventory charts and a 500-seed comparison use Ru
 ## 5. Invariants, Concurrency & Edge Conditions
 Tests enforce |inventory| ≤12, one-lot fills, fill/inventory reconciliation, cash + inventory × mid P&L, recomputed drawdown and deterministic seeds. Full Rust/Wasm points and ledgers match TypeScript exactly; aggregates match within 1e−10 across regimes, perturbed markets, both baselines and 32-bit seed boundaries.
 
-Both native agents face fragmented UTF-8, LF/CRLF, the 4,096-byte payload bound, malformed/nonfinite JSON, skipped sequences, unquoted fills, both caps and fresh-process recovery. Invalid input fails closed; accepted quotes flush immediately. Each process owns one sequential session; replays share no mutable state. Verification: 77 shared tests and Rust rounding tests pass.
+Both native agents face fragmented UTF-8, LF/CRLF, the 4,096-byte payload bound, malformed/nonfinite JSON, skipped sequences, unquoted fills, both caps and fresh-process recovery. Invalid input fails closed; accepted quotes flush immediately. Each process owns one sequential session; replays share no mutable state. Verification: 79 shared tests and Rust rounding tests pass.
 
 ## 6. Empirical Benchmarks & Performance Metrics
 Apple Silicon Mac15,12; macOS arm64; Rust 1.94.1 release/Wasm, Node 22.17.0, pnpm 10.13.1. Tuning seeds 1000–1499; evaluation 5000–5999, 360 orders/run, no fees/latency. Adaptive / fixed-2 / fixed-4 mean P&L (ticks):

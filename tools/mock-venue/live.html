@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Continuous market tests | Yubi</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f6f3;
+      --panel: #fff;
+      --rule: #d4dad5;
+      --ink: #242b29;
+      --muted: #535e59;
+      --accent: #265e50;
+      --error: #993d34;
+      --fixed: #8b775a;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font:
+        15px/1.5 'Avenir Next',
+        system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 1380px;
+      margin: 36px auto;
+      padding: 0 24px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 22px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(27px, 4vw, 38px);
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+    }
+    h2 {
+      margin: 0;
+      font-size: 21px;
+    }
+    p {
+      margin: 6px 0;
+      color: var(--muted);
+    }
+    a {
+      color: var(--accent);
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      padding: 10px 18px;
+      border: 1px solid var(--accent);
+      border-radius: 5px;
+      cursor: pointer;
+      min-height: 44px;
+      color: var(--accent);
+      background: var(--panel);
+    }
+    #start {
+      background: var(--accent);
+      color: #fff;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+    .status {
+      margin: 18px 0 8px;
+      min-height: 24px;
+    }
+    .error {
+      color: var(--error);
+    }
+    .summary {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .market {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: var(--panel);
+      padding: 18px;
+      min-width: 0;
+    }
+    .note {
+      font-size: 12px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 20px 0;
+    }
+    dt {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    dd {
+      margin: 3px 0 0;
+      font-size: clamp(16px, 2vw, 22px);
+      font-variant-numeric: tabular-nums;
+    }
+    dd small {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 190px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 12px;
+      margin-top: 16px;
+      white-space: nowrap;
+    }
+    th,
+    td {
+      text-align: right;
+      padding: 7px 3px;
+      border-bottom: 1px solid var(--rule);
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      font-weight: 500;
+      color: var(--muted);
+    }
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+    .table-wrap {
+      overflow: auto;
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend span:first-child {
+      color: var(--accent);
+    }
+    .method {
+      font-size: 13px;
+      margin-top: 24px;
+      max-width: 1000px;
+    }
+    .empty {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .good {
+      color: var(--accent);
+    }
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .market {
+        padding: 16px;
+      }
+      canvas {
+        height: 220px;
+      }
+      main {
+        padding: 0 16px;
+        margin-top: 24px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <h1>Continuous market tests</h1>
+        <p>Quiet, mixed and toxic flow. Fresh mock sessions, matched engine results.</p>
+        <a href="/">Quote-process walkthrough and speed test</a>
+      </div>
+      <div class="actions">
+        <button id="start">Start continuous tests</button><button id="stop" disabled>Stop</button>
+      </div>
+    </header>
+    <p id="status" class="status" role="status">Ready. Start to benchmark all three markets.</p>
+    <div class="summary">
+      <span>Round <strong id="round">—</strong></span
+      ><span>Seeds <strong id="seeds">—</strong></span
+      ><span>Matched replay pairs <strong id="pairs">0</strong></span
+      ><span id="parity">Waiting for results</span>
+    </div>
+    <div class="grid" id="markets"></div>
+    <p class="method">
+      Every round evaluates 100 independent 360-order sessions per market, starting flat each time,
+      against a fixed 4-tick strategy. Mean P&amp;L is per session; drawdown is the worst within the
+      current batch. Charts show the latest session. No fees or latency are included in simulated
+      P&amp;L.
+    </p>
+    <p class="method">
+      Timing compares Node-hosted release Rust/Wasm with TypeScript on identical inputs, alternating
+      engine order. It includes full replay construction and Wasm transfer; parity/inventory checks,
+      chart rendering and the pacing delay are outside timing. After 200 warm-up calls per
+      engine/market, percentiles use the latest 10,000 calls at most. Early p99 estimates use fewer
+      samples. The next round starts about once per second; Stop ends measurement.
+    </p>
+  </main>
+  <script type="module">
+    const get = (id) => document.getElementById(id)
+    const labels = { quiet: 'Quiet', mixed: 'Mixed', stress: 'Toxic' }
+    const descriptions = {
+      quiet: 'Calm prices, few informed traders.',
+      mixed: 'Calm flow with volatile bursts.',
+      stress: 'Sustained volatility and toxic orders.',
+    }
+    const cards = {}
+    let source = null,
+      last = null
+    for (const mode of ['quiet', 'mixed', 'stress']) {
+      const card = document.createElement('section')
+      card.className = 'market'
+      card.setAttribute('aria-label', labels[mode] + ' market')
+      card.innerHTML = `<h2>${labels[mode]}</h2><p class="note">${descriptions[mode]}</p><dl class="metrics"><div><dt>Mean P&amp;L / session</dt><dd data-pnl>—</dd></div><div><dt>Worst drawdown / batch</dt><dd data-dd>—</dd></div></dl><p data-inventory class="note">Inventory checks waiting</p><canvas role="img" aria-label="${labels[mode]} latest session P&L: adaptive and fixed 4-tick"></canvas><div class="legend"><span>Adaptive</span><span>Fixed 4-tick</span></div><p data-seed class="note">Latest session waiting</p><div class="table-wrap"><table><caption class="empty">Compute latency and throughput</caption><thead><tr><th>Engine</th><th>p50 µs</th><th>p99 µs</th><th>Replays/s</th></tr></thead><tbody><tr><td>TypeScript</td><td data-ts-p50>—</td><td data-ts-p99>—</td><td data-ts-rate>—</td></tr><tr><td>Rust/Wasm</td><td data-rust-p50>—</td><td data-rust-p99>—</td><td data-rust-rate>—</td></tr></tbody></table></div><p data-samples class="note">No measured calls yet</p>`
+      get('markets').append(card)
+      cards[mode] = card
+    }
+    const fmt = (value, digits = 0) =>
+      value.toLocaleString('en-IN', {
+        maximumFractionDigits: digits,
+        minimumFractionDigits: digits,
+      })
+    function draw(canvas, path) {
+      const width = canvas.clientWidth,
+        height = canvas.clientHeight,
+        dpr = devicePixelRatio || 1
+      canvas.width = Math.round(width * dpr)
+      canvas.height = Math.round(height * dpr)
+      const ctx = canvas.getContext('2d')
+      ctx.scale(dpr, dpr)
+      ctx.clearRect(0, 0, width, height)
+      if (!path) return
+      const values = path.flat(),
+        low = Math.min(0, ...values),
+        high = Math.max(1, ...values),
+        span = high - low
+      const left = 38,
+        right = 8,
+        top = 14,
+        bottom = 23
+      const x = (i) => left + (i / (path.length - 1)) * (width - left - right),
+        y = (v) => top + ((high - v) / span) * (height - top - bottom)
+      ctx.font = '11px system-ui'
+      ctx.fillStyle = '#535e59'
+      ctx.strokeStyle = '#e2e7e2'
+      ctx.lineWidth = 1
+      const ticks = [low, high]
+      if (Math.abs(y(0) - y(low)) > 18 && Math.abs(y(0) - y(high)) > 18) ticks.push(0)
+      for (const value of ticks) {
+        ctx.beginPath()
+        ctx.moveTo(left, y(value))
+        ctx.lineTo(width - right, y(value))
+        ctx.stroke()
+        ctx.fillText(String(Math.round(value)), 0, y(value) + 3)
+      }
+      ctx.fillText('0', left, height - 4)
+      ctx.fillText('360 orders', width - 72, height - 4)
+      for (const [column, color] of [
+        [1, '#8b775a'],
+        [0, '#265e50'],
+      ]) {
+        ctx.beginPath()
+        ctx.strokeStyle = color
+        ctx.lineWidth = column === 0 ? 2 : 1.5
+        ctx.setLineDash(column === 0 ? [] : [4, 3])
+        path.forEach((point, i) =>
+          i ? ctx.lineTo(x(i), y(point[column])) : ctx.moveTo(x(i), y(point[column])),
+        )
+        ctx.stroke()
+      }
+      ctx.setLineDash([])
+    }
+    function render(report) {
+      last = report
+      get('round').textContent = fmt(report.round)
+      get('seeds').textContent = report.firstSeed + '–' + report.lastSeed
+      get('pairs').textContent = fmt(report.checkedPairs)
+      get('parity').textContent = 'All results match · inventory within ±12'
+      get('parity').className = 'good'
+      if (get('status').textContent !== 'Running · 100 paired sessions per market each round')
+        get('status').textContent = 'Running · 100 paired sessions per market each round'
+      get('status').className = 'status good'
+      for (const [mode, result] of Object.entries(report.markets)) {
+        const card = cards[mode],
+          set = (selector, text) => (card.querySelector(selector).textContent = text)
+        set('[data-pnl]', fmt(result.meanPnl, 1) + ' ticks')
+        set('[data-dd]', fmt(result.maxDrawdown) + ' ticks')
+        set(
+          '[data-inventory]',
+          'Peak inventory ' +
+            result.peakInventory +
+            '/12 · fixed mean ' +
+            fmt(result.fixedMeanPnl, 1) +
+            ' ticks · fixed drawdown ' +
+            fmt(result.fixedDrawdown),
+        )
+        set(
+          '[data-seed]',
+          'Latest seed ' +
+            result.latestSeed +
+            ' · ends ' +
+            fmt(result.path.at(-1)[0]) +
+            ' vs fixed ' +
+            fmt(result.path.at(-1)[1]) +
+            ' ticks',
+        )
+        for (const [engine, prefix] of [
+          ['TypeScript', 'ts'],
+          ['RustWasm', 'rust'],
+        ]) {
+          const t = result.timing[engine]
+          set(`[data-${prefix}-p50]`, fmt(t.p50Us, 2))
+          set(`[data-${prefix}-p99]`, fmt(t.p99Us, 2))
+          set(`[data-${prefix}-rate]`, fmt(t.replaysPerSecond))
+        }
+        set(
+          '[data-samples]',
+          fmt(result.timing.RustWasm.samples) + ' measured calls per engine in this window',
+        )
+        draw(card.querySelector('canvas'), result.path)
+      }
+    }
+    function stop(message, error = false) {
+      source?.close()
+      source = null
+      get('start').disabled = false
+      get('stop').disabled = true
+      get('status').textContent = message
+      get('status').className = 'status' + (error ? ' error' : '')
+    }
+    get('start').addEventListener('click', () => {
+      if (source) return
+      last = null
+      get('start').disabled = true
+      get('stop').disabled = false
+      get('status').textContent = 'Warming up both engines…'
+      get('status').className = 'status'
+      source = new EventSource('/live-stream')
+      source.addEventListener('round', (event) => render(JSON.parse(event.data)))
+      source.addEventListener('failed', (event) => stop(JSON.parse(event.data).message, true))
+      source.addEventListener('stopped', () =>
+        stop('Stopped. Last completed results remain visible.'),
+      )
+      source.onerror = () =>
+        stop('Connection interrupted. Start again to begin a fresh measurement.', true)
+    })
+    get('stop').addEventListener('click', async () => {
+      stop('Stopping…')
+      try {
+        await fetch('/live-stop', { method: 'POST' })
+        await observe()
+      } catch {
+        stop('Unable to reach the local server.', true)
+      }
+    })
+    addEventListener('resize', () => {
+      if (last)
+        for (const [mode, result] of Object.entries(last.markets))
+          draw(cards[mode].querySelector('canvas'), result.path)
+    })
+    async function observe() {
+      if (source) return
+      try {
+        const state = await fetch('/live-status', { cache: 'no-store' }).then((r) => r.json())
+        if (source) return
+        if (state.latest && state.latest.round !== last?.round) render(state.latest)
+        get('start').disabled = state.running
+        get('stop').disabled = !state.running
+        if (state.failure) {
+          stop(state.failure, true)
+          get('parity').textContent = 'Check failed; measurement stopped'
+          get('parity').className = 'error'
+        } else if (!state.running && last) {
+          get('status').textContent = 'Stopped. Last completed results remain visible.'
+          get('status').className = 'status'
+        }
+      } catch {
+        if (!source) stop('Unable to reach the local server.', true)
+      }
+    }
+    const observer = setInterval(observe, 1000)
+    observe()
+    addEventListener('pagehide', () => {
+      clearInterval(observer)
+      source?.close()
+    })
+  </script>
+</html>

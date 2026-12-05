@@ -16,7 +16,7 @@ RUN corepack enable pnpm && pnpm install --frozen-lockfile
 COPY web/ ./
 COPY tests/ /app/tests/
 COPY benchmarks/scripts/ /app/benchmarks/scripts/
-COPY tools/quote-agent.mjs /app/tools/quote-agent.mjs
+COPY tools/ /app/tools/
 COPY scripts/build-wasm.sh /app/scripts/build-wasm.sh
 COPY --from=market /app/web/src/wasm/generated ./src/wasm/generated
 COPY --from=market /app/target/release/quote-agent /usr/local/bin/quote-agent

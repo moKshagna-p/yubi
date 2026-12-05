@@ -67,10 +67,16 @@ Every accepted tick flushes one quote. Invalid framing, sequence, inventory or f
 | `make bench` | Evaluate unseen seeds and perturbed markets |
 | `make bench-replay` | Compare TypeScript and Rust/Wasm throughput and latency tails |
 | `make bench-agent` | Compare native throughput under continuous and paused readers |
-| `make demo` | Start the loopback mock venue at http://127.0.0.1:4317 |
+| `make demo` | Start the loopback mock venue; continuous quiet/mixed/toxic tests at http://127.0.0.1:4317/live |
 | `pnpm -C web --silent benchmark --json` | Emit the held-out strategy evaluation as JSON |
 
 `make test` enables the native Rust executable. Running `pnpm -C web test` directly covers the TypeScript agent and Rust/Wasm replay; set `RUST_QUOTE_AGENT` to include native Rust parity.
+
+## Continuous mock tests
+
+Run `make demo` and open **http://127.0.0.1:4317/live**. Start runs all three market regimes together, with 100 fresh independent sessions per regime each round. Every full Rust/Wasm replay is checked against TypeScript on the same seed and the ±12-lot inventory ceiling is enforced. The view shows per-session P&L, batch drawdown, the latest session path and rolling compute-latency/throughput measurements.
+
+Stop ends measurement and retains the last completed results. Other tabs can observe the active run without starting competing benchmark loops. Closing the originating tab also stops its run. A failed check stops the run and keeps the failure visible. Each new run starts its seed sequence at 5000; windows hold at most 10,000 measured calls per engine/market. Warm-up, transport, validation, rendering and pacing are excluded from the compute timer; full replay construction and Wasm transfer are included. These are local repeated mock sessions, with no live orders.
 
 ## Repository layout
 

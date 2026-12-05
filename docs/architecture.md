@@ -56,3 +56,9 @@ The production container builds Rust and Wasm, runs the shared checks, builds st
 Tests cover deterministic seeds, exact point/ledger parity, aggregate tolerances, seed wraparound, all market regimes, parameter extremes, inventory caps, P&L and drawdown identities, malformed streams and fresh-process recovery. The TypeScript oracle remains intentionally independent.
 
 There is one sequential session per agent process and no shared replay state. Thread pools, unsafe zero-copy views, caching, multi-lot execution and an official venue adapter are outside the current design. Full-image runtime verification and independent review remain outstanding; see the [submission checklist](submission-checklist.md).
+
+## Continuous local measurement
+
+The loopback mock venue exposes `/live` for quiet, mixed and toxic replay sessions. One active SSE connection runs paired Rust/Wasm and TypeScript batches sequentially, sharing identical seeds and alternating engine order. The server validates complete results and inventory bounds before publishing a round. Histories are bounded to 10,000 timings per engine/market; response backpressure and client disconnects are respected.
+
+Read-only `/live-status` allows other tabs to observe the same run. A same-site POST to `/live-stop` aborts it. The ordinary native walkthrough and speed test share the one-active-test guard, so they do not run alongside the live replay loop. The production static dashboard does not host these development endpoints.

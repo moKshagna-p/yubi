@@ -6,6 +6,7 @@ import { createServer } from 'node:http'
 import { createInterface } from 'node:readline'
 import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
+import { liveStatus, stopLive, streamLive } from './live.mjs'
 
 const rust = fileURLToPath(new URL('../../target/release/quote-agent', import.meta.url))
 const reference = fileURLToPath(new URL('../quote-agent.mjs', import.meta.url))
@@ -129,14 +130,19 @@ async function speed(response) {
 let active = false
 const server = createServer(async (request, response) => {
   const [path, query] = request.url.split('?', 2)
-  if (request.method === 'GET' && path === '/') {
+  if (request.method === 'GET' && ['/', '/live'].includes(path)) {
     try {
-      const html = await readFile(page)
+      const html = await readFile(path === '/live' ? new URL('./live.html', import.meta.url) : page)
       response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }).end(html)
     } catch {
       response.writeHead(503).end('The mock venue view is being prepared. Reload shortly.')
     }
-  } else if (request.method === 'GET' && ['/stream', '/speed'].includes(path)
+  } else if (request.method === 'GET' && path === '/live-status') {
+    response.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify(liveStatus()))
+  } else if (request.method === 'POST' && path === '/live-stop' && request.headers['sec-fetch-site'] !== 'cross-site') {
+    stopLive()
+    response.writeHead(204).end()
+  } else if (request.method === 'GET' && ['/stream', '/speed', '/live-stream'].includes(path)
     && request.headers['sec-fetch-site'] !== 'cross-site') {
     const scenario = scenarios.get(new URLSearchParams(query).get('scenario') ?? 'long-cap')
     if (path === '/stream' && !scenario) {
@@ -150,7 +156,7 @@ const server = createServer(async (request, response) => {
     }
     active = true
     try {
-      await (path === '/speed' ? speed(response) : stream(response, scenario))
+      await (path === '/live-stream' ? streamLive(response) : path === '/speed' ? speed(response) : stream(response, scenario))
     } finally {
       active = false
     }
@@ -159,4 +165,4 @@ const server = createServer(async (request, response) => {
   }
 }).listen(4317, '127.0.0.1', () => console.log('Local mock venue at http://127.0.0.1:4317/'))
 
-process.once('SIGTERM', () => server.close())
+process.once('SIGTERM', () => { server.close(); server.closeAllConnections() })
