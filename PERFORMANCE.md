@@ -128,8 +128,8 @@ make test
 make bench
 make bench-replay
 make bench-agent
-pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark-quote-agents.mjs
-pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark-quote-rejections.mjs
+pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning ../benchmarks/scripts/quote-agents.mjs
+pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning ../benchmarks/scripts/rejections.mjs
 pnpm -C web --silent benchmark --json > benchmarks/results/strategy.json
 ```
 
@@ -140,7 +140,7 @@ The figures are committed PNGs and require no charting dependency to read or run
 ```sh
 python3 -m venv .venv-charts
 .venv-charts/bin/python -m pip install -r benchmarks/requirements.txt
-.venv-charts/bin/python benchmarks/render_charts.py
+.venv-charts/bin/python benchmarks/scripts/render_charts.py
 ```
 
 ## Verification and limits

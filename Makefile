@@ -32,10 +32,10 @@ bench-replay:  ## Matched TypeScript/Rust-Wasm timing, including transfer costs
 	pnpm -C web --silent benchmark:replay
 
 bench-agent: build  ## Native throughput, latency and reader backpressure
-	pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark-quote-agents.mjs --bounded-load
+	pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning ../benchmarks/scripts/quote-agents.mjs --bounded-load
 
 demo: build  ## Local mock venue at http://127.0.0.1:4317
-	pnpm -C web exec node scripts/mock-venue/server.mjs
+	pnpm -C web exec node ../tools/mock-venue/server.mjs
 
 dev:  ## Dashboard development server
 	pnpm -C web dev

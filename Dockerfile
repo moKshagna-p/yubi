@@ -5,9 +5,9 @@ RUN rustup target add wasm32-unknown-unknown \
     && cargo install --locked wasm-bindgen-cli --version 0.2.130
 COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
 COPY src/ ./src/
-COPY web/scripts/build-market.sh ./web/scripts/build-market.sh
+COPY scripts/build-wasm.sh ./scripts/build-wasm.sh
 RUN cargo test --locked && cargo build --release --locked \
-    && sh web/scripts/build-market.sh
+    && sh scripts/build-wasm.sh
 
 FROM node:22.17.0-slim@sha256:b04ce4ae4e95b522112c2e5c52f781471a5cbc3b594527bcddedee9bc48c03a0 AS web
 WORKDIR /app/web
@@ -15,7 +15,10 @@ COPY web/package.json web/pnpm-lock.yaml ./
 RUN corepack enable pnpm && pnpm install --frozen-lockfile
 COPY web/ ./
 COPY tests/ /app/tests/
-COPY --from=market /app/web/src/generated ./src/generated
+COPY benchmarks/scripts/ /app/benchmarks/scripts/
+COPY tools/quote-agent.mjs /app/tools/quote-agent.mjs
+COPY scripts/build-wasm.sh /app/scripts/build-wasm.sh
+COPY --from=market /app/web/src/wasm/generated ./src/wasm/generated
 COPY --from=market /app/target/release/quote-agent /usr/local/bin/quote-agent
 ENV YUBI_MARKET_WASM_PREBUILT=1 RUST_QUOTE_AGENT=/usr/local/bin/quote-agent
 RUN pnpm build && pnpm test && pnpm --silent benchmark > dist/benchmark.txt

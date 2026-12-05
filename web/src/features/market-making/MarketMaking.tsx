@@ -2,9 +2,9 @@ import { useDeferredValue, useId, useMemo, useState, type ReactNode } from 'reac
 import { MotionConfig, motion } from 'motion/react'
 import NumberFlow from '@number-flow/react'
 import { ArrowUpRight, RotateCcw, Shuffle } from 'lucide-react'
-import { benchmark, initMarket, marketConfig, runReplay, type Scenario, type StrategyResult } from './market-domain'
+import { benchmark, initMarket, marketConfig, runReplay, type Scenario, type StrategyResult } from '../../wasm/market'
 import { ReplayChart } from './ReplayChart'
-import { Tip } from './Tip'
+import { Tip } from '../../components/Tip'
 import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/utils'
 

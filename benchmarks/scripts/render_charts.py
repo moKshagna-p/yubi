@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "benchmarks/results"
 OUT = ROOT / "docs/assets/performance"
 COLORS = {"Old Wasm": "#fbbf24", "TypeScript": "#386bea", "Rust Wasm": "#25c7b3", "Rust": "#25c7b3", "Adaptive": "#25c7b3", "Fixed 2": "#386bea", "Fixed 4": "#fbbf24", "Before": "#fbbf24", "After": "#25c7b3"}

@@ -5,9 +5,9 @@ import { accessSync, constants } from 'node:fs'
 import { createInterface } from 'node:readline'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { INVENTORY_LIMIT, quoteDistances } from '../web/src/quoting.ts'
+import { INVENTORY_LIMIT, quoteDistances } from '../../web/src/reference/quoting.ts'
 
-const agent = fileURLToPath(new URL('../web/scripts/quote-agent.mjs', import.meta.url))
+const agent = fileURLToPath(new URL('../../tools/quote-agent.mjs', import.meta.url))
 const args = ['--experimental-strip-types', '--disable-warning=ExperimentalWarning', agent]
 const commands = [{ name: 'TypeScript', command: process.execPath, args }]
 if (process.env.RUST_QUOTE_AGENT) {

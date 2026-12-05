@@ -5,13 +5,13 @@
   "type": "module",
   "packageManager": "pnpm@10.13.1",
   "scripts": {
-    "build:market": "sh scripts/build-market.sh",
+    "build:market": "sh ../scripts/build-wasm.sh",
     "dev": "pnpm --silent run build:market && vite",
     "build": "pnpm --silent run build:market && tsc -b && vite build",
     "lint": "oxlint",
-    "test": "pnpm --silent run build:market && node --experimental-strip-types --disable-warning=ExperimentalWarning --test ../tests/test_market_making.mjs ../tests/test_quote_agent.mjs ../tests/test_rust_replay.mjs ../tests/test_benchmark_cli.mjs",
-    "benchmark:replay": "pnpm --silent run build:market && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark-replay.mjs",
-    "benchmark": "pnpm --silent run build:market && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark.mjs",
+    "test": "pnpm --silent run build:market && node --experimental-strip-types --disable-warning=ExperimentalWarning --test ../tests/*/*.test.mjs",
+    "benchmark:replay": "pnpm --silent run build:market && node --experimental-strip-types --disable-warning=ExperimentalWarning ../benchmarks/scripts/replay.mjs",
+    "benchmark": "pnpm --silent run build:market && node --experimental-strip-types --disable-warning=ExperimentalWarning ../benchmarks/scripts/strategy.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

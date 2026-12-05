@@ -1,8 +1,8 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")/.."
 
-generated=web/src/generated
+generated=web/src/wasm/generated
 if [ "${YUBI_MARKET_WASM_PREBUILT:-0}" = 1 ]; then
     test -s "$generated/market.js" && test -s "$generated/market.d.ts" && test -s "$generated/market_bg.wasm"
     exit $?

@@ -2,12 +2,12 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { benchmark, DEFAULT_MARKET, BEST_FIXED_SPREAD } from '../web/src/replay.ts'
+import { benchmark, DEFAULT_MARKET, BEST_FIXED_SPREAD } from '../../web/src/reference/replay.ts'
 
 test('benchmark JSON includes the evaluated workloads and matches the reference strategy result', () => {
   const report = JSON.parse(execFileSync(process.execPath, [
     '--experimental-strip-types', '--disable-warning=ExperimentalWarning',
-    fileURLToPath(new URL('../web/scripts/benchmark.mjs', import.meta.url)), '--json',
+    fileURLToPath(new URL('../../benchmarks/scripts/strategy.mjs', import.meta.url)), '--json',
   ], { encoding: 'utf8', timeout: 20_000 }))
   assert.equal(report.replays, 22_000)
   assert.equal(report.rows.length, 11)

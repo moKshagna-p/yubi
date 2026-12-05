@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import * as rust from '../web/src/market-domain.ts'
-import * as reference from '../web/src/replay.ts'
-import { INVENTORY_LIMIT } from '../web/src/quoting.ts'
-import { simulate_replay } from '../web/src/generated/market.js'
+import * as rust from '../../web/src/wasm/market.ts'
+import * as reference from '../../web/src/reference/replay.ts'
+import { INVENTORY_LIMIT } from '../../web/src/reference/quoting.ts'
+import { simulate_replay } from '../../web/src/wasm/generated/market.js'
 
-rust.initMarketSync({ module: readFileSync(new URL('../web/src/generated/market_bg.wasm', import.meta.url)) })
+rust.initMarketSync({ module: readFileSync(new URL('../../web/src/wasm/generated/market_bg.wasm', import.meta.url)) })
 const { DEFAULT_MARKET, FIXED_SPREAD, BEST_FIXED_SPREAD, SCENARIOS } = reference
 const markets = [
   DEFAULT_MARKET,

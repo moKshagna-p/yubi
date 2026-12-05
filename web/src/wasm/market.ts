@@ -1,8 +1,8 @@
 import { market_config, market_toxic_edge, simulate_benchmark, simulate_replay } from './generated/market.js'
-import type { benchmark as referenceBenchmark, Market, runReplay as referenceReplay, Scenario } from './replay.ts'
+import type { benchmark as referenceBenchmark, Market, runReplay as referenceReplay, Scenario } from '../reference/replay.ts'
 
 export { default as initMarket, initSync as initMarketSync } from './generated/market.js'
-export type { Scenario, StrategyResult } from './replay.ts'
+export type { Scenario, StrategyResult } from '../reference/replay.ts'
 
 export function marketConfig(): {
   inventoryLimit: number

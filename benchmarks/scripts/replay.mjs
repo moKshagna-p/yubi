@@ -2,10 +2,10 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import os from 'node:os'
-import * as rust from '../src/market-domain.ts'
-import * as reference from '../src/replay.ts'
+import * as rust from '../../web/src/wasm/market.ts'
+import * as reference from '../../web/src/reference/replay.ts'
 
-rust.initMarketSync({ module: readFileSync(new URL('../src/generated/market_bg.wasm', import.meta.url)) })
+rust.initMarketSync({ module: readFileSync(new URL('../../web/src/wasm/generated/market_bg.wasm', import.meta.url)) })
 const engines = { TypeScript: reference, RustWasm: rust }
 const { DEFAULT_MARKET, BEST_FIXED_SPREAD, SCENARIOS, REPLAY_EVENTS } = reference
 const REPLAY_SAMPLES = 10_000, BATCH_PAIRS = 32, BATCH_RUNS = 1000

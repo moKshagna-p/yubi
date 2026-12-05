@@ -9,7 +9,7 @@ const samples = 40
 const agents = {
   Rust: [fileURLToPath(new URL('../../target/release/quote-agent', import.meta.url))],
   TypeScript: [process.execPath, '--experimental-strip-types', '--disable-warning=ExperimentalWarning',
-    fileURLToPath(new URL('./quote-agent.mjs', import.meta.url))],
+    fileURLToPath(new URL('../../tools/quote-agent.mjs', import.meta.url))],
 }
 const tick = (seq, inventory = 0, fill = null) => JSON.stringify({ type: 'tick', seq, mid: 1000, inventory, fill })
 const warm = Array.from({ length: warmup }, (_, i) => tick(i + 1)).join('\n') + '\n'

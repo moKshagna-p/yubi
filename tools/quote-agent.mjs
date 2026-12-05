@@ -1,7 +1,7 @@
 // Local mock protocol: one tick per JSON line, one replacement quote per accepted tick.
 // Each tick confirms zero or one one-lot fill of the preceding quote and supplies current inventory.
 import { once } from 'node:events'
-import { INVENTORY_LIMIT, quoteDistances, updateRecentMove } from '../src/quoting.ts'
+import { INVENTORY_LIMIT, quoteDistances, updateRecentMove } from '../web/src/reference/quoting.ts'
 
 const MAX_FRAME_BYTES = 4096
 

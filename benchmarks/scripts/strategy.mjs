@@ -1,8 +1,8 @@
 // Held-out benchmark: adaptive vs two fixed spreads over 1,000 unseen seeds per scenario, plus perturbed markets.
 import { readFileSync } from 'node:fs'
-import { benchmark, initMarketSync, marketConfig, toxicEdge } from '../src/market-domain.ts'
+import { benchmark, initMarketSync, marketConfig, toxicEdge } from '../../web/src/wasm/market.ts'
 
-initMarketSync({ module: readFileSync(new URL('../src/generated/market_bg.wasm', import.meta.url)) })
+initMarketSync({ module: readFileSync(new URL('../../web/src/wasm/generated/market_bg.wasm', import.meta.url)) })
 const {
   bestFixedSpread: BEST_FIXED_SPREAD, defaultMarket: DEFAULT_MARKET, fixedSpread: FIXED_SPREAD,
   replayEvents: REPLAY_EVENTS, scenarios: SCENARIOS,

@@ -17,17 +17,31 @@ flowchart LR
   Oracle[TypeScript oracle] -. parity tests .-> Replay
 ```
 
+## Module boundaries
+
+`src/lib.rs` exposes the domain and adapters and preserves the existing public quote helpers and replay API. `src/main.rs` only maps the stdio adapter result to a process exit status. Implementation files are grouped by responsibility:
+
+- `src/domain/`: pure quote arithmetic and seeded replay/statistics.
+- `src/adapters/`: native stream/session validation and Wasm bindings. Conditional compilation selects the applicable adapter.
+- `web/src/app/`: application loading and error presentation.
+- `web/src/features/market-making/`: dashboard and replay chart.
+- `web/src/wasm/`: the frontend adapter and ignored generated bindings.
+- `web/src/reference/`: the independent TypeScript oracle.
+- `benchmarks/scripts/`: timing/evaluation commands and chart generation; `benchmarks/results/` stores recorded evidence.
+- `tools/`: local mock venue and reference quote process.
+- `tests/agent/`, `tests/replay/`, `tests/benchmarks/`: protocol, domain/parity and command-output checks.
+
 ## Domain and transport
 
-`src/lib.rs` implements the ±12-lot limit, JavaScript-compatible rounding, quote distances and the exponentially weighted average of absolute price moves. Quote width is `2 + round(1.5 × recentMove)`, and inventory skew is `round(inventory / 3)`. Bid and ask distances stay at least one tick from mid.
+`src/domain/quoting.rs` implements the ±12-lot limit, JavaScript-compatible rounding, quote distances and the exponentially weighted average of absolute price moves. Quote width is `2 + round(1.5 × recentMove)`, and inventory skew is `round(inventory / 3)`. Bid and ask distances stay at least one tick from mid.
 
-`src/main.rs` owns framing and session state. It validates finite safe integers, the next sequence number, mid-price bounds, fill prices and inventory reconciliation before updating the strategy. UTF-8 LF/CRLF payloads are bounded at 4,096 bytes. Each accepted tick immediately flushes a response; invalid input ends the process. See [protocol.md](protocol.md).
+`src/adapters/stdio.rs` owns framing and session state. It validates finite safe integers, the next sequence number, mid-price bounds, fill prices and inventory reconciliation before updating the strategy. UTF-8 LF/CRLF payloads are bounded at 4,096 bytes. Each accepted tick immediately flushes a response; invalid input ends the process. See [protocol.md](protocol.md).
 
-`src/replay.rs` uses an unsigned 32-bit LCG and fixed random-draw order. It forms quotes from completed events before generating the next order and price move. Both strategies receive the same orders. Cash, inventory, fill count, adverse fills, markout, high-water P&L and drawdown are recorded separately.
+`src/domain/replay.rs` uses an unsigned 32-bit LCG and fixed random-draw order. It forms quotes from completed events before generating the next order and price move. Both strategies receive the same orders. Cash, inventory, fill count, adverse fills, markout, high-water P&L and drawdown are recorded separately.
 
 ## Wasm ownership and layout
 
-`src/wasm.rs` validates market settings, scenario names and benchmark counts. A full replay returns one owned `Float64Array` through wasm-bindgen: final mid, two eight-value ledgers, then six values per point. The JavaScript adapter reconstructs the established object shape. The array is copied out of Wasm memory, so later allocations cannot invalidate earlier results; the regression suite verifies this.
+`src/adapters/wasm.rs` validates market settings, scenario names and benchmark counts. A full replay returns one owned `Float64Array` through wasm-bindgen: final mid, two eight-value ledgers, then six values per point. The JavaScript adapter reconstructs the established object shape. The array is copied out of Wasm memory, so later allocations cannot invalidate earlier results; the regression suite verifies this.
 
 This removes string formatting and JSON parsing for the 361-point replay. The small configuration and aggregate outputs continue to use JSON. The [performance report](../PERFORMANCE.md) compares that boundary against the previous JSON implementation and other candidates.
 

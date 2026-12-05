@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
-import { INVENTORY_LIMIT, quoteDistances, updateRecentMove } from '../src/quoting.ts'
+import { INVENTORY_LIMIT, quoteDistances, updateRecentMove } from '../../web/src/reference/quoting.ts'
 
 const WARMUP = 2_000
 const SAMPLES = 20_000
@@ -11,7 +11,7 @@ const MAX_IN_FLIGHT = 2_048
 const SLOW_READER_PAUSE_MS = 8
 const agents = {
   TypeScript: [process.execPath, '--experimental-strip-types', '--disable-warning=ExperimentalWarning',
-    fileURLToPath(new URL('./quote-agent.mjs', import.meta.url))],
+    fileURLToPath(new URL('../../tools/quote-agent.mjs', import.meta.url))],
   Rust: [fileURLToPath(new URL('../../target/release/quote-agent', import.meta.url))],
 }
 

@@ -1,16 +1,6 @@
-import { lazy, StrictMode, Suspense } from 'react'
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
+import App from './app/App'
+import './styles/globals.css'
 
-const MarketMaking = lazy(() => import('./MarketMaking.tsx')
-  .then(module => ({ default: module.MarketMaking }))
-  .catch((error: unknown) => {
-    console.error('Unable to load the market-making dashboard', error)
-    return { default: () => <p role="alert" className="p-6">Unable to load the market-making dashboard. Reload to try again.</p> }
-  }))
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Suspense fallback={<p role="status" className="p-6">Loading market simulation…</p>}><MarketMaking /></Suspense>
-  </StrictMode>,
-)
+createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)

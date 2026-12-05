@@ -35,7 +35,7 @@ make build        # Release Rust executable and production dashboard
 make dev          # Vite development server; open the URL it prints
 ```
 
-Generated Wasm bindings live in ignored `web/src/generated/`; Cargo output lives in `target/`. Development, build, test and benchmark commands generate the bindings automatically. No Python API is required.
+Generated Wasm bindings live in ignored `web/src/wasm/generated/`; Cargo output lives in `target/`. Development, build, test and benchmark commands generate the bindings automatically. No Python API is required.
 
 ### Native agent
 
@@ -77,19 +77,34 @@ Every accepted tick flushes one quote. Invalid framing, sequence, inventory or f
 ```text
 Cargo.toml / Cargo.lock       Rust crate and exact dependency graph
 src/
-  lib.rs                     Shared EWMA, quote distances and inventory limit
-  main.rs                    Native framing, validation and quote transport
-  replay.rs                  Seeded order flow, fills, ledgers and statistics
-  wasm.rs                    Validated WebAssembly exports
-web/
-  src/                       React dashboard and Wasm adapter
-  scripts/                   Build, benchmark and local mock-venue commands
-tests/                       Invariants, agent protocol, parity and CLI checks
+  lib.rs                     Public library facade
+  main.rs                    Process entry point
+  domain/
+    quoting.rs               EWMA, rounding, distances and inventory limit
+    replay.rs                Seeded flow, fills, ledgers and statistics
+  adapters/
+    stdio.rs                 Native framing, session validation and transport
+    wasm.rs                  Validated WebAssembly exports
+web/src/
+  main.tsx                   Browser entry point
+  app/                       Application loading and failure states
+  features/market-making/    Dashboard and replay chart
+  components/                Shared tooltip and UI controls
+  wasm/                      Wasm adapter and ignored generated bindings
+  reference/                 Independent TypeScript quote/replay oracle
+  styles/                    Global styles and theme
+  lib/                       Shared class-name utility
+scripts/                     Build automation
+tools/                       Mock venue and reference quote process
+tests/
+  agent/                     Wire protocol, fills and recovery
+  replay/                    Invariants and Rust/Wasm parity
+  benchmarks/                Command-output checks
 benchmarks/
-  results/                   Recorded benchmark summaries and provenance
-  render_charts.py           Optional documentation chart generator
+  scripts/                   Evaluation, timing and chart-generation commands
+  results/                   Measured summaries and provenance
 docs/                        Architecture, protocol and submission checklist
-deploy/nginx.conf            Static dashboard runtime configuration
+deploy/                      Static dashboard runtime configuration
 PERFORMANCE.md               Methods, figures, exact values and limitations
 SUBMISSION.md                Assignment write-up, within 800 words
 ```

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { INVENTORY_LIMIT } from '../web/src/quoting.ts'
-import { benchmark, BEST_FIXED_SPREAD, DEFAULT_MARKET, REPLAY_EVENTS, runReplay, SCENARIOS, toxicEdge } from '../web/src/replay.ts'
+import { INVENTORY_LIMIT } from '../../web/src/reference/quoting.ts'
+import { benchmark, BEST_FIXED_SPREAD, DEFAULT_MARKET, REPLAY_EVENTS, runReplay, SCENARIOS, toxicEdge } from '../../web/src/reference/replay.ts'
 
 test('replays reproduce results and respect inventory and fill invariants across regimes', () => {
   for (const scenario of SCENARIOS) {

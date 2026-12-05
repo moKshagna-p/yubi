@@ -8,4 +8,4 @@ out
 **/target
 web/node_modules
 web/dist
-web/src/generated
+web/src/wasm/generated
