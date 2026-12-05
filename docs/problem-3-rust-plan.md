@@ -37,24 +37,47 @@ pnpm -C web benchmark
 
 The web commands generate bindings and the Wasm module under `.codex/problem3-rust/generated`. `make dev` still launches the existing API and Vite. From a Git checkout, the native mock venue uses the release executable at `rust-agent/target/release/quote-agent`.
 
-## Completion audit (5 December 2026)
+## Completion audit and replay transfer optimization (5 December 2026)
 
-All three implementation steps were already committed at `55c265e`. A fresh audit passed Rust formatting/unit tests, all 75 shared tests with the native Rust agent enabled, full replay parity, the production build, and held-out profitability checks. The 22,000-run CLI workload took 118 ms on this host; this isolated number is not a matched speedup claim.
+All three original implementation steps were committed at `55c265e`. The first audit found full chart replays slower than TypeScript: the JSON boundary spent a median 64.88 µs simulating/encoding and another 62.08 µs parsing. The implementation now transfers an owned `Float64Array` through the existing wasm-bindgen support. The JavaScript adapter reconstructs the same complete replay object, including every point and both ledgers. No new application dependency, unsafe memory view, worker, cache or change to quoting mathematics was added. Configuration and small aggregate summaries retain JSON; they are not the measured bottleneck.
 
-`pnpm -C web --silent benchmark:replay` now compares the unchanged TypeScript oracle with release Rust/Wasm on identical inputs, alternating engine order. It includes serialization and parsing, excludes loading/building, warms both engines, and emits raw timings plus latency percentiles. Two sequential passes each measured 32 paired 1,000-run batches and 10,000 full replay calls per scenario. Wasm won every aggregate batch pair in both passes. These are local timings, not exchange-latency guarantees.
+### Matched before/after results
 
-Repeat-pass medians and p99s (TypeScript → Rust/Wasm):
+Mac15,12 Apple Silicon, macOS arm64, Node 22.17.0, Rust 1.94.1 release, wasm-bindgen 0.2.130, pnpm 10.13.1. All three engines run in the same process with rotating order, identical seeds 5000–14999, default market settings, fixed-4 baseline, 360 events and full 361-point results. Warm-up: 1,000 calls/engine/scenario. Two passes of 10,000 calls/engine/scenario include transfer, object reconstruction, allocation/GC and scheduling; builds/module initialization are excluded. All engines' complete results are checked against the TypeScript oracle before timing.
 
-| Scenario | 1,000-run batch median (ms) | Full replay median (µs) | Full replay p99 (µs) |
+Repeat-pass call latency (µs):
+
+| Scenario | TypeScript median / p99 / p99.9 | Previous JSON Wasm | Current typed-array Wasm |
 |---|---:|---:|---:|
-| Mixed | 28.59 → 6.03 | 26.38 → 136.17 | 61.08 → 309.12 |
-| Quiet | 29.61 → 5.62 | 27.37 → 136.00 | 45.67 → 263.54 |
-| Toxic | 26.59 → 5.45 | 24.88 → 138.29 | 67.67 → 356.08 |
+| Mixed | 26.25 / 122.75 / 155.54 | 132.54 / 202.54 / 244.50 | 11.75 / 15.79 / 90.00 |
+| Quiet | 27.29 / 120.25 / 155.08 | 131.96 / 206.17 / 256.46 | 11.42 / 15.00 / 115.42 |
+| Toxic | 24.00 / 117.79 / 167.87 | 132.00 / 212.13 / 363.96 | 11.04 / 14.83 / 101.92 |
 
-The aggregate speedup does not carry over to the full replay API: formatting and parsing 361 chart points dominates the Wasm call. A separate 10,000-call mixed-flow probe measured median simulation-plus-encoding at 64.88 µs and JSON parsing alone at 62.08 µs. This is an explicit tradeoff of the small JSON adapter. Repeat p99.9 full replay latency ranged from 95–234 µs for TypeScript and 385–2348 µs for Wasm; garbage collection and scheduling tails are included. Batch p99/p99.9 are merely maxima with 32 samples, not reliable high-tail estimates.
+Across both passes, median replay latency improved 11.1–12.0× versus JSON Wasm and 2.2–2.4× versus TypeScript. GC/scheduling tails remain variable: first-pass mixed current p99 was 50.29 µs and p99.9 142.88 µs. Both passes favored the current implementation at median, p99 and p99.9 in all three scenarios; these are local measurements, not latency guarantees.
 
-Native execution used the existing harness: seed 9000, five runs, 2,000 warm-up and 20,000 measured ticks/run, bursts bounded at 2,048 outstanding ticks. Rust/TypeScript pooled continuous throughput was 1,010,243/343,915 quotes/s, p99 2.29/8.22 ms, p99.9 2.61/9.11 ms. With an 8 ms reader pause per measured burst: 206,225/202,613 quotes/s, p99 10.69/12.21 ms, p99.9 10.88/17.39 ms. Single-tick stressed p99 was 12.13/36.71 µs, p99.9 27.88/66.63 µs. Quotes are validated against the same trace. Rejection timing also completed. Environment: Mac15,12 Apple Silicon, macOS arm64, Node 22.17.0, Rust 1.94.1, pnpm 10.13.1.
+The committed `pnpm -C web --silent benchmark:replay` repeats the TypeScript/current comparison and emits environment, raw timings, throughput and percentiles. It uses alternating engine order, 200 replay warm-ups and five batch warm-ups, then 10,000 calls and 32 pairs of 1,000-run batches per scenario. Two passes favored Wasm in all 192 aggregate batch pairs. Repeat mixed median: 27.34 ms TypeScript versus 5.79 ms Wasm. Full replay median/p99: 25.92/94.88 µs versus 11.46/15.00 µs. Batch p99/p99.9 are maxima of only 32 samples and should not be treated as high-confidence tail estimates. Held-out profitability outputs remain unchanged; the 22,000-run CLI workload took 123 ms.
 
-The Docker definition now runs Rust unit tests, enables both native agents in shared tests and includes the release agent in the final image. Full-image verification is blocked by Colima's full container disk (28 MB free); no pruning or resize was performed. The three-minute end-to-end mandate remains unverified. The four-page assignment PDF was read in full. README maps the applicable submission requirements and the candidate details and outstanding reviewer access, freeze/deadline and official venue prerequisites. `SUBMISSION.md` follows all eight required sections within 800 words.
+### Libraries and tooling considered
 
-No changes to Problem 1, live orders, new branches/worktrees, delegation or PRs were made. Independent review remains outstanding.
+The following are workload-specific decisions. Only the JSON, serde-wasm-bindgen, typed-array, LTO and Binaryen candidates were benchmarked; the other rows are compatibility/design assessments from their primary documentation, not measured speed claims.
+
+| Option | Result / decision |
+|---|---|
+| [wasm-bindgen numeric slices](https://wasm-bindgen.github.io/wasm-bindgen/reference/types/boxed-number-slices.html) | Selected. Existing dependency returns an owned typed-array copy. A fixed numeric replay schema needs no general serializer or new runtime library. |
+| [serde-wasm-bindgen 0.6.5](https://github.com/RReverser/serde-wasm-bindgen) | Prototyped with the same release replay. Mixed median 103.25 µs versus JSON 128.83, TypeScript 25.75 and typed-array 8.21 µs in that four-way probe. Better than JSON here, still much slower than the direct array path. No application dependency added. |
+| [js-sys typed arrays](https://wasm-bindgen.github.io/wasm-bindgen/api/js_sys/struct.Float64Array.html) | Explicit JS object/array construction or memory views are available, but numeric return slices already provide safe ownership. Avoid extra per-field calls and manual memory lifetimes. |
+| [serde_json / gloo-utils JSON](https://wasm-bindgen.github.io/wasm-bindgen/reference/arbitrary-data-with-serde.html) | Retain for small config/summary outputs and the native wire parser. Remove the large replay JSON output and its unused Serde implementations. |
+| [postcard](https://docs.rs/postcard/latest/postcard/), [bincode](https://docs.rs/crate/bincode/latest), [rkyv](https://rkyv.org/) | Binary serialization is useful for general/persistent payloads. This numeric-only in-process result can use typed arrays directly; these formats would add schema/decoder work in JavaScript. Not benchmarked or installed. |
+| [Binaryen 132.0.0 / wasm-opt](https://github.com/WebAssembly/binaryen) | Two rotating-order release probes with `-O3` did not improve replay medians: repeat mixed raw Wasm call 9.88 versus 9.12 µs without it. It shrank the module to 71,720 from 87,378 bytes, but was not added to the build for this runtime-speed task. |
+| [Cargo fat LTO, one codegen unit](https://doc.rust-lang.org/cargo/reference/profiles.html) | Same two probes: repeat mixed raw call 9.42 versus 9.12 µs; small/mixed aggregate differences. Keep default release settings. |
+| [wasm-bindgen-rayon](https://github.com/RReverser/wasm-bindgen-rayon) | Threads require worker/shared-memory setup and cross-origin isolation. They do not remove the original serialization cost and add deployment/coordination complexity for these small calls. Not added. |
+| [wee_alloc](https://github.com/rustwasm/wee_alloc) | Its documented focus is small code size, explicitly trading allocation speed. No measured allocator bottleneck warrants replacing Rust's allocator. |
+| [tsify](https://github.com/madonoharu/tsify) | Generates types and uses JSON or serde-wasm-bindgen transport. It does not itself remove this measured transfer bottleneck. Existing generated bindings plus parity tests cover the small interface. |
+
+### Cleanup and verification
+
+Removed unused replay Serde implementations and eight unreferenced UI components: CardTitle, CardDescription, CardAction, CardFooter, AlertAction, NativeSelectOptGroup, TableFooter and TableCaption. Repository-wide caller searches found no consumers; the TypeScript/build checks validate the remaining imports. The TypeScript replay and quote agent remain active parity oracles and benchmark baselines, not dead code. No Python code was changed.
+
+All 76 shared tests pass with the native Rust agent enabled, alongside Rust formatting, native/Wasm Clippy with warnings denied, unit tests and the production build. Expanded parity includes extreme market settings and four widths; an ownership regression test keeps earlier replay outputs alive through later Wasm allocations. Existing lint has only two fast-refresh warnings in `main.tsx`.
+
+Full-image verification and the three-minute end-to-end limit remain blocked by Colima's full container disk; no images/volumes were pruned or VM resized. Candidate details are supplied. Reviewer access, final SHA/report convention, applicable Sunday deadline, earlier AI engine versions, official venue compatibility and independent review remain outstanding as documented in README.

@@ -23,7 +23,7 @@ React controls, KPI cards, P&L/inventory charts and a 500-seed comparison use Ru
 ## 5. Invariants, Concurrency & Edge Conditions
 Tests enforce |inventory| ≤12, one-lot fills, fill/inventory reconciliation, cash + inventory × mid P&L, recomputed drawdown and deterministic seeds. Full Rust/Wasm points and ledgers match TypeScript exactly; aggregates match within 1e−10 across regimes, perturbed markets, both baselines and 32-bit seed boundaries.
 
-Both native agents face fragmented UTF-8, LF/CRLF, the 4,096-byte payload bound, malformed/nonfinite JSON, skipped sequences, unquoted fills, both caps and fresh-process recovery. Invalid input fails closed; accepted quotes flush immediately. Each process owns one sequential session; replays share no mutable state. Verification: 75 shared tests and Rust rounding tests pass.
+Both native agents face fragmented UTF-8, LF/CRLF, the 4,096-byte payload bound, malformed/nonfinite JSON, skipped sequences, unquoted fills, both caps and fresh-process recovery. Invalid input fails closed; accepted quotes flush immediately. Each process owns one sequential session; replays share no mutable state. Verification: 76 shared tests and Rust rounding tests pass.
 
 ## 6. Empirical Benchmarks & Performance Metrics
 Apple Silicon Mac15,12; macOS arm64; Rust 1.94.1 release/Wasm, Node 22.17.0, pnpm 10.13.1. Tuning seeds 1000–1499; evaluation 5000–5999, 360 orders/run, no fees/latency. Adaptive / fixed-2 / fixed-4 mean P&L (ticks):
@@ -34,10 +34,10 @@ Apple Silicon Mac15,12; macOS arm64; Rust 1.94.1 release/Wasm, Node 22.17.0, pnp
 | Quiet | 614 / 522 / 632 | 111 / 400 / 371 |
 | Toxic | −4 / −738 / −292 | 825 / 4414 / 4012 |
 
-`pnpm -C web --silent benchmark:replay` alternates matched engine order. Two passes, each 32 paired 1,000-run batches/scenario, favor Wasm in every pair. Repeat mixed batch median: TypeScript 28.59 ms versus Wasm 6.03 ms. Full 361-point replay median/p99: 26.38/61.08 µs versus 136.17/309.12 µs (10,000 calls); serialization/parsing included, initialization excluded. Native bounded-load throughput: Rust 1.01M versus TypeScript 344k quotes/s; p99 2.29 versus 8.22 ms. With 8 ms reader pauses: 206k versus 203k quotes/s; p99 10.69 versus 12.21 ms. README gives reproduction commands.
+`pnpm -C web --silent benchmark:replay` alternates matched engine order. Two passes, each 32 paired 1,000-run batches/scenario, favor Wasm in every pair. Repeat mixed batch median: TypeScript 27.34 ms versus Wasm 5.79 ms. Full 361-point replay median/p99: 25.92/94.88 µs versus 11.46/15.00 µs (10,000 calls); transfer/object reconstruction included, initialization excluded. Native bounded-load throughput: Rust 1.01M versus TypeScript 344k quotes/s; p99 2.29 versus 8.22 ms. With 8 ms reader pauses: 206k versus 203k quotes/s; p99 10.69 versus 12.21 ms. README gives reproduction commands.
 
 ## 7. Trade-Off Analysis & Scalability Limits
-Rules stay explainable; unseen markets test generalization. Fixed-4 earns more in default calm/mixed flow; adaptive improves risk, not universal profit. Full chart serialization outweighs Wasm compute savings. At 10× replay demand, point serialization/main-thread work becomes a bottleneck: move batches into a worker and transfer compact arrays. Native pipes/reader pauses dominate execution throughput; partition independent sessions before changing per-quote flush semantics. No fees, queue priority or multi-lot execution is modeled.
+Rules stay explainable; unseen markets test generalization. Fixed-4 earns more in default calm/mixed flow; adaptive improves risk, not universal profit. Replays transfer compact numeric arrays, preserving complete chart results without JSON. At 10× replay demand, JavaScript object reconstruction and main-thread rendering are likely bottlenecks; move batches to a worker if measured demand warrants it. Native pipes/reader pauses dominate execution throughput; partition independent sessions before changing per-quote flush semantics. No fees, queue priority or multi-lot execution is modeled.
 
 Official integration needs the venue specification/SDK and sandbox; reconnect/resync/cancellation and live opposing agents remain unverified. Full Docker initialization and the PDF's three-minute requirement remain unverified because Colima is full. Independent review remains outstanding.
 

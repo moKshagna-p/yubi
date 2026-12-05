@@ -47,7 +47,7 @@ pnpm -C web --silent benchmark:replay
 pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark-quote-agents.mjs --bounded-load
 ```
 
-The walkthrough listens at http://127.0.0.1:4317/. Replay performance uses alternating paired engine order, identical seeds and settings, 10,000 full replay calls and 32 batches of 1,000 replays per scenario. It prints environment, throughput, latency percentiles and raw timings as JSON. Wasm serialization and JSON parsing are included; builds and initialization are excluded. Batch p99/p99.9 are just maxima of 32 samples. Results are local measurements, not live-trading latency guarantees.
+The walkthrough listens at http://127.0.0.1:4317/. Replay performance uses alternating paired engine order, identical seeds and settings, 10,000 full replay calls and 32 batches of 1,000 replays per scenario. It prints environment, throughput, latency percentiles and raw timings as JSON. Wasm transfer and JavaScript result reconstruction are included; builds and initialization are excluded. Full replays cross the boundary as an owned `Float64Array`, avoiding per-point JSON serialization. Configuration and small aggregate summaries still use JSON. Batch p99/p99.9 are just maxima of 32 samples. Results are local measurements, not live-trading latency guarantees.
 
 ## How it works
 
