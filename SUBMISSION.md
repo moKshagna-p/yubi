@@ -1,6 +1,6 @@
 **Submission Header:** Problem 3 – Adversarial Market-Making Agent
-**Candidate Name:** _[Full Name required]_
-**Institution & Roll Identifier:** _[College | Roll Number required]_
+**Candidate Name:** Mokshagna Reddy
+**Institution & Roll Identifier:** Vellore Institute Of Technology Chennai | 23BCE1997
 **GitHub Repository Link:** https://github.com/moKshagna-p/yubi (private; confirm reviewer access)
 **Target Commit Hash:** _[Fill the frozen implementation SHA before submission]_
 
