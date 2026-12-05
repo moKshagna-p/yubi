@@ -2,12 +2,17 @@ import { useDeferredValue, useId, useMemo, useState, type ReactNode } from 'reac
 import { MotionConfig, motion } from 'motion/react'
 import NumberFlow from '@number-flow/react'
 import { ArrowUpRight, RotateCcw, Shuffle } from 'lucide-react'
-import { INVENTORY_LIMIT } from './quoting'
-import { benchmark, BEST_FIXED_SPREAD, DEFAULT_MARKET, FIXED_SPREAD, pnl, REPLAY_EVENTS, runReplay, SCENARIOS, type Scenario, type StrategyResult } from './replay'
+import { benchmark, initMarket, marketConfig, runReplay, type Scenario, type StrategyResult } from './market-domain'
 import { ReplayChart } from './ReplayChart'
 import { Tip } from './Term'
 import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/utils'
+
+await initMarket()
+const {
+  inventoryLimit: INVENTORY_LIMIT, scenarios: SCENARIOS, replayEvents: REPLAY_EVENTS,
+  fixedSpread: FIXED_SPREAD, bestFixedSpread: BEST_FIXED_SPREAD, defaultMarket: DEFAULT_MARKET,
+} = marketConfig()
 
 const SCENARIO_LABEL: Record<Scenario, string> = { mixed: 'Mixed', quiet: 'Quiet', stress: 'Toxic' }
 const SCENARIO_TIP: Record<Scenario, string> = {
@@ -102,7 +107,7 @@ export function MarketMaking() {
   const market = useMemo(() => ({ ...DEFAULT_MARKET, informedVolatile: informed, maxVolatileMove: maxMove }), [informed, maxMove])
   const deferredMarket = useDeferredValue(market)
   const deferredScenario = useDeferredValue(scenario)
-  const { points, mid, adaptive, baseline } = useMemo(() => runReplay(seed, scenario, market, fixed), [seed, scenario, market, fixed])
+  const { points, adaptive, baseline } = useMemo(() => runReplay(seed, scenario, market, fixed), [seed, scenario, market, fixed])
   const deferredFixed = useDeferredValue(fixed)
   const bench = useMemo(() => benchmark(BENCH_FIRST_SEED, BENCH_RUNS, deferredScenario, deferredMarket, deferredFixed), [deferredScenario, deferredMarket, deferredFixed])
 
@@ -199,7 +204,7 @@ export function MarketMaking() {
                 label={view === 'pnl' ? `P&L in ticks by order. Adaptive ends at ${fmt(last.adaptive)}, fixed spread at ${fmt(last.baseline)}.` : `Inventory in lots by order, capped at ±${INVENTORY_LIMIT}.`} />
             </div>
             <div className="grid grid-cols-2 border-t border-border lg:grid-cols-4 lg:divide-x lg:divide-border [&>*]:border-border max-lg:[&>*:nth-child(-n+2)]:border-b max-lg:[&>*:nth-child(odd)]:border-r">
-              <Stat title="P&L" unit="ticks" tip="Cash plus open inventory at the last price." adaptive={pnl(adaptive, mid)} fixed={pnl(baseline, mid)} />
+              <Stat title="P&L" unit="ticks" tip="Cash plus open inventory at the last price." adaptive={points.at(-1)!.adaptivePnl} fixed={points.at(-1)!.baselinePnl} />
               <Stat title="Max drawdown" unit="ticks" lowerIsBetter tip="Largest fall from a previous high." adaptive={adaptive.drawdown} fixed={baseline.drawdown} />
               <Stat title="Adverse fills" unit="%" lowerIsBetter tip="Fills followed by a move against us: trades with informed traders." adaptive={adverseRate(adaptive)} fixed={adverseRate(baseline)} />
               <Stat title="Peak inventory" unit={`/ ${INVENTORY_LIMIT}`} lowerIsBetter tip={`Largest position held. Both stop at ±${INVENTORY_LIMIT} lots.`} adaptive={adaptive.peak} fixed={baseline.peak} />

@@ -7,3 +7,4 @@ out
 web/node_modules
 web/dist
 rust-agent/target
+.codex

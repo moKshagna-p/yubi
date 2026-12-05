@@ -1,5 +1,12 @@
 // Held-out benchmark: adaptive vs two fixed spreads over 1,000 unseen seeds per scenario, plus perturbed markets.
-import { benchmark, BEST_FIXED_SPREAD, DEFAULT_MARKET, FIXED_SPREAD, REPLAY_EVENTS, SCENARIOS, toxicEdge } from '../src/replay.ts'
+import { readFileSync } from 'node:fs'
+import { benchmark, initMarketSync, marketConfig, toxicEdge } from '../src/market-domain.ts'
+
+initMarketSync({ module: readFileSync(new URL('../../.codex/problem3-rust/generated/market_bg.wasm', import.meta.url)) })
+const {
+  bestFixedSpread: BEST_FIXED_SPREAD, defaultMarket: DEFAULT_MARKET, fixedSpread: FIXED_SPREAD,
+  replayEvents: REPLAY_EVENTS, scenarios: SCENARIOS,
+} = marketConfig()
 
 const FIRST_SEED = 5000, RUNS = 1000
 const f = (n, w = 7, d = 0) => n.toFixed(d).padStart(w)
@@ -32,4 +39,4 @@ for (const r of rows) console.log(r)
 console.log(`${replays} replays in ${ms.toFixed(0)} ms, ${((ms * 1000) / (replays * REPLAY_EVENTS)).toFixed(2)} µs per event (both strategies)`)
 const widths = Array.from({ length: 10 }, (_, i) => i + 1)
 console.log(`\nToxic flow, default market: exact expected P&L per order for a fixed width. No width earns money, so the best is to stop trading:`)
-console.log(`width  ${widths.map(w => f(w, 6)).join('')}\nedge   ${widths.map(w => f(toxicEdge(w), 6, 2)).join('')}`)
+console.log(`width  ${widths.map(w => f(w, 6)).join('')}\nedge   ${widths.map(w => f(toxicEdge(w, DEFAULT_MARKET), 6, 2)).join('')}`)

@@ -20,3 +20,19 @@ Use one Rust library for Problem 3 quote calculations and market simulation. The
 - Run the full shared test suite with the Rust executable, the WebAssembly parity checks, the held-out benchmark, and the dashboard build. Verify that Rust agent startup and mock venue commands remain usable.
 
 Official Yubi integration still requires the wire specification or SDK and a sandbox.
+
+## Local build and verification
+
+Use Rust 1.94.1, Node 22.17.0 and pnpm. The Docker build installs its own WebAssembly tools.
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo install --locked wasm-bindgen-cli --version 0.2.130
+pnpm -C web install --frozen-lockfile
+cargo build --release --locked --manifest-path rust-agent/Cargo.toml
+RUST_QUOTE_AGENT="$PWD/rust-agent/target/release/quote-agent" pnpm -C web test
+pnpm -C web build
+pnpm -C web benchmark
+```
+
+The web commands generate bindings and the Wasm module under `.codex/problem3-rust/generated`. `make dev` still launches the existing API and Vite. From a Git checkout, the native mock venue uses the release executable at `rust-agent/target/release/quote-agent`.

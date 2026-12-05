@@ -4,7 +4,12 @@ import './index.css'
 
 // Each desk is its own chunk so the landing page doesn't download the other.
 const App = lazy(() => import('./App.tsx'))
-const MarketMaking = lazy(() => import('./MarketMaking.tsx').then(m => ({ default: m.MarketMaking })))
+const MarketMaking = lazy(() => import('./MarketMaking.tsx')
+  .then(m => ({ default: m.MarketMaking }))
+  .catch((error: unknown) => {
+    console.error('Unable to load the market-making dashboard', error)
+    return { default: () => <p role="alert" className="p-6">Unable to load the market-making dashboard. Reload to try again.</p> }
+  }))
 
 const bondDesk = new URLSearchParams(location.search).get('desk') === 'bonds'
   || ['#price', '#market', '#demand', '#performance'].includes(location.hash)

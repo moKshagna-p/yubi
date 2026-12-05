@@ -1,12 +1,22 @@
 # syntax=docker/dockerfile:1
 # Base images pinned by digest; Python deps pinned by uv.lock, JS deps by pnpm-lock.yaml.
 
+FROM rust:1.94.1-slim-bookworm@sha256:cf9dd0ec73e75f827fe59123fff9dc65af1a1c8363c3c31ee8d7f8ad0b6a5fb2 AS market
+WORKDIR /
+RUN rustup target add wasm32-unknown-unknown \
+    && cargo install --locked wasm-bindgen-cli --version 0.2.130
+COPY rust-agent/ ./rust-agent/
+COPY web/scripts/build-market.sh ./web/scripts/build-market.sh
+RUN sh web/scripts/build-market.sh
+
 FROM node:22.17.0-slim@sha256:b04ce4ae4e95b522112c2e5c52f781471a5cbc3b594527bcddedee9bc48c03a0 AS web
 WORKDIR /web
 COPY web/package.json web/pnpm-lock.yaml ./
 RUN corepack enable pnpm && pnpm install --frozen-lockfile
 COPY web/ ./
 COPY tests/*.mjs /tests/
+COPY --from=market /.codex/problem3-rust/generated /.codex/problem3-rust/generated
+ENV YUBI_MARKET_WASM_PREBUILT=1
 # Market-making tests gate the build; the held-out benchmark is printed again at container start.
 RUN pnpm build && pnpm test && pnpm --silent benchmark > dist/benchmark.txt && cat dist/benchmark.txt
 

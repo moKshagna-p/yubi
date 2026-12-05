@@ -5,11 +5,12 @@
   "type": "module",
   "packageManager": "pnpm@10.13.1",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build:market": "sh scripts/build-market.sh",
+    "dev": "pnpm --silent run build:market && vite",
+    "build": "pnpm --silent run build:market && tsc -b && vite build",
     "lint": "oxlint",
-    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test ../tests/test_market_making.mjs ../tests/test_quote_agent.mjs",
-    "benchmark": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark.mjs",
+    "test": "pnpm --silent run build:market && node --experimental-strip-types --disable-warning=ExperimentalWarning --test ../tests/test_market_making.mjs ../tests/test_quote_agent.mjs ../tests/test_rust_replay.mjs",
+    "benchmark": "pnpm --silent run build:market && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
