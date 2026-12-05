@@ -16,7 +16,23 @@ export function marketConfig(): {
 }
 
 export function runReplay(seed: number, mode: Scenario, market: Market, fixed: number): ReturnType<typeof referenceReplay> {
-  return JSON.parse(simulate_replay(seed, mode, market.informedCalm, market.informedVolatile, market.maxVolatileMove, fixed))
+  const values = simulate_replay(seed, mode, market.informedCalm, market.informedVolatile, market.maxVolatileMove, fixed)
+  // Keep this layout aligned with Replay::into_values; wasm-bindgen returns an owned copy.
+  const points = new Array<ReturnType<typeof referenceReplay>['points'][number]>((values.length - 17) / 6)
+  for (let offset = 17, index = 0; offset < values.length; offset += 6, index++) {
+    points[index] = {
+      event: values[offset], adaptivePnl: values[offset + 1], baselinePnl: values[offset + 2],
+      adaptiveInventory: values[offset + 3], baselineInventory: values[offset + 4], volatile: values[offset + 5] === 1,
+    }
+  }
+  return { points, mid: values[0], adaptive: ledger(values, 1), baseline: ledger(values, 9) }
+}
+
+function ledger(values: Float64Array, offset: number) {
+  return {
+    cash: values[offset], inventory: values[offset + 1], peak: values[offset + 2], fills: values[offset + 3],
+    adverse: values[offset + 4], markout: values[offset + 5], highWater: values[offset + 6], drawdown: values[offset + 7],
+  }
 }
 
 export function benchmark(firstSeed: number, runs: number, mode: Scenario, market: Market, fixed: number): ReturnType<typeof referenceBenchmark> {

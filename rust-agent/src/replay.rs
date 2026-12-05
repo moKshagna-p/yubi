@@ -30,8 +30,7 @@ pub const DEFAULT_MARKET: Market = Market {
     max_volatile_move: 9,
 };
 
-#[derive(Default, Serialize)]
-#[serde(rename_all = "camelCase")]
+#[derive(Default)]
 pub struct Ledger {
     cash: i64,
     inventory: i64,
@@ -66,8 +65,7 @@ impl Ledger {
     }
 }
 
-#[derive(Default, Serialize)]
-#[serde(rename_all = "camelCase")]
+#[derive(Default)]
 pub struct Point {
     event: u32,
     adaptive_pnl: i64,
@@ -77,12 +75,42 @@ pub struct Point {
     volatile: bool,
 }
 
-#[derive(Serialize)]
 pub struct Replay {
     points: Vec<Point>,
     mid: i64,
     adaptive: Ledger,
     baseline: Ledger,
+}
+
+impl Replay {
+    pub fn into_values(self) -> Vec<f64> {
+        // Internal Wasm layout: mid, two 8-value ledgers, then 6 values per point.
+        let mut values = Vec::with_capacity(17 + self.points.len() * 6);
+        values.push(self.mid as f64);
+        for ledger in [self.adaptive, self.baseline] {
+            values.extend_from_slice(&[
+                ledger.cash as f64,
+                ledger.inventory as f64,
+                ledger.peak as f64,
+                ledger.fills as f64,
+                ledger.adverse as f64,
+                ledger.markout as f64,
+                ledger.high_water as f64,
+                ledger.drawdown as f64,
+            ]);
+        }
+        for point in self.points {
+            values.extend_from_slice(&[
+                f64::from(point.event),
+                point.adaptive_pnl as f64,
+                point.baseline_pnl as f64,
+                point.adaptive_inventory as f64,
+                point.baseline_inventory as f64,
+                f64::from(point.volatile),
+            ]);
+        }
+        values
+    }
 }
 
 fn simulate(

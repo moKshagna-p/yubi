@@ -4,6 +4,7 @@ import { test } from 'node:test'
 import * as rust from '../web/src/market-domain.ts'
 import * as reference from '../web/src/replay.ts'
 import { INVENTORY_LIMIT } from '../web/src/quoting.ts'
+import { simulate_replay } from '../.codex/problem3-rust/generated/market.js'
 
 rust.initMarketSync({ module: readFileSync(new URL('../.codex/problem3-rust/generated/market_bg.wasm', import.meta.url)) })
 const { DEFAULT_MARKET, FIXED_SPREAD, BEST_FIXED_SPREAD, SCENARIOS } = reference
@@ -12,6 +13,8 @@ const markets = [
   { informedCalm: 0.2, informedVolatile: 0.9, maxVolatileMove: 9 },
   { informedCalm: 0.05, informedVolatile: 0.5, maxVolatileMove: 9 },
   { ...DEFAULT_MARKET, maxVolatileMove: 14 },
+  { informedCalm: 0, informedVolatile: 0, maxVolatileMove: 2 },
+  { informedCalm: 1, informedVolatile: 1, maxVolatileMove: 100 },
 ]
 
 test('Rust and TypeScript use the same settings', () => {
@@ -28,9 +31,22 @@ test('Rust and TypeScript use the same settings', () => {
 test('Rust replay matches every TypeScript point and ledger across regimes, markets, widths and seed boundaries', () => {
   for (const mode of SCENARIOS)
     for (const market of markets)
-      for (const fixed of [FIXED_SPREAD, BEST_FIXED_SPREAD])
+      for (const fixed of [1, FIXED_SPREAD, BEST_FIXED_SPREAD, 12])
         for (const seed of [0, 1, 42, 5000, 5999, 9000, 0xffff_ffff])
           assert.deepEqual(rust.runReplay(seed, mode, market, fixed), reference.runReplay(seed, mode, market, fixed))
+})
+
+test('the packed replay is owned and remains intact across subsequent Wasm allocations', () => {
+  const packed = simulate_replay(42, 'mixed', 0.1, 0.74, 9, BEST_FIXED_SPREAD)
+  assert.ok(packed instanceof Float64Array)
+  assert.equal(packed.length, 17 + 6 * (reference.REPLAY_EVENTS + 1))
+  assert.ok(packed.every(Number.isSafeInteger))
+  const saved = packed.slice()
+  const replay = rust.runReplay(42, 'mixed', DEFAULT_MARKET, BEST_FIXED_SPREAD)
+  for (let i = 0; i < 100; i++) rust.runReplay(i, 'stress', markets.at(-1), BEST_FIXED_SPREAD)
+  rust.benchmark(0, 10_000, 'quiet', DEFAULT_MARKET, BEST_FIXED_SPREAD)
+  assert.deepEqual(packed, saved)
+  assert.deepEqual(replay, reference.runReplay(42, 'mixed', DEFAULT_MARKET, BEST_FIXED_SPREAD))
 })
 
 test('Rust benchmark and toxic flow reproduce TypeScript aggregates', () => {

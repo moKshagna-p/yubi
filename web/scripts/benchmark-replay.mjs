@@ -72,7 +72,7 @@ console.log(JSON.stringify({
   environment: { node: process.version, platform: process.platform, arch: process.arch, cpu: os.cpus()[0].model },
   method: {
     build: 'cargo --release wasm32-unknown-unknown; TypeScript via Node type stripping, default JIT',
-    included: 'synchronous domain call; Wasm serialization and JSON.parse included; module loading/build excluded',
+    included: 'synchronous domain call; Wasm transfer and JS result reconstruction included; module loading/build excluded',
     order: 'alternating engines for each matched seed or batch; no concurrent workload',
     replayWarmup: 200, batchWarmup: 5, replaySamples: REPLAY_SAMPLES, batchPairs: BATCH_PAIRS,
     batchRuns: BATCH_RUNS, firstSeed: 5000, events: REPLAY_EVENTS, fixedSpread: BEST_FIXED_SPREAD,

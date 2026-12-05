@@ -50,13 +50,14 @@ pub fn simulate_replay(
     informed_volatile: f64,
     max_move: u32,
     fixed_spread: u32,
-) -> Result<String, JsValue> {
-    encode(run_replay(
+) -> Result<Vec<f64>, JsValue> {
+    Ok(run_replay(
         seed,
         scenario(mode)?,
         market(informed_calm, informed_volatile, max_move)?,
         i64::from(fixed_spread),
-    ))
+    )
+    .into_values())
 }
 
 #[wasm_bindgen]
