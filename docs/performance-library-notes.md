@@ -14,4 +14,3 @@ The following are workload-specific decisions. Only the JSON, serde-wasm-bindgen
 | [wasm-bindgen-rayon](https://github.com/RReverser/wasm-bindgen-rayon) | Threads require worker/shared-memory setup and cross-origin isolation. They do not remove the original serialization cost and add deployment/coordination complexity for these small calls. Not added. |
 | [wee_alloc](https://github.com/rustwasm/wee_alloc) | Its documented focus is small code size, explicitly trading allocation speed. No measured allocator bottleneck warrants replacing Rust's allocator. |
 | [tsify](https://github.com/madonoharu/tsify) | Generates types and uses JSON or serde-wasm-bindgen transport. It does not itself remove this measured transfer bottleneck. Existing generated bindings plus parity tests cover the small interface. |
-
