@@ -10,6 +10,7 @@
     "build": "pnpm --silent run build:market && tsc -b && vite build",
     "lint": "oxlint",
     "test": "pnpm --silent run build:market && node --experimental-strip-types --disable-warning=ExperimentalWarning --test ../tests/test_market_making.mjs ../tests/test_quote_agent.mjs ../tests/test_rust_replay.mjs",
+    "benchmark:replay": "pnpm --silent run build:market && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark-replay.mjs",
     "benchmark": "pnpm --silent run build:market && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark.mjs",
     "preview": "vite preview"
   },
