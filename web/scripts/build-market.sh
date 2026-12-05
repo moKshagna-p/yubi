@@ -2,8 +2,7 @@
 set -eu
 cd "$(dirname "$0")/../.."
 
-artifacts=.codex/problem3-rust
-generated="$artifacts/generated"
+generated=web/src/generated
 if [ "${YUBI_MARKET_WASM_PREBUILT:-0}" = 1 ]; then
     test -s "$generated/market.js" && test -s "$generated/market.d.ts" && test -s "$generated/market_bg.wasm"
     exit $?
@@ -16,7 +15,6 @@ if [ "$(wasm-bindgen --version 2>/dev/null || true)" != "wasm-bindgen $version" 
     exit 1
 fi
 
-cargo build --release --locked --lib --target wasm32-unknown-unknown \
-    --manifest-path rust-agent/Cargo.toml --target-dir "$artifacts/target"
+cargo build --release --locked --lib --target wasm32-unknown-unknown
 wasm-bindgen --target web --out-dir "$generated" --out-name market \
-    "$artifacts/target/wasm32-unknown-unknown/release/quote_agent.wasm"
+    target/wasm32-unknown-unknown/release/quote_agent.wasm

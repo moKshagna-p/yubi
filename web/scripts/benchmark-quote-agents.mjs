@@ -12,7 +12,7 @@ const SLOW_READER_PAUSE_MS = 8
 const agents = {
   TypeScript: [process.execPath, '--experimental-strip-types', '--disable-warning=ExperimentalWarning',
     fileURLToPath(new URL('./quote-agent.mjs', import.meta.url))],
-  Rust: [fileURLToPath(new URL('../../rust-agent/target/release/quote-agent', import.meta.url))],
+  Rust: [fileURLToPath(new URL('../../target/release/quote-agent', import.meta.url))],
 }
 
 function makeTrace(scenario) {

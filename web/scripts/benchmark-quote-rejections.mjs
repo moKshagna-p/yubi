@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 const warmup = 128
 const samples = 40
 const agents = {
-  Rust: [fileURLToPath(new URL('../../rust-agent/target/release/quote-agent', import.meta.url))],
+  Rust: [fileURLToPath(new URL('../../target/release/quote-agent', import.meta.url))],
   TypeScript: [process.execPath, '--experimental-strip-types', '--disable-warning=ExperimentalWarning',
     fileURLToPath(new URL('./quote-agent.mjs', import.meta.url))],
 }

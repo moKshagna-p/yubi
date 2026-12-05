@@ -1,0 +1,171 @@
+{
+  "environment": {
+    "node": "v22.17.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3"
+  },
+  "method": {
+    "build": "cargo --release wasm32-unknown-unknown; TypeScript via Node type stripping, default JIT",
+    "included": "synchronous domain call; Wasm transfer and JS result reconstruction included; module loading/build excluded",
+    "order": "alternating engines for each matched seed or batch; no concurrent workload",
+    "replayWarmup": 200,
+    "batchWarmup": 5,
+    "replaySamples": 10000,
+    "batchPairs": 32,
+    "batchRuns": 1000,
+    "firstSeed": 5000,
+    "events": 360,
+    "fixedSpread": 4,
+    "market": {
+      "informedCalm": 0.1,
+      "informedVolatile": 0.74,
+      "maxVolatileMove": 9
+    },
+    "checksum": 21789083.34400004,
+    "tails": "nearest-rank call latency; batch p99/p99.9 are maxima of only 32 samples"
+  },
+  "workloads": {
+    "mixed": {
+      "replay": {
+        "TypeScript": {
+          "calls": 10000,
+          "replaysPerSecond": 36340.7826365483,
+          "us": {
+            "p50": 25.917000000049484,
+            "p95": 29.04200000000401,
+            "p99": 94.87500000000182,
+            "p999": 117.66699999998309
+          }
+        },
+        "RustWasm": {
+          "calls": 10000,
+          "replaysPerSecond": 84896.75158455741,
+          "us": {
+            "p50": 11.458000000004631,
+            "p95": 12.958000000026004,
+            "p99": 14.999999999986358,
+            "p999": 79.20900000010533
+          }
+        }
+      },
+      "batch": {
+        "TypeScript": {
+          "calls": 32,
+          "replaysPerSecond": 36370.06667408362,
+          "us": {
+            "p50": 27344.082999999955,
+            "p95": 28552.33300000009,
+            "p99": 28592.49999999997,
+            "p999": 28592.49999999997
+          }
+        },
+        "RustWasm": {
+          "calls": 32,
+          "replaysPerSecond": 172080.36606957417,
+          "us": {
+            "p50": 5790.374999999813,
+            "p95": 5961.750000000052,
+            "p99": 5970.4159999998865,
+            "p999": 5970.4159999998865
+          }
+        }
+      },
+      "fasterBatchPairs": 32
+    },
+    "quiet": {
+      "replay": {
+        "TypeScript": {
+          "calls": 10000,
+          "replaysPerSecond": 34279.28658647955,
+          "us": {
+            "p50": 26.66599999997743,
+            "p95": 30.25000000025102,
+            "p99": 90.08399999993344,
+            "p999": 188.08399999988978
+          }
+        },
+        "RustWasm": {
+          "calls": 10000,
+          "replaysPerSecond": 85629.72709276038,
+          "us": {
+            "p50": 10.999999999967258,
+            "p95": 11.915999999928317,
+            "p99": 21.957999999813183,
+            "p999": 89.91700000001401
+          }
+        }
+      },
+      "batch": {
+        "TypeScript": {
+          "calls": 32,
+          "replaysPerSecond": 34879.555738400995,
+          "us": {
+            "p50": 28077.749999999924,
+            "p95": 30084.792000000107,
+            "p99": 43245.45799999987,
+            "p999": 43245.45799999987
+          }
+        },
+        "RustWasm": {
+          "calls": 32,
+          "replaysPerSecond": 185725.18330523907,
+          "us": {
+            "p50": 5389.000000000124,
+            "p95": 5598.707999999988,
+            "p99": 5679.625000000215,
+            "p999": 5679.625000000215
+          }
+        }
+      },
+      "fasterBatchPairs": 32
+    },
+    "stress": {
+      "replay": {
+        "TypeScript": {
+          "calls": 10000,
+          "replaysPerSecond": 39951.97596700064,
+          "us": {
+            "p50": 23.66600000004837,
+            "p95": 26.458000000275206,
+            "p99": 89.04200000006313,
+            "p999": 112.87499999980355
+          }
+        },
+        "RustWasm": {
+          "calls": 10000,
+          "replaysPerSecond": 88763.66584317175,
+          "us": {
+            "p50": 10.791000000153872,
+            "p95": 12.24999999976717,
+            "p99": 14.20800000005329,
+            "p999": 88.29200000036508
+          }
+        }
+      },
+      "batch": {
+        "TypeScript": {
+          "calls": 32,
+          "replaysPerSecond": 39549.86494246389,
+          "us": {
+            "p50": 25101.458000000093,
+            "p95": 26376.16700000035,
+            "p99": 26507.415999999466,
+            "p999": 26507.415999999466
+          }
+        },
+        "RustWasm": {
+          "calls": 32,
+          "replaysPerSecond": 189073.7047588579,
+          "us": {
+            "p50": 5262.749999999869,
+            "p95": 5490.874999999505,
+            "p99": 6106.832999999824,
+            "p999": 6106.832999999824
+          }
+        }
+      },
+      "fasterBatchPairs": 32
+    }
+  }
+}

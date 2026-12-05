@@ -1,0 +1,27 @@
+{
+  "burst": {
+    "quote-agent-before": {
+      "medianQuotesPerSecond": 803810.1949778885,
+      "medianP99Us": 2543.5625000000073,
+      "medianP999Us": 2629.4374999999945
+    },
+    "quote-agent-after": {
+      "medianQuotesPerSecond": 1042285.6966122629,
+      "medianP99Us": 1989.2290000001367,
+      "medianP999Us": 2122.9794999999285
+    }
+  },
+  "slowReader": {
+    "quote-agent-before": {
+      "medianQuotesPerSecond": 204668.0547593104,
+      "medianP99Us": 10192.87499999973,
+      "medianP999Us": 10253.478999999743
+    },
+    "quote-agent-after": {
+      "medianQuotesPerSecond": 203723.82499505114,
+      "medianP99Us": 10546.833500000104,
+      "medianP999Us": 10609.437500000184
+    }
+  },
+  "continuousFasterPairs": 31
+}

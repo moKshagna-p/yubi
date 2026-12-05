@@ -4,9 +4,9 @@ import { test } from 'node:test'
 import * as rust from '../web/src/market-domain.ts'
 import * as reference from '../web/src/replay.ts'
 import { INVENTORY_LIMIT } from '../web/src/quoting.ts'
-import { simulate_replay } from '../.codex/problem3-rust/generated/market.js'
+import { simulate_replay } from '../web/src/generated/market.js'
 
-rust.initMarketSync({ module: readFileSync(new URL('../.codex/problem3-rust/generated/market_bg.wasm', import.meta.url)) })
+rust.initMarketSync({ module: readFileSync(new URL('../web/src/generated/market_bg.wasm', import.meta.url)) })
 const { DEFAULT_MARKET, FIXED_SPREAD, BEST_FIXED_SPREAD, SCENARIOS } = reference
 const markets = [
   DEFAULT_MARKET,

@@ -1,10 +1,11 @@
-.venv
 .git
+.codex
+.venv
 **/__pycache__
 .pytest_cache
 .hypothesis
 out
+**/target
 web/node_modules
 web/dist
-rust-agent/target
-.codex
+web/src/generated

@@ -4,7 +4,7 @@ import NumberFlow from '@number-flow/react'
 import { ArrowUpRight, RotateCcw, Shuffle } from 'lucide-react'
 import { benchmark, initMarket, marketConfig, runReplay, type Scenario, type StrategyResult } from './market-domain'
 import { ReplayChart } from './ReplayChart'
-import { Tip } from './Term'
+import { Tip } from './Tip'
 import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/utils'
 
@@ -129,8 +129,8 @@ export function MarketMaking() {
               <span className="text-[#3a3a3a]">/</span>
               <span className="text-muted-foreground">Market maker</span>
             </span>
-            <a href="?desk=bonds#price" className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground">
-              Bond desk <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            <a href="https://github.com/moKshagna-p/yubi" className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Repository <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
           </nav>
         </header>

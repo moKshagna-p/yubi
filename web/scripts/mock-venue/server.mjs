@@ -7,7 +7,7 @@ import { createInterface } from 'node:readline'
 import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 
-const rust = fileURLToPath(new URL('../../../rust-agent/target/release/quote-agent', import.meta.url))
+const rust = fileURLToPath(new URL('../../../target/release/quote-agent', import.meta.url))
 const reference = fileURLToPath(new URL('../quote-agent.mjs', import.meta.url))
 const benchmark = fileURLToPath(new URL('../benchmark-quote-agents.mjs', import.meta.url))
 const page = new URL('./index.html', import.meta.url)
