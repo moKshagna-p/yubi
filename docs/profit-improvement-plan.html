@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A research-backed implementation and evaluation plan for improving Yubi Problem 3 market-maker net profitability."
+    />
+    <title>Profit improvement plan | Yubi Market Maker</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: var(--background, #f5f6f3);
+        --panel: var(--card, #fff);
+        --ink: var(--foreground, #242b29);
+        --muted: var(--muted-foreground, #535e59);
+        --rule: var(--border, #d4dad5);
+        --accent: var(--chart-1, #265e50);
+        --wash: var(--secondary, #eaf0ec);
+        --warning: var(--warning-foreground, #8a4b20);
+        --loss: var(--destructive, #993d34);
+        --fixed: var(--chart-2, #8b775a);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 24px;
+      }
+      body {
+        margin: 0;
+        background: transparent;
+        color: var(--ink);
+        font:
+          16px/1.65 'Avenir Next',
+          system-ui,
+          sans-serif;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 3px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 4px;
+      }
+      .document {
+        max-width: 1160px;
+        margin: 0 auto 44px;
+        padding: 0;
+      }
+      header {
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 28px;
+      }
+      .back {
+        font-size: 14px;
+      }
+      h1 {
+        font-size: clamp(30px, 4.5vw, 48px);
+        line-height: 1.12;
+        letter-spacing: -0.035em;
+        margin: 24px 0 16px;
+        max-width: 840px;
+      }
+      .lede {
+        font-size: 19px;
+        line-height: 1.55;
+        max-width: 850px;
+        margin: 0;
+      }
+      .metadata {
+        display: flex;
+        gap: 10px 28px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 22px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 44px;
+        align-items: start;
+      }
+      nav {
+        position: sticky;
+        top: 24px;
+        padding-top: 30px;
+        font-size: 14px;
+      }
+      nav strong {
+        display: block;
+        margin-bottom: 10px;
+      }
+      nav a {
+        display: block;
+        padding: 5px 0;
+        text-decoration: none;
+      }
+      article {
+        min-width: 0;
+      }
+      section {
+        padding-top: 36px;
+      }
+      h2 {
+        font-size: 25px;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        margin: 0 0 16px;
+      }
+      h3 {
+        font-size: 18px;
+        line-height: 1.4;
+        margin: 24px 0 9px;
+      }
+      p {
+        margin: 10px 0;
+        max-width: 76ch;
+      }
+      ul,
+      ol {
+        padding-left: 23px;
+        margin: 10px 0 18px;
+      }
+      li {
+        margin: 7px 0;
+      }
+      .note {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .decision {
+        background: var(--wash);
+        border-left: 4px solid var(--accent);
+        padding: 16px 20px;
+        margin: 22px 0;
+      }
+      .decision p {
+        margin: 4px 0;
+      }
+      .status {
+        color: var(--warning);
+        font-weight: 600;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin: 16px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      caption {
+        text-align: left;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      th,
+      td {
+        border-bottom: 1px solid var(--rule);
+        padding: 11px 9px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-weight: 600;
+        color: var(--muted);
+      }
+      td:first-child,
+      th:first-child {
+        padding-left: 0;
+      }
+      .numeric td:not(:first-child),
+      .numeric th:not(:first-child) {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .numeric {
+        min-width: 580px;
+      }
+      .formula {
+        padding: 14px 16px;
+        background: var(--panel);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        font:
+          14px/1.75 ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+        overflow-x: auto;
+      }
+      code {
+        font:
+          0.86em ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+        overflow-wrap: anywhere;
+      }
+      .phase {
+        border-top: 1px solid var(--rule);
+        padding-top: 8px;
+        margin-top: 24px;
+      }
+      .phase h3 {
+        margin-top: 14px;
+      }
+      .gate {
+        font-size: 14px;
+        border-left: 3px solid var(--accent);
+        padding-left: 14px;
+      }
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        list-style: none;
+        padding: 0;
+      }
+      .flow li {
+        border-top: 3px solid var(--accent);
+        background: var(--panel);
+        padding: 12px;
+        font-size: 14px;
+      }
+      .flow strong {
+        display: block;
+      }
+      .flow small {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 6px;
+      }
+      .chart-wrap {
+        overflow-x: auto;
+      }
+      .chart {
+        width: 100%;
+        min-width: 640px;
+        height: 280px;
+        display: block;
+      }
+      .chart text {
+        font:
+          13px 'Avenir Next',
+          system-ui,
+          sans-serif;
+        fill: var(--ink);
+      }
+      .chart .muted {
+        fill: var(--muted);
+      }
+      .chart .adaptive {
+        fill: var(--accent);
+      }
+      .chart .fixed {
+        fill: var(--fixed);
+      }
+      .chart .zero {
+        stroke: var(--muted);
+        stroke-dasharray: 3 4;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        font-size: 13px;
+      }
+      .legend span::before {
+        content: '';
+        display: inline-block;
+        width: 14px;
+        height: 9px;
+        background: var(--accent);
+        margin-right: 6px;
+      }
+      .legend span:nth-child(2)::before {
+        background: var(--fixed);
+      }
+      figure {
+        margin: 20px 0;
+      }
+      figcaption {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      footer {
+        margin-top: 40px;
+        padding-top: 18px;
+        border-top: 1px solid var(--rule);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      @media (max-width: 800px) {
+        .layout {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        nav {
+          position: static;
+          display: flex;
+          gap: 6px 20px;
+          flex-wrap: wrap;
+          padding: 20px 0;
+          border-bottom: 1px solid var(--rule);
+        }
+        nav strong {
+          width: 100%;
+          margin: 0;
+        }
+        nav a {
+          padding: 2px 0;
+        }
+        .flow {
+          grid-template-columns: 1fr;
+        }
+        .document {
+          padding: 0;
+          margin-top: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      @media print {
+        body {
+          background: #fff;
+          color: #000;
+          font-size: 10pt;
+        }
+        .document {
+          max-width: none;
+          margin: 0;
+          padding: 0;
+        }
+        .layout {
+          display: block;
+        }
+        nav,
+        .back {
+          display: none;
+        }
+        section {
+          padding-top: 18px;
+        }
+        h1 {
+          font-size: 26pt;
+        }
+        h2 {
+          font-size: 17pt;
+        }
+        h3 {
+          font-size: 12pt;
+        }
+        h2,
+        h3 {
+          break-after: avoid;
+        }
+        table,
+        figure,
+        .formula,
+        .gate {
+          break-inside: avoid;
+        }
+        .table-wrap {
+          overflow: visible;
+        }
+        .numeric {
+          min-width: 0;
+        }
+        a {
+          color: inherit;
+        }
+        .chart {
+          height: 220px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="document">
+      <header>
+        <a class="back" href="../README.md">Yubi Market Maker / Problem 3</a>
+        <h1>Improve net profit without giving back risk control</h1>
+        <p class="lede">
+          First measure execution honestly. Then test a small toxicity-aware extension against the
+          current adaptive policy and a calibrated inventory model. Promote a candidate only when
+          fresh evidence supports it.
+        </p>
+        <div class="metadata">
+          <span class="status">Proposed work · strategies not implemented</span
+          ><span>Prepared 5 December 2026</span
+          ><span>Baseline: <code>e728c0e81103752085b601068ea8db7ba18f1845</code></span>
+        </div>
+      </header>
+      <div class="layout">
+        <nav aria-label="Plan sections">
+          <strong>Implementation plan</strong>
+          <a href="#objective">Objective and constraints</a>
+          <a href="#evidence">Measured starting point</a>
+          <a href="#research">What the papers support</a>
+          <a href="#policy">Proposed quoting policy</a>
+          <a href="#sequence">Build sequence</a>
+          <a href="#evaluation">Evaluation and promotion</a>
+          <a href="#delivery">Delivery and open requirements</a>
+          <a href="#sources">Sources</a>
+        </nav>
+        <article>
+          <section id="objective">
+            <h2>Objective and constraints</h2>
+            <p>
+              Increase <strong>net trading P&amp;L after costs</strong> on unseen quiet and mixed
+              flow, reduce avoidable toxic-flow losses, and preserve inventory, reconciliation and
+              latency behavior. Positive returns in every session are not an invariant.
+            </p>
+            <p>
+              The assignment names no required algorithm. It asks for profitable quoting resilient
+              to adverse selection and toxic order flow, with out-of-sample, stress and
+              opposing-agent evaluation. A faster replay alone does not demonstrate a better trading
+              policy.
+            </p>
+            <ul>
+              <li>
+                Keep fixed-2, fixed-4, the existing adaptive policy and no-trade as permanent
+                evaluation baselines. “Fixed-4” means four ticks from mid on each side.
+              </li>
+              <li>
+                Reuse the Rust domain library for native and Wasm execution; retain the independent
+                TypeScript oracle. Keep one sequential session per agent.
+              </li>
+              <li>
+                Preserve the ±12-lot inventory ceiling, integer price boundaries, fill
+                reconciliation, bounded UTF-8 framing, fail-closed errors and per-quote flush.
+              </li>
+              <li>
+                Keep all experiments local. Official market data, cancellation semantics and sandbox
+                integration depend on the venue specification. No live-money orders are part of this
+                plan.
+              </li>
+            </ul>
+            <div class="decision">
+              <strong>Recommended order</strong>
+              <p>
+                Execution accounting → toxicity-aware adaptive policy → calibrated
+                Avellaneda–Stoikov challenger → fresh evaluation → optional order-book signal once
+                the required data exists.
+              </p>
+            </div>
+          </section>
+
+          <section id="evidence">
+            <h2>Measured starting point</h2>
+            <p>
+              The current strategy reacts to recent absolute price moves and inventory. It does not
+              explicitly estimate conditional adverse selection or decide whether expected net edge
+              is positive. The cost analysis is post-processing; it does not influence quotes.
+            </p>
+            <figure>
+              <div class="legend"><span>Current adaptive</span><span>Fixed-4</span></div>
+              <div
+                class="chart-wrap"
+                role="region"
+                aria-label="Measured profit chart; scroll horizontally on small screens"
+                tabindex="0"
+              >
+                <svg
+                  class="chart"
+                  viewBox="0 0 700 270"
+                  role="img"
+                  aria-labelledby="profit-title profit-desc"
+                >
+                  <title id="profit-title">
+                    Existing mean net P&amp;L at an assumed half-tick cost per fill
+                  </title>
+                  <desc id="profit-desc">
+                    Quiet: adaptive 517.7, fixed-4 553.5 ticks. Mixed: adaptive 299.1, fixed-4
+                    313.3. Toxic: adaptive minus 11.6, fixed-4 minus 411.0. These are measured
+                    historical simulator results, not projections.
+                  </desc>
+                  <line class="zero" x1="346.1" x2="346.1" y1="12" y2="230" />
+                  <text x="0" y="55">Quiet</text>
+                  <rect class="adaptive" x="346.1" y="30" width="234.1" height="17" />
+                  <text x="586" y="43">+517.7</text>
+                  <rect class="fixed" x="346.1" y="55" width="250.3" height="17" />
+                  <text x="602" y="68">+553.5</text>
+                  <text x="0" y="130">Mixed</text>
+                  <rect class="adaptive" x="346.1" y="105" width="135.3" height="17" />
+                  <text x="487" y="118">+299.1</text>
+                  <rect class="fixed" x="346.1" y="130" width="141.7" height="17" />
+                  <text x="494" y="143">+313.3</text>
+                  <text x="0" y="205">Toxic</text>
+                  <rect class="adaptive" x="340.8" y="180" width="5.3" height="17" />
+                  <text x="335" y="193" text-anchor="end">−11.6</text>
+                  <rect class="fixed" x="160.2" y="205" width="185.9" height="17" />
+                  <text x="155" y="218" text-anchor="end">−411.0</text>
+                  <text class="muted" x="165.2" y="253" text-anchor="middle">−400</text>
+                  <text class="muted" x="346.1" y="253" text-anchor="middle">0</text>
+                  <text class="muted" x="527" y="253" text-anchor="middle">400 ticks/session</text>
+                </svg>
+              </div>
+              <figcaption>
+                Measured on seeds 5000–5999: 1,000 independent 360-order sessions per market, 0.5
+                tick per one-lot fill, inventory marked at mid. No queue, quote delay or terminal
+                liquidation model.
+                <a href="../benchmarks/results/profit-sensitivity.json">Exact results</a> ·
+                <a href="../PERFORMANCE.md#execution-cost-sensitivity">Method</a>.
+              </figcaption>
+            </figure>
+            <div class="table-wrap">
+              <table class="numeric">
+                <caption>
+                  Current adaptive / fixed-4 at 0.5 tick per fill
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Flow</th>
+                    <th>Losing sessions</th>
+                    <th>Worst net drawdown</th>
+                    <th>Mean fills/session</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Quiet</td>
+                    <td>0.0% / 0.1%</td>
+                    <td>113.0 / 405.5 ticks</td>
+                    <td>192.3 / 157.7</td>
+                  </tr>
+                  <tr>
+                    <td>Mixed</td>
+                    <td>2.0% / 17.6%</td>
+                    <td>756.5 / 2,456.5 ticks</td>
+                    <td>135.9 / 180.4</td>
+                  </tr>
+                  <tr>
+                    <td>Toxic</td>
+                    <td>51.3% / 67.8%</td>
+                    <td>829.0 / 4,106.0 ticks</td>
+                    <td>15.8 / 238.9</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <strong>Interpretation:</strong> adaptation currently buys risk reduction, not
+              universal mean-profit dominance. Toxic-flow withdrawal may avoid losing trades, but it
+              cannot make a held position risk-free. The zero-P&amp;L no-trade baseline must stay
+              visible.
+            </p>
+          </section>
+
+          <section id="research">
+            <h2>What the papers support</h2>
+            <h3>Inventory-aware quoting: Avellaneda–Stoikov</h3>
+            <p>
+              The model balances inventory risk and execution opportunities. It assumes a Brownian
+              mid-price and distance-dependent Poisson fills. Its approximate quotes use a
+              reservation price and total spread:
+            </p>
+            <div
+              class="formula"
+              aria-label="Avellaneda Stoikov approximate reservation price and total spread"
+            >
+              r = m − q γ σ² τ<br />S = γ σ² τ + (2 / γ) log(1 + γ / k)<br />bid = r − S/2; &nbsp;
+              ask = r + S/2
+            </div>
+            <p>
+              Here <code>m</code> is mid, <code>q</code> inventory, <code>γ</code> risk aversion,
+              <code>σ²</code> price variance per unit time, <code>τ</code> remaining time and
+              <code>k</code> the decay of fill intensity with distance. These are approximations
+              under the paper’s assumptions, not arbitrary profit-maximizing formulas. Its
+              simulations demonstrate a return–variance tradeoff, not guaranteed profits.
+              <a href="https://math.nyu.edu/inmemoriam/avellaneda/HighFrequencyTrading.pdf#page=5"
+                >[1, §3.2, equations 29–30; §3.3]</a
+              >
+            </p>
+            <p class="note">
+              Implementation decision: use this as a challenger, not a replacement by reputation.
+              The current simulator’s informed orders and jump process differ from the model. Do not
+              copy the paper’s numerical parameters.
+            </p>
+
+            <h3>Order-book information: Cont–Kukanov–Stoikov</h3>
+            <p>
+              This study links <em>contemporaneous</em> price changes to order-flow imbalance (OFI)
+              from changes in best bid/ask prices and sizes, including additions, executions and
+              cancellations. Price impact depends on depth. This is an explanatory result;
+              same-window fit is not evidence that lagged OFI predicts future returns.
+              <a href="https://arxiv.org/pdf/1011.6402#page=4">[2, §2.1–2.3 and §3]</a>
+            </p>
+            <div class="formula">
+              eₙ = 1[bₙ ≥ bₙ₋₁] Bₙ − 1[bₙ ≤ bₙ₋₁] Bₙ₋₁<br />&nbsp;&nbsp;&nbsp;− 1[aₙ ≤ aₙ₋₁] Aₙ +
+              1[aₙ ≥ aₙ₋₁] Aₙ₋₁<br />OFI = Σ eₙ; &nbsp; Δm = β OFI + ε
+            </div>
+            <p>
+              <code>b,a</code> are best bid/ask prices and <code>B,A</code> their sizes. The current
+              feed supplies mid and our own fills, not these book updates. Our own fill imbalance
+              cannot substitute for market OFI. A future predictive test must lag the feature and
+              evaluate subsequent executable returns after costs.
+              <a href="https://arxiv.org/pdf/1011.6402#page=7"
+                >[2, instantaneous-impact interpretation]</a
+              >
+            </p>
+            <div class="decision">
+              <strong>Our proposal, separate from the papers</strong>
+              <p>
+                The toxicity filter below is an engineering hypothesis based on our observed losses.
+                Neither paper validates its estimator, thresholds or withdrawal behavior for this
+                simulator. Every claimed benefit must come from the planned experiments.
+              </p>
+            </div>
+          </section>
+
+          <section id="policy">
+            <h2>Proposed quoting policy</h2>
+            <h3>Observe losses only after their measurement horizon has elapsed</h3>
+            <p>
+              For a fill at price <code>p</code>, record side sign <code>η=+1</code> when we buy and
+              <code>η=−1</code> when we sell, the reference mid <code>m₀</code>, quote distance and
+              event sequence. At the predeclared maturity horizon:
+            </p>
+            <div class="formula">
+              gross markout = η (maturity_mid − p)<br />adverse displacement = −η (maturity_mid −
+              m₀)<br />net markout = quote_distance − adverse_displacement − fill_cost
+            </div>
+            <p>
+              Begin with one completed-event markouts; log five-event markouts as a diagnostic. A
+              quote for event <code>t</code> can use only information completed by <code>t−1</code>.
+              A future mid or hidden informed-trader label must never reach the policy. An observed
+              markout is not final realized account profit.
+            </p>
+            <h3>Widen or withdraw when the estimated edge disappears</h3>
+            <ol>
+              <li>
+                <strong>Estimate each side separately.</strong> Maintain bounded, age-limited
+                windows of adverse displacement from matured fills. Initial design: at most 32
+                observations per side, at least 16 before using its estimate. Sparse or stale
+                observations use a documented volatility-based fallback; never assume zero toxicity.
+              </li>
+              <li>
+                <strong>Set a candidate distance.</strong> Start with the incumbent inventory-skewed
+                distance. Apply a floor of estimated adverse displacement + configured cost + a
+                validation-selected uncertainty buffer, rounded outward to ticks. Cap quote
+                distances at an explicit maximum selected on training data.
+              </li>
+              <li>
+                <strong>Treat the estimate cautiously.</strong> Fills are selected by our quotes.
+                Evidence at distance 2 cannot establish profitability at distance 8. Log distance
+                buckets; use only supported local estimates and display coverage. Reject a candidate
+                whose apparent benefit depends on unsupported extrapolation.
+              </li>
+              <li>
+                <strong>Withdraw risk-increasing sides.</strong> If supported estimated edge is
+                nonpositive at all tested distances, return a disabled side. When flat, both sides
+                may be disabled. With inventory, evaluate a separately tagged reduce-only quote; its
+                risk-reduction purpose may justify a negative local edge under an explicit budget.
+              </li>
+              <li>
+                <strong>Allow recovery.</strong> Withdrawal stops new fill evidence. Use a bounded
+                event cooldown and continuously observed price-move conditions for re-entry; test
+                hysteresis against quote flicker. Any one-lot probe is a mock-only experiment whose
+                costs and losses count. It is not free exploration.
+              </li>
+            </ol>
+            <ol class="flow" aria-label="Proposed policy states">
+              <li>
+                <strong>Quote</strong>Supported positive estimated edge.<small
+                  >Continue collecting mature evidence.</small
+                >
+              </li>
+              <li>
+                <strong>Defend</strong>Widen or disable exposed side.<small
+                  >Keep inventory and reconciliation guards active.</small
+                >
+              </li>
+              <li>
+                <strong>Reassess</strong>Cooldown, new observations, bounded re-entry.<small
+                  >Resume only through explicit tested rules.</small
+                >
+              </li>
+            </ol>
+            <p class="note">
+              The 32/16 window sizes are starting design values, not measured optima. Predeclare a
+              small grid for window, buffer and cooldown on training data; record every trial. A
+              loss stop cannot guarantee a loss ceiling when inventory is still exposed.
+            </p>
+          </section>
+
+          <section id="sequence">
+            <h2>Build sequence and concrete outputs</h2>
+            <div class="phase">
+              <h3>1. Establish executable net accounting</h3>
+              <p>
+                Extend the existing replay before changing strategy. Record fill side, price,
+                submission/reference mid, maturity sequence, fees and terminal position. Generate
+                one exogenous order/price path independently of strategy choice; replay it for every
+                policy. Preserve the current legacy mode for regression checks.
+              </p>
+              <ul>
+                <li>
+                  Keep the existing 0 / 0.25 / 0.5 / 1 tick cost sweep, explicitly labeled
+                  hypothetical. Use integer quarter-tick accounting for those costs; prevent
+                  double-charging the post-processing helper after moving fees into ledgers.
+                </li>
+                <li>
+                  Report both mid-marked P&amp;L and terminal liquidation P&amp;L. Close remaining
+                  inventory against an explicit spread/impact assumption plus fees. Sweep close
+                  penalties of 1 / 2 / 4 ticks per lot; do not pretend mid is executable.
+                </li>
+                <li>
+                  Add deterministic quote activation and withdrawal delays of 0 / 1 / 3 events.
+                  Orders active before cancellation can still fill. Maintain effective plus pending
+                  exposure so a reducing decision cannot overshoot the cap. Until book data exists,
+                  queue haircuts are sensitivities, not a calibrated queue model.
+                </li>
+              </ul>
+              <p>
+                Delay and cancellation experiments initially live in offline replay. The current
+                stdio contract reconciles at most one fill of the preceding quote; it does not
+                describe multiple outstanding orders. Keep that contract intact. A richer mock wire
+                format needs explicit versioning and tests before native delay experiments; official
+                behavior still depends on the venue specification.
+              </p>
+              <p class="gate">
+                <strong>Exit evidence:</strong> cash/inventory/cost identities, zero-cost legacy
+                reproduction, both-leg fees, terminal close examples, delayed cancel/fill races,
+                deterministic identical paths, and no hidden state in policy input.
+              </p>
+            </div>
+            <div class="phase">
+              <h3>2. Implement and ablate the toxicity extension</h3>
+              <p>
+                Add a small policy state beside the existing pure quote arithmetic. Run the
+                incumbent, cost floor only, markout widening, and widening plus withdrawal/re-entry
+                as separate variants. Test whether each extra rule contributes; remove rules that do
+                not earn their complexity.
+              </p>
+              <p>
+                Before validation, cap the search at 24 complete configurations across window,
+                buffer and cooldown; freeze the grid in an experiment manifest. Use training-only
+                distance exposure and markout data. Version fallback and staleness rules alongside
+                parameters.
+              </p>
+              <p class="gate">
+                <strong>Exit evidence:</strong> no-lookahead prefix tests, correct buy/sell signs,
+                horizon maturity, sparse/stale data, asymmetric flow, bounded memory,
+                withdrawal/re-entry, reduce-only semantics and native/Wasm/TypeScript parity.
+              </p>
+            </div>
+            <div class="phase">
+              <h3>3. Add a calibrated Avellaneda–Stoikov challenger</h3>
+              <p>
+                Estimate variance from completed price changes, with units in ticks²/event for the
+                event-time simulator. Use an actual declared session horizon; do not invent
+                remaining wall-clock time in the native protocol. Treat an event-horizon adaptation
+                as an adaptation, not a faithful real-time replication.
+              </p>
+              <ul>
+                <li>
+                  Estimate side-specific fill counts divided by quoted exposure at each distance
+                  using training-only mock data. Fit <code>λ(d)=A exp(−kd)</code>; include non-fills
+                  in the denominator, inspect residuals, and reject nonpositive or unsupported fits.
+                  Do not infer arrivals from successful fills alone.
+                </li>
+                <li>
+                  Choose risk aversion on training/validation data and freeze it. The symmetric
+                  formula is the initial challenger; side-specific rates require a documented
+                  derivation, not plugging different values into an unsupported equation.
+                </li>
+                <li>
+                  Round bids down and asks up, preserve the one-tick passive floor and inventory
+                  guards. Compute constant logarithm terms outside the hot path where possible using
+                  native <code>ln_1p</code>/<code>Math.log1p</code>. Start with no new dependencies.
+                </li>
+                <li>
+                  Evaluate A–S alone and A–S plus the same cost/toxicity overlay. Explicitly test
+                  its model mismatch under jumps, informed flow, delays and terminal close costs.
+                </li>
+              </ul>
+              <p class="gate">
+                <strong>Exit evidence:</strong> unit-consistent formula fixtures, zero/near-zero
+                variance, small γ limit, extreme inventory, finite outputs, tick rounding, and a
+                full calibration report with exposure coverage.
+              </p>
+            </div>
+            <div class="phase">
+              <h3>4. Evaluate before changing the default</h3>
+              <p>
+                Apply the fixed protocol below to one validation-selected finalist. Keep every
+                baseline visible. If the finalist fails, keep the incumbent and publish the failed
+                hypothesis. Do not retune on the final set and call the rerun a held-out result.
+              </p>
+              <p class="gate">
+                <strong>Exit evidence:</strong> raw paired results, per-regime distributions,
+                bootstrap uncertainty, tail-risk comparisons, ablations, cost/delay sensitivities
+                and matched runtime measurements.
+              </p>
+            </div>
+            <div class="phase">
+              <h3>5. Integrate the winner and make the decision inspectable</h3>
+              <p>
+                Update native/Wasm configuration validation, TypeScript parity, CLI schema,
+                dashboard controls, chart legends, continuous mock summaries and documentation
+                together. Show policy name, gross/net/liquidated P&amp;L, costs, exposure,
+                participation, estimated edge, state and reason for withdrawal. Label a repeated
+                session stream separately from a continuous account equity curve.
+              </p>
+              <p>
+                After acquiring a real book feed, consider lagged OFI as a separate experiment:
+                timestamped best prices/sizes, event ordering, stale-feed rejection, training-only
+                fitting, and forward-return evaluation. No protocol fields, public API compatibility
+                or signal profitability may be assumed.
+              </p>
+              <p class="gate">
+                <strong>Exit evidence:</strong> winner passes all promotion gates; native and
+                dashboard agree; independent review completes before claiming high-risk integration
+                fully verified. Official execution remains blocked on venue documentation and
+                sandbox access.
+              </p>
+            </div>
+          </section>
+
+          <section id="evaluation">
+            <h2>Evaluation and promotion rules</h2>
+            <h3>Separate tuning from discovery</h3>
+            <p>
+              Seeds 5000–5999 and prior continuous runs have already been inspected; retain them as
+              regression data. Proposed new blocks: training <code>100000–101999</code>, validation
+              <code>200000–201999</code>, final <code>1000000–1004999</code>, per regime. Confirm
+              these have not been consumed before use. Publish generator version, split manifest,
+              candidate grid and frozen code/config hashes before final evaluation.
+            </p>
+            <p>
+              Use identical exogenous paths and execution assumptions for all policies, with
+              independent strategy state. New RNG streams must not change because one strategy skips
+              a fill. A deterministic seed block is reproducible, not proof of statistical
+              independence.
+            </p>
+            <h3>Test the situations that could invalidate the result</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>Required comparison</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Market flow</td>
+                    <td>
+                      Quiet, mixed bursts and sustained toxic; unseen informed shares, jump sizes
+                      and regime durations.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Adversaries</td>
+                    <td>
+                      One-sided informed flow, abrupt reversals, fake calm followed by jumps, bursty
+                      executions and stale observations. Hidden adversary state stays outside policy
+                      input.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Execution</td>
+                    <td>
+                      All cost profiles, 0/1/3-event activation/cancel delays, close penalties,
+                      queued fills and cap pressure. Report isolated sweeps plus predeclared
+                      combined stress corners.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Time</td>
+                    <td>
+                      360-event independent sessions and longer connected sessions with carried
+                      inventory and a single final close. Do not add independent session P&amp;Ls
+                      and call them a live equity curve.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Participation</td>
+                    <td>
+                      Quote/fill count, exposed-side time, time withdrawn, reduce-only actions,
+                      re-entry delays and final inventory. Inactive policies remain comparable
+                      through net profit and no-trade.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>Proposed go/no-go gates, fixed before the final run</h3>
+            <p class="note">
+              These are project decisions to test, not assignment thresholds or achieved results.
+              The primary synthetic case uses 0.5 tick/fill, one-event quote/cancel delay and
+              two-tick-per-lot terminal close penalty plus fill fees.
+            </p>
+            <ol>
+              <li>
+                <strong>Correctness is mandatory.</strong> Zero cap, reconciliation or no-lookahead
+                failures. Preserve framing, errors, disabled-side semantics, fresh-process reset and
+                immediate flushing. Full ledgers must match the independent reference; predeclare
+                floating tolerances only for estimators, never cash or inventory.
+              </li>
+              <li>
+                <strong>Primary profit objective.</strong> On final mixed-flow sessions, the lower
+                95% paired-bootstrap confidence bound for mean liquidated net P&amp;L improvement
+                over the incumbent must exceed zero, and the candidate’s mean net P&amp;L confidence
+                interval must be above zero. Also report its difference from fixed-4 without hiding
+                a loss to that baseline.
+              </li>
+              <li>
+                <strong>Regime protection.</strong> Quiet-flow mean net P&amp;L must retain at least
+                95% of the incumbent’s positive mean. Toxic-flow mean must improve over incumbent;
+                if still negative, report loss mitigation rather than profitability. No-trade stays
+                in the report.
+              </li>
+              <li>
+                <strong>Tail protection.</strong> Report worst session, 5th percentile, expected
+                shortfall (mean of worst 5%), losing-session rate, drawdown and terminal inventory.
+                Require the downside loss magnitude and worst within-session drawdown to be no more
+                than 1.10× incumbent on the same final paths. Report uncertainty and stress
+                exceptions, not only pass/fail.
+              </li>
+              <li>
+                <strong>Runtime budget.</strong> Matched release builds on the same machine,
+                alternating engine order and identical traces. Candidate p99 replay and native
+                response latency must stay within 1.20× incumbent; throughput must retain 90%.
+                Report p50/p99/p99.9, pause-reader effects, Wasm transfer and sample counts. These
+                are measured budgets, not hard real-time guarantees.
+              </li>
+            </ol>
+            <p>
+              Use 10,000 paired bootstrap resamples at whole-session level for independent-session
+              experiments; use block resampling for carried-inventory streams. Freeze block length
+              on training data and report sensitivity. Report all regimes and trials; treat
+              secondary comparisons as exploratory unless their multiple-testing procedure was fixed
+              in advance. Do not annualize mean/standard-deviation into a Sharpe ratio without a
+              justified time and capital model.
+            </p>
+          </section>
+
+          <section id="delivery">
+            <h2>Repository changes and delivery</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Area</th>
+                    <th>Files and responsibilities</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Domain</td>
+                    <td>
+                      <code>src/domain/quoting.rs</code>, <code>replay.rs</code>; add bounded policy
+                      state only when needed. Share logic between replay and native execution.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Transport and Wasm</td>
+                    <td>
+                      <code>src/adapters/stdio.rs</code>, <code>wasm.rs</code>,
+                      <code>src/lib.rs</code>; validate config, preserve protocol and public
+                      exports. Extend numeric buffer layout and adapter together, keeping old
+                      results stable.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Reference and checks</td>
+                    <td>
+                      <code>web/src/reference/</code>, <code>tests/replay/</code>,
+                      <code>tests/agent/</code>, <code>tests/benchmarks/</code>; independent policy
+                      implementation, formula examples, integration and CLI fixtures.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Evidence</td>
+                    <td>
+                      <code>benchmarks/scripts/</code>, <code>benchmarks/results/</code>,
+                      <code>PERFORMANCE.md</code>; versioned manifest, raw paired outcomes,
+                      uncertainty, sensitivity and failed experiments.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Views and operations</td>
+                    <td>
+                      <code>web/src/features/market-making/</code>,
+                      <code>web/src/wasm/market.ts</code>, <code>tools/mock-venue/</code>, Makefile,
+                      package scripts and Docker copy paths. Preserve a working continuous mock.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Submission</td>
+                    <td>
+                      README, protocol/architecture, checklist and ≤800-word SUBMISSION. Distinguish
+                      tested local behavior from official integration.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <strong>Future implementation commits:</strong> executable cost/close accounting;
+              delayed-execution tests; toxicity policy and ablations; calibrated A–S challenger;
+              held-out evaluation/report; winner integration only if promotion gates pass. Each
+              behavior commit includes its meaningful tests. This document’s commit changes no
+              trading policy.
+            </p>
+            <p>
+              <strong>Verification commands:</strong> preserve <code>make test</code>,
+              <code>make lint</code>, <code>make build</code>, <code>make bench-profit</code> and
+              <code>make bench-replay</code>. Add experiment commands only as the corresponding
+              implementation lands. Pin any necessary dependency; prefer existing libraries and
+              standard math.
+            </p>
+            <h3>Open requirements</h3>
+            <ul>
+              <li>
+                Official Yubi wire specification/SDK, market data and sandbox are missing;
+                reconnect, resync, cancellations and opposing-agent performance remain unverified.
+              </li>
+              <li>
+                The full Docker build and three-minute initialization requirement remain unverified
+                because the Docker VM disk is full. No pruning or resizing is authorized by this
+                plan.
+              </li>
+              <li>
+                The calendar date of the Sunday 17:00 IST submission cutoff must be confirmed.
+                Freeze and submit one exact tested SHA before that cutoff; do not push post-deadline
+                commits to the submitted branch.
+              </li>
+              <li>
+                Independent technical/domain review remains outstanding. Complete deterministic
+                checks, but do not equate self-review with independent verification.
+              </li>
+            </ul>
+          </section>
+
+          <section id="sources">
+            <h2>Sources and provenance</h2>
+            <ol>
+              <li>
+                <a href="https://math.nyu.edu/inmemoriam/avellaneda/HighFrequencyTrading.pdf"
+                  >Marco Avellaneda and Sasha Stoikov, “High-frequency trading in a limit order
+                  book”</a
+                >, <em>Quantitative Finance</em> 8(3), 217–224, 2008. Read the full eight-page
+                paper; §2 specifies the assumptions and §3 develops/calculates the approximate
+                quotes.
+              </li>
+              <li>
+                <a href="https://arxiv.org/abs/1011.6402"
+                  >Rama Cont, Arseniy Kukanov and Sasha Stoikov, “The Price Impact of Order Book
+                  Events”</a
+                >, arXiv:1011.6402v3, April 2011. Read the full 26-page version, including the
+                data-processing appendix. Its same-window regressions are not a forward trading
+                backtest.
+              </li>
+              <li>
+                Yubi Engineering Campus Challenge: supplied four-page PDF, Problem 3 on page 1;
+                adversarial generalization and execution mandates on page 2; report/metrics on page
+                3; assessment criteria on page 4. No named algorithm is prescribed.
+              </li>
+              <li>
+                <a href="../benchmarks/results/profit-sensitivity.json"
+                  >Repository cost-sensitivity results</a
+                >
+                and <a href="../PERFORMANCE.md">performance report</a> at baseline
+                <code>e728c0e</code>. New designs, thresholds and success criteria in this document
+                are proposals, not paper findings or achieved gains.
+              </li>
+            </ol>
+          </section>
+          <footer>
+            Prepared for Mokshagna Reddy · Vellore Institute Of Technology Chennai · 23BCE1997.<br />Planning
+            document only. No forecast or guarantee of trading profit; no live orders authorized.
+          </footer>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>
