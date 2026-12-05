@@ -7,7 +7,9 @@ RUN rustup target add wasm32-unknown-unknown \
     && cargo install --locked wasm-bindgen-cli --version 0.2.130
 COPY rust-agent/ ./rust-agent/
 COPY web/scripts/build-market.sh ./web/scripts/build-market.sh
-RUN sh web/scripts/build-market.sh
+RUN cargo test --locked --manifest-path rust-agent/Cargo.toml \
+    && cargo build --release --locked --manifest-path rust-agent/Cargo.toml \
+    && sh web/scripts/build-market.sh
 
 FROM node:22.17.0-slim@sha256:b04ce4ae4e95b522112c2e5c52f781471a5cbc3b594527bcddedee9bc48c03a0 AS web
 WORKDIR /web
@@ -16,7 +18,9 @@ RUN corepack enable pnpm && pnpm install --frozen-lockfile
 COPY web/ ./
 COPY tests/*.mjs /tests/
 COPY --from=market /.codex/problem3-rust/generated /.codex/problem3-rust/generated
+COPY --from=market /rust-agent/target/release/quote-agent /usr/local/bin/quote-agent
 ENV YUBI_MARKET_WASM_PREBUILT=1
+ENV RUST_QUOTE_AGENT=/usr/local/bin/quote-agent
 # Market-making tests gate the build; the held-out benchmark is printed again at container start.
 RUN pnpm build && pnpm test && pnpm --silent benchmark > dist/benchmark.txt && cat dist/benchmark.txt
 
@@ -33,6 +37,7 @@ RUN uv sync --frozen
 COPY tests ./tests
 COPY data ./data
 COPY --from=web /web/dist ./web/dist
+COPY --from=market /rust-agent/target/release/quote-agent /usr/local/bin/quote-agent
 ENV PATH=/app/.venv/bin:$PATH
 RUN useradd --create-home app && chown app /app && chown -R app /app/data
 USER app
