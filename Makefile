@@ -1,7 +1,7 @@
 IMAGE := yubi-market-maker
 PORT ?= 8000
 
-.PHONY: run setup build test lint bench bench-replay bench-agent demo dev
+.PHONY: run setup build test lint bench bench-replay bench-profit bench-agent demo dev
 
 run:  ## Build, test, print the held-out benchmark and serve http://localhost:$(PORT)
 	docker build -t $(IMAGE) . && docker run --rm -p $(PORT):8080 $(IMAGE)
@@ -31,11 +31,14 @@ bench:  ## Held-out strategy evaluation
 bench-replay:  ## Matched TypeScript/Rust-Wasm timing, including transfer costs
 	pnpm -C web --silent benchmark:replay
 
+bench-profit:  ## Hypothetical execution-cost sensitivity on seeds 5000–5999 (JSON)
+	@pnpm -C web --silent benchmark:profit
+
 bench-agent: build  ## Native throughput, latency and reader backpressure
 	pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning ../benchmarks/scripts/quote-agents.mjs --bounded-load
 
 demo: build  ## Local mock venue at http://127.0.0.1:4317
-	pnpm -C web exec node ../tools/mock-venue/server.mjs
+	pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning ../tools/mock-venue/server.mjs
 
 dev:  ## Dashboard development server
 	pnpm -C web dev

@@ -119,6 +119,26 @@ The fixed-4 baseline earns more mean P&L in default quiet/mixed flow. The adapti
 
 The [machine-readable strategy evaluation](benchmarks/results/strategy.json) contains all eleven default/perturbed-market rows, full summary statistics and the exact toxic-flow expectation by width. It is generated directly from the current Rust/Wasm CLI using `--json`.
 
+## Execution-cost sensitivity
+
+![Net P&L versus hypothetical cost per fill in quiet, mixed and toxic flow](docs/assets/performance/execution-costs.png)
+
+`make bench-profit` evaluates the existing strategies on the same seeds 5000–5999, with full Rust/Wasm–TypeScript parity checks. It deducts hypothetical all-in costs of 0, 0.25, 0.5 and 1 tick on every one-lot fill, including both round-trip legs. These assumptions are not a venue fee schedule or an execution simulator. The strategy is unchanged and does not read future order flow. [Machine-readable results](benchmarks/results/profit-sensitivity.json) include every cost profile.
+
+At **0.5 tick/fill** (1,000 independent sessions per flow):
+
+| Flow | Adaptive mean net | Fixed-4 mean net | Adaptive losing sessions | Fixed-4 losing sessions | Adaptive worst net drawdown | Fixed-4 worst net drawdown |
+|---|---:|---:|---:|---:|---:|---:|
+| Quiet | 517.7 | 553.5 | 0.0% | 0.1% | 113.0 | 405.5 |
+| Mixed | 299.1 | 313.3 | 2.0% | 17.6% | 756.5 | 2,456.5 |
+| Toxic | −11.6 | −411.0 | 51.3% | 67.8% | 829.0 | 4,106.0 |
+
+P&L and drawdown are in ticks. Net drawdown is recomputed on the cost-adjusted path, rather than subtracting fees from a gross drawdown statistic. Open inventory is marked at mid; terminal liquidation costs are excluded. Each session starts flat, so the stream is repeated testing, not a continuous account equity curve. No-trade P&L is zero. Zero observed losing sessions in one dataset is not a guarantee of future returns.
+
+The [continuous view](README.md#continuous-mock-tests) adds selected-cost charts, losing-session rates, worst session outcomes and batch break-even cost per fill (`total gross P&L / total fills`). A negative break-even value means gross loss; it does not identify a profitable fee level. Cost analysis is outside the compute timer. Quote latency, queue priority and slippage-driven changes in fills remain unmodeled, so these are simulated mark-to-market outcomes, not live earnings.
+
+For a future strategy comparison, [Avellaneda–Stoikov's original paper](https://math.nyu.edu/inmemoriam/avellaneda/HighFrequencyTrading.pdf) supplies an inventory-risk framework with quotes calibrated to execution probabilities. It is a candidate model, not a profit guarantee. It is not implemented here: price dynamics, arrival rates, risk aversion and horizon need a defensible calibration before claiming an improvement. We keep the existing rules and report their losses rather than introducing uncalibrated parameters.
+
 ## Reproduce
 
 After the [local setup](README.md#local-development):
@@ -127,10 +147,12 @@ After the [local setup](README.md#local-development):
 make test
 make bench
 make bench-replay
+make bench-profit
 make bench-agent
 pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning ../benchmarks/scripts/quote-agents.mjs
 pnpm -C web exec node --experimental-strip-types --disable-warning=ExperimentalWarning ../benchmarks/scripts/rejections.mjs
 pnpm -C web --silent benchmark --json > benchmarks/results/strategy.json
+pnpm -C web --silent benchmark:profit > benchmarks/results/profit-sensitivity.json
 ```
 
 The matched historical comparison is identified by its two commit SHAs above. The current CLI compares the unchanged TypeScript oracle with the current validated Wasm adapter; it does not silently substitute the narrower numeric prototype.

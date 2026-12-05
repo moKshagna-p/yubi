@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { mockRounds } from '../../tools/mock-venue/live.mjs'
 import { benchmark, DEFAULT_MARKET, BEST_FIXED_SPREAD } from '../../web/src/reference/replay.ts'
+import { COSTS_PER_FILL } from '../../tools/mock-venue/profit.mjs'
 
 test('continuous mock rounds use fresh identical seed ranges, valid ledgers and measured engine timings', () => {
   const rounds = mockRounds()
@@ -20,6 +21,31 @@ test('continuous mock rounds use fresh identical seed ranges, valid ledgers and 
       assert.equal(market.fixedDrawdown, expected.baseline.maxDrawdown)
       assert.ok(market.peakInventory <= 12)
       assert.equal(market.path.length, 361)
+      assert.deepEqual(
+        market.costs.map((p) => p.costPerFill),
+        COSTS_PER_FILL,
+      )
+      const gross = market.costs[0]
+      assert.equal(gross.adaptive.meanPnl, market.meanPnl)
+      assert.equal(gross.baseline.meanPnl, market.fixedMeanPnl)
+      assert.equal(gross.adaptive.maxDrawdown, market.maxDrawdown)
+      assert.equal(gross.baseline.maxDrawdown, market.fixedDrawdown)
+      assert.deepEqual(gross.path, market.path)
+      for (const profile of market.costs) {
+        for (const strategy of ['adaptive', 'baseline']) {
+          const net = profile[strategy]
+          assert.ok(
+            Math.abs(
+              net.meanPnl - (gross[strategy].meanPnl - profile.costPerFill * net.meanFills),
+            ) < 1e-9,
+          )
+          assert.ok(net.losingRate >= 0 && net.losingRate <= 1)
+          assert.ok(net.worstPnl <= net.meanPnl)
+          assert.ok(net.maxDrawdown >= 0)
+        }
+        assert.equal(profile.path.length, 361)
+        assert.ok(profile.path.every((point, i) => point.every((v, j) => v <= market.path[i][j])))
+      }
       for (const timing of Object.values(market.timing)) {
         assert.equal(timing.samples, 100 * (index + 1))
         assert.ok(timing.p50Us >= 0 && timing.p99Us >= timing.p50Us)

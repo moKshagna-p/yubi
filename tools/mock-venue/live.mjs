@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { setTimeout as delay } from 'node:timers/promises'
 import * as rust from '../../web/src/wasm/market.ts'
 import * as reference from '../../web/src/reference/replay.ts'
+import { COSTS_PER_FILL, costedReplay } from './profit.mjs'
 
 rust.initMarketSync({
   module: readFileSync(new URL('../../web/src/wasm/generated/market_bg.wasm', import.meta.url)),
@@ -37,6 +38,24 @@ export function* mockRounds() {
     const firstSeed = (5000 + (round - 1) * SAMPLES) >>> 0
     const markets = {}
     for (const mode of scenarios) {
+      const costs = COSTS_PER_FILL.map((costPerFill) => ({
+        costPerFill,
+        adaptive: {
+          meanPnl: 0,
+          meanFills: 0,
+          losingRate: 0,
+          worstPnl: Infinity,
+          maxDrawdown: 0,
+        },
+        baseline: {
+          meanPnl: 0,
+          meanFills: 0,
+          losingRate: 0,
+          worstPnl: Infinity,
+          maxDrawdown: 0,
+        },
+        path: null,
+      }))
       let pnl = 0,
         fixedPnl = 0,
         maxDrawdown = 0,
@@ -72,7 +91,27 @@ export function* mockRounds() {
         maxDrawdown = Math.max(maxDrawdown, last.adaptive.drawdown)
         fixedDrawdown = Math.max(fixedDrawdown, last.baseline.drawdown)
         peakInventory = Math.max(peakInventory, last.adaptive.peak)
+        for (const profile of costs) {
+          const net = costedReplay(last, profile.costPerFill)
+          profile.path = net.path
+          for (const strategy of ['adaptive', 'baseline']) {
+            const summary = profile[strategy],
+              sample = net[strategy]
+            summary.meanPnl += sample.netPnl
+            summary.meanFills += sample.fills
+            summary.losingRate += Number(sample.netPnl < 0)
+            summary.worstPnl = Math.min(summary.worstPnl, sample.netPnl)
+            summary.maxDrawdown = Math.max(summary.maxDrawdown, sample.drawdown)
+          }
+        }
       }
+      for (const profile of costs)
+        for (const strategy of ['adaptive', 'baseline']) {
+          const summary = profile[strategy]
+          summary.meanPnl /= SAMPLES
+          summary.meanFills /= SAMPLES
+          summary.losingRate /= SAMPLES
+        }
       for (const samples of Object.values(history[mode]))
         samples.splice(0, Math.max(0, samples.length - WINDOW))
       markets[mode] = {
@@ -81,6 +120,7 @@ export function* mockRounds() {
         maxDrawdown,
         fixedDrawdown,
         peakInventory,
+        costs,
         timing: Object.fromEntries(
           Object.entries(history[mode]).map(([name, samples]) => [name, timing(samples)]),
         ),
@@ -106,7 +146,11 @@ let activeController = null,
   latest = null,
   failure = null
 
-export const liveStatus = () => ({ running: activeController !== null, latest, failure })
+export const liveStatus = () => ({
+  running: activeController !== null,
+  latest,
+  failure,
+})
 export const stopLive = () => activeController?.abort()
 
 export async function streamLive(response) {
@@ -116,7 +160,10 @@ export async function streamLive(response) {
   failure = null
   const { signal } = controller
   response.once('close', () => controller.abort())
-  response.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store' })
+  response.writeHead(200, {
+    'Content-Type': 'text/event-stream',
+    'Cache-Control': 'no-store',
+  })
   response.flushHeaders()
   const rounds = mockRounds()
   try {

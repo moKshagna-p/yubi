@@ -186,6 +186,15 @@
     .good {
       color: var(--accent);
     }
+    select {
+      font: inherit;
+      padding: 8px;
+      min-height: 44px;
+      color: var(--ink);
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+    }
     @media (max-width: 760px) {
       .grid {
         grid-template-columns: 1fr;
@@ -220,19 +229,36 @@
       ><span>Matched replay pairs <strong id="pairs">0</strong></span
       ><span id="parity">Waiting for results</span>
     </div>
+    <p>
+      <label for="cost">Hypothetical cost per one-lot fill</label>
+      <select id="cost">
+        <option value="0">0 ticks (gross)</option>
+        <option value="0.25">0.25 ticks</option>
+        <option value="0.5" selected>0.5 ticks</option>
+        <option value="1">1 tick</option>
+      </select>
+    </p>
+    <p class="note">
+      Independent sessions with marked-to-market P&amp;L, not real-money earnings. Costs are
+      assumptions, not venue rates.
+    </p>
     <div class="grid" id="markets"></div>
     <p class="method">
       Every round evaluates 100 independent 360-order sessions per market, starting flat each time,
       against a fixed 4-tick strategy. Mean P&amp;L is per session; drawdown is the worst within the
-      current batch. Charts show the latest session. No fees or latency are included in simulated
-      P&amp;L.
+      current batch. Charts show the latest session after the selected cost. We deduct the same
+      all-in fee/execution haircut on every fill, including both legs of a round trip. Open
+      inventory is marked at mid; closing costs are not included. This is cost sensitivity, not an
+      execution model: quote delay, queue priority and fill slippage are not simulated. No-trade
+      P&amp;L is zero.
     </p>
     <p class="method">
       Timing compares Node-hosted release Rust/Wasm with TypeScript on identical inputs, alternating
-      engine order. It includes full replay construction and Wasm transfer; parity/inventory checks,
-      chart rendering and the pacing delay are outside timing. After 200 warm-up calls per
-      engine/market, percentiles use the latest 10,000 calls at most. Early p99 estimates use fewer
-      samples. The next round starts about once per second; Stop ends measurement.
+      engine order. It includes full replay construction and Wasm transfer; cost analysis,
+      parity/inventory checks, chart rendering and the pacing delay are outside timing. After 200
+      warm-up calls per engine/market, percentiles use the latest 10,000 calls at most. Early p99
+      estimates use fewer samples. The next round starts about once per second; Stop ends
+      measurement.
     </p>
   </main>
   <script type="module">
@@ -250,7 +276,7 @@
       const card = document.createElement('section')
       card.className = 'market'
       card.setAttribute('aria-label', labels[mode] + ' market')
-      card.innerHTML = `<h2>${labels[mode]}</h2><p class="note">${descriptions[mode]}</p><dl class="metrics"><div><dt>Mean P&amp;L / session</dt><dd data-pnl>—</dd></div><div><dt>Worst drawdown / batch</dt><dd data-dd>—</dd></div></dl><p data-inventory class="note">Inventory checks waiting</p><canvas role="img" aria-label="${labels[mode]} latest session P&L: adaptive and fixed 4-tick"></canvas><div class="legend"><span>Adaptive</span><span>Fixed 4-tick</span></div><p data-seed class="note">Latest session waiting</p><div class="table-wrap"><table><caption class="empty">Compute latency and throughput</caption><thead><tr><th>Engine</th><th>p50 µs</th><th>p99 µs</th><th>Replays/s</th></tr></thead><tbody><tr><td>TypeScript</td><td data-ts-p50>—</td><td data-ts-p99>—</td><td data-ts-rate>—</td></tr><tr><td>Rust/Wasm</td><td data-rust-p50>—</td><td data-rust-p99>—</td><td data-rust-rate>—</td></tr></tbody></table></div><p data-samples class="note">No measured calls yet</p>`
+      card.innerHTML = `<h2>${labels[mode]}</h2><p class="note">${descriptions[mode]}</p><dl class="metrics"><div><dt>Mean net P&amp;L / session</dt><dd data-pnl>—</dd></div><div><dt>Worst net drawdown / batch</dt><dd data-dd>—</dd></div></dl><p data-inventory class="note">Inventory checks waiting</p><p data-gross class="note">Gross P&amp;L waiting</p><p data-edge class="note">Break-even cost waiting</p><div class="table-wrap"><table><caption class="empty">Net results at selected cost (ticks)</caption><thead><tr><th>Strategy</th><th>Mean</th><th>Losing %</th><th>Worst session</th></tr></thead><tbody><tr><td>Adaptive</td><td data-a-mean>—</td><td data-a-loss>—</td><td data-a-worst>—</td></tr><tr><td>Fixed 4</td><td data-b-mean>—</td><td data-b-loss>—</td><td data-b-worst>—</td></tr><tr><td>No trade</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div><canvas role="img" aria-label="${labels[mode]} latest session net P&L: adaptive and fixed 4-tick"></canvas><div class="legend"><span>Adaptive</span><span>Fixed 4-tick</span></div><p data-seed class="note">Latest session waiting</p><div class="table-wrap"><table><caption class="empty">Compute latency and throughput</caption><thead><tr><th>Engine</th><th>p50 µs</th><th>p99 µs</th><th>Replays/s</th></tr></thead><tbody><tr><td>TypeScript</td><td data-ts-p50>—</td><td data-ts-p99>—</td><td data-ts-rate>—</td></tr><tr><td>Rust/Wasm</td><td data-rust-p50>—</td><td data-rust-p99>—</td><td data-rust-rate>—</td></tr></tbody></table></div><p data-samples class="note">No measured calls yet</p>`
       get('markets').append(card)
       cards[mode] = card
     }
@@ -319,28 +345,60 @@
       if (get('status').textContent !== 'Running · 100 paired sessions per market each round')
         get('status').textContent = 'Running · 100 paired sessions per market each round'
       get('status').className = 'status good'
+      renderMarkets(report)
+    }
+    function renderMarkets(report) {
       for (const [mode, result] of Object.entries(report.markets)) {
         const card = cards[mode],
           set = (selector, text) => (card.querySelector(selector).textContent = text)
-        set('[data-pnl]', fmt(result.meanPnl, 1) + ' ticks')
-        set('[data-dd]', fmt(result.maxDrawdown) + ' ticks')
+        const profile = result.costs.find((p) => p.costPerFill === Number(get('cost').value))
+        set('[data-pnl]', fmt(profile.adaptive.meanPnl, 1) + ' ticks')
+        card.querySelector('[data-pnl]').className = profile.adaptive.meanPnl < 0 ? 'error' : 'good'
+        set('[data-dd]', fmt(profile.adaptive.maxDrawdown, 1) + ' ticks')
+        set(
+          '[data-gross]',
+          'Gross mean: adaptive ' +
+            fmt(result.meanPnl, 1) +
+            ' · fixed ' +
+            fmt(result.fixedMeanPnl, 1) +
+            ' ticks',
+        )
+        const breakEven = (strategy) => {
+          const gross = result.costs[0][strategy]
+          return gross.meanFills ? fmt(gross.meanPnl / gross.meanFills, 2) : 'N/A'
+        }
+        set(
+          '[data-edge]',
+          'Batch break-even cost/fill: adaptive ' +
+            breakEven('adaptive') +
+            ' · fixed ' +
+            breakEven('baseline') +
+            ' ticks. Negative means gross loss.',
+        )
+        for (const [strategy, prefix] of [
+          ['adaptive', 'a'],
+          ['baseline', 'b'],
+        ]) {
+          const net = profile[strategy]
+          set(`[data-${prefix}-mean]`, fmt(net.meanPnl, 1))
+          set(`[data-${prefix}-loss]`, fmt(net.losingRate * 100, 1))
+          set(`[data-${prefix}-worst]`, fmt(net.worstPnl, 1))
+        }
         set(
           '[data-inventory]',
-          'Peak inventory ' +
+          'Adaptive peak inventory ' +
             result.peakInventory +
-            '/12 · fixed mean ' +
-            fmt(result.fixedMeanPnl, 1) +
-            ' ticks · fixed drawdown ' +
-            fmt(result.fixedDrawdown),
+            '/12 · fixed net drawdown ' +
+            fmt(profile.baseline.maxDrawdown, 1),
         )
         set(
           '[data-seed]',
           'Latest seed ' +
             result.latestSeed +
             ' · ends ' +
-            fmt(result.path.at(-1)[0]) +
+            fmt(profile.path.at(-1)[0], 1) +
             ' vs fixed ' +
-            fmt(result.path.at(-1)[1]) +
+            fmt(profile.path.at(-1)[1], 1) +
             ' ticks',
         )
         for (const [engine, prefix] of [
@@ -356,7 +414,7 @@
           '[data-samples]',
           fmt(result.timing.RustWasm.samples) + ' measured calls per engine in this window',
         )
-        draw(card.querySelector('canvas'), result.path)
+        draw(card.querySelector('canvas'), profile.path)
       }
     }
     function stop(message, error = false) {
@@ -392,10 +450,11 @@
         stop('Unable to reach the local server.', true)
       }
     })
+    get('cost').addEventListener('change', () => {
+      if (last) renderMarkets(last)
+    })
     addEventListener('resize', () => {
-      if (last)
-        for (const [mode, result] of Object.entries(last.markets))
-          draw(cards[mode].querySelector('canvas'), result.path)
+      if (last) renderMarkets(last)
     })
     async function observe() {
       if (source) return

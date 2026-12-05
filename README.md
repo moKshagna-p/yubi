@@ -66,6 +66,7 @@ Every accepted tick flushes one quote. Invalid framing, sequence, inventory or f
 | `make lint` | Check Rust formatting, native/Wasm Clippy and web lint |
 | `make bench` | Evaluate unseen seeds and perturbed markets |
 | `make bench-replay` | Compare TypeScript and Rust/Wasm throughput and latency tails |
+| `make bench-profit` | Emit net P&L, losses and drawdown under hypothetical per-fill costs as JSON |
 | `make bench-agent` | Compare native throughput under continuous and paused readers |
 | `make demo` | Start the loopback mock venue; continuous quiet/mixed/toxic tests at http://127.0.0.1:4317/live |
 | `pnpm -C web --silent benchmark --json` | Emit the held-out strategy evaluation as JSON |
@@ -74,7 +75,9 @@ Every accepted tick flushes one quote. Invalid framing, sequence, inventory or f
 
 ## Continuous mock tests
 
-Run `make demo` and open **http://127.0.0.1:4317/live**. Start runs all three market regimes together, with 100 fresh independent sessions per regime each round. Every full Rust/Wasm replay is checked against TypeScript on the same seed and the ±12-lot inventory ceiling is enforced. The view shows per-session P&L, batch drawdown, the latest session path and rolling compute-latency/throughput measurements.
+Run `make demo` and open **http://127.0.0.1:4317/live**. Start runs all three market regimes together, with 100 fresh independent sessions per regime each round. Every full Rust/Wasm replay is checked against TypeScript on the same seed and the ±12-lot inventory ceiling is enforced. The view shows per-session net P&L, batch drawdown, losing-session rates, worst sessions, break-even cost per fill, the latest session path and rolling compute-latency/throughput measurements. Compare adaptive, fixed-4 and no-trade results. Select a hypothetical all-in execution cost of 0, 0.25, 0.5 or 1 tick per one-lot fill (0.5 by default). Both legs incur costs; drawdowns and charts use the selected cost.
+
+These are cost sensitivities, not calibrated exchange economics. Open positions are marked at mid; terminal liquidation costs, quote delay, queue priority and execution slippage are not modeled. Sessions restart flat rather than forming a continuous trading account. Negative break-even cost means the batch lost money even before costs. `make bench-profit` reproduces the same analysis over seeds 5000–5999; [results and limitations](PERFORMANCE.md#execution-cost-sensitivity) explain the scope. No trading algorithm promises profit.
 
 Stop ends measurement and retains the last completed results. Other tabs can observe the active run without starting competing benchmark loops. Closing the originating tab also stops its run. A failed check stops the run and keeps the failure visible. Each new run starts its seed sequence at 5000; windows hold at most 10,000 measured calls per engine/market. Warm-up, transport, validation, rendering and pacing are excluded from the compute timer; full replay construction and Wasm transfer are included. These are local repeated mock sessions, with no live orders.
 

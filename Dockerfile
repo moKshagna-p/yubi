@@ -16,6 +16,7 @@ RUN corepack enable pnpm && pnpm install --frozen-lockfile
 COPY web/ ./
 COPY tests/ /app/tests/
 COPY benchmarks/scripts/ /app/benchmarks/scripts/
+COPY benchmarks/results/profit-sensitivity.json /app/benchmarks/results/profit-sensitivity.json
 COPY tools/ /app/tools/
 COPY scripts/build-wasm.sh /app/scripts/build-wasm.sh
 COPY --from=market /app/web/src/wasm/generated ./src/wasm/generated

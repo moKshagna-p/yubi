@@ -83,7 +83,22 @@ def main():
     for ax, metric, title, unit in [(axes[0], "mean", "Mixed-flow mean P&L · ticks", "ticks · higher is better"), (axes[1], "maxDrawdown", "Worst drawdown · ticks", "ticks · lower is better")]:
         bars(ax, title, ["Adaptive", "Fixed 2", "Fixed 4"], [r[metric] for r in result], unit, 0)
     save(fig, "strategy-risk.png", "Seeds 5000–5999 · 360 one-lot orders/run · identical flow · no fees, latency or queue priority")
-    for name in ["replay-latency.png", "throughput.png", "backpressure.png", "strategy-risk.png", "native-encoder.png"]:
+    costs = load("profit-sensitivity.json")["markets"]
+    fig, axes = plt.subplots(1, 3, figsize=(13, 3.7))
+    for ax, mode, title in zip(axes, ["quiet", "mixed", "stress"], ["Quiet", "Mixed", "Toxic"]):
+        profiles = costs[mode]
+        for key, label in [("adaptive", "Adaptive"), ("baseline", "Fixed 4")]:
+            ax.plot([p["costPerFill"] for p in profiles], [p[key]["meanPnl"] for p in profiles], marker="o", label=label, color=COLORS[label])
+        ax.axhline(0, color="#999999", linestyle=":", linewidth=1, label="No trade")
+        ax.set_title(f"{title} · mean net P&L", loc="left", pad=14)
+        ax.set_xlabel("Hypothetical cost/fill · ticks")
+        ax.set_ylabel("ticks/session")
+        ax.tick_params(length=0)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.legend(frameon=False, fontsize=9)
+    save(fig, "execution-costs.png", "Seeds 5000–5999 · 360 orders/session · hypothetical costs · marked at mid · immediate fills · no queue, delay or liquidation model")
+
+    for name in ["replay-latency.png", "throughput.png", "backpressure.png", "strategy-risk.png", "native-encoder.png", "execution-costs.png"]:
         assert (OUT / name).stat().st_size > 1000
         print(OUT / name)
 

@@ -1,0 +1,223 @@
+{
+  "method": {
+    "firstSeed": 5000,
+    "lastSeed": 5999,
+    "runsPerMarket": 1000,
+    "eventsPerRun": 360,
+    "fixedSpread": 4,
+    "units": "ticks",
+    "assumptions": "Hypothetical all-in cost per one-lot fill; immediate execution; open inventory marked at mid; no terminal liquidation, queue or latency model. Independent sessions start flat. No-trade P&L is zero."
+  },
+  "markets": {
+    "mixed": [
+      {
+        "costPerFill": 0,
+        "adaptive": {
+          "meanPnl": 367.072,
+          "meanFills": 135.87800000000001,
+          "losingRate": 0.010000000000000002,
+          "worstPnl": -449,
+          "maxDrawdown": 731
+        },
+        "baseline": {
+          "meanPnl": 403.49,
+          "meanFills": 180.39499999999998,
+          "losingRate": 0.139,
+          "worstPnl": -1504,
+          "maxDrawdown": 2424
+        }
+      },
+      {
+        "costPerFill": 0.25,
+        "adaptive": {
+          "meanPnl": 333.1025,
+          "meanFills": 135.87800000000001,
+          "losingRate": 0.015,
+          "worstPnl": -482,
+          "maxDrawdown": 743.75
+        },
+        "baseline": {
+          "meanPnl": 358.39125,
+          "meanFills": 180.39499999999998,
+          "losingRate": 0.157,
+          "worstPnl": -1547.75,
+          "maxDrawdown": 2440.25
+        }
+      },
+      {
+        "costPerFill": 0.5,
+        "adaptive": {
+          "meanPnl": 299.133,
+          "meanFills": 135.87800000000001,
+          "losingRate": 0.020000000000000004,
+          "worstPnl": -515,
+          "maxDrawdown": 756.5
+        },
+        "baseline": {
+          "meanPnl": 313.2925,
+          "meanFills": 180.39499999999998,
+          "losingRate": 0.176,
+          "worstPnl": -1591.5,
+          "maxDrawdown": 2456.5
+        }
+      },
+      {
+        "costPerFill": 1,
+        "adaptive": {
+          "meanPnl": 231.19400000000002,
+          "meanFills": 135.87800000000001,
+          "losingRate": 0.04500000000000001,
+          "worstPnl": -581,
+          "maxDrawdown": 782
+        },
+        "baseline": {
+          "meanPnl": 223.095,
+          "meanFills": 180.39499999999998,
+          "losingRate": 0.23999999999999996,
+          "worstPnl": -1679,
+          "maxDrawdown": 2489
+        }
+      }
+    ],
+    "quiet": [
+      {
+        "costPerFill": 0,
+        "adaptive": {
+          "meanPnl": 613.859,
+          "meanFills": 192.328,
+          "losingRate": 0,
+          "worstPnl": 381,
+          "maxDrawdown": 111
+        },
+        "baseline": {
+          "meanPnl": 632.329,
+          "meanFills": 157.677,
+          "losingRate": 0.001,
+          "worstPnl": -17,
+          "maxDrawdown": 371
+        }
+      },
+      {
+        "costPerFill": 0.25,
+        "adaptive": {
+          "meanPnl": 565.7769999999999,
+          "meanFills": 192.328,
+          "losingRate": 0,
+          "worstPnl": 334.25,
+          "maxDrawdown": 112
+        },
+        "baseline": {
+          "meanPnl": 592.90975,
+          "meanFills": 157.677,
+          "losingRate": 0.001,
+          "worstPnl": -50.5,
+          "maxDrawdown": 388.25
+        }
+      },
+      {
+        "costPerFill": 0.5,
+        "adaptive": {
+          "meanPnl": 517.6949999999999,
+          "meanFills": 192.328,
+          "losingRate": 0,
+          "worstPnl": 287.5,
+          "maxDrawdown": 113
+        },
+        "baseline": {
+          "meanPnl": 553.4905,
+          "meanFills": 157.677,
+          "losingRate": 0.001,
+          "worstPnl": -84,
+          "maxDrawdown": 405.5
+        }
+      },
+      {
+        "costPerFill": 1,
+        "adaptive": {
+          "meanPnl": 421.531,
+          "meanFills": 192.328,
+          "losingRate": 0,
+          "worstPnl": 194,
+          "maxDrawdown": 115
+        },
+        "baseline": {
+          "meanPnl": 474.652,
+          "meanFills": 157.677,
+          "losingRate": 0.005,
+          "worstPnl": -151,
+          "maxDrawdown": 440
+        }
+      }
+    ],
+    "stress": [
+      {
+        "costPerFill": 0,
+        "adaptive": {
+          "meanPnl": -3.66,
+          "meanFills": 15.834,
+          "losingRate": 0.49,
+          "worstPnl": -794,
+          "maxDrawdown": 825
+        },
+        "baseline": {
+          "meanPnl": -291.526,
+          "meanFills": 238.93,
+          "losingRate": 0.599,
+          "worstPnl": -3939,
+          "maxDrawdown": 4012
+        }
+      },
+      {
+        "costPerFill": 0.25,
+        "adaptive": {
+          "meanPnl": -7.6185,
+          "meanFills": 15.834,
+          "losingRate": 0.504,
+          "worstPnl": -797.5,
+          "maxDrawdown": 827
+        },
+        "baseline": {
+          "meanPnl": -351.2585,
+          "meanFills": 238.93,
+          "losingRate": 0.6360000000000001,
+          "worstPnl": -3989.25,
+          "maxDrawdown": 4059
+        }
+      },
+      {
+        "costPerFill": 0.5,
+        "adaptive": {
+          "meanPnl": -11.577,
+          "meanFills": 15.834,
+          "losingRate": 0.5129999999999999,
+          "worstPnl": -801,
+          "maxDrawdown": 829
+        },
+        "baseline": {
+          "meanPnl": -410.99099999999993,
+          "meanFills": 238.93,
+          "losingRate": 0.678,
+          "worstPnl": -4039.5,
+          "maxDrawdown": 4106
+        }
+      },
+      {
+        "costPerFill": 1,
+        "adaptive": {
+          "meanPnl": -19.494,
+          "meanFills": 15.834,
+          "losingRate": 0.536,
+          "worstPnl": -808,
+          "maxDrawdown": 833
+        },
+        "baseline": {
+          "meanPnl": -530.456,
+          "meanFills": 238.93,
+          "losingRate": 0.7669999999999999,
+          "worstPnl": -4140,
+          "maxDrawdown": 4201
+        }
+      }
+    ]
+  }
+}
