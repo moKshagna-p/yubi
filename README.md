@@ -8,6 +8,8 @@ The agent widens quotes as volatility rises, leans against inventory and disable
 
 [Performance report](PERFORMANCE.md) · [Architecture](docs/architecture.md) · [Mock protocol](docs/protocol.md) · [Submission](SUBMISSION.md)
 
+[Profit improvement plan](docs/profit-improvement-plan.html): research-backed proposals, implementation stages and evaluation gates. These strategy changes are not implemented.
+
 ![Full replay median and p99 latency: previous JSON Wasm, TypeScript and current Rust Wasm](docs/assets/performance/replay-latency.png)
 
 The chart shows a matched local benchmark, including complete result construction and Wasm transfer. Methods, all scenarios, tails, limitations and machine-readable results are in [PERFORMANCE.md](PERFORMANCE.md).
