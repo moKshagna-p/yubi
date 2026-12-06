@@ -14,7 +14,7 @@ Audited against all four pages of **VIT X Yubi Assignment (1).pdf**, titled *Yub
 - [x] Reviewer-access ownership confirmed: the **company will arrange access**, per the candidate. No sharing or visibility changes performed.
 - [ ] Company/reviewer confirms the private repository is accessible to the designated reviewers. Repository is currently private; access is not independently verified.
 - [x] Freeze the tested implementation before the cutoff: `5c4f94bb9d4cf3c84cb94e3216c88b3832bffb86`. The user explicitly authorized multiple commits and a push. The subsequent documentation snapshot retains identical application inputs; its final SHA is supplied for the coordinator submission.
-- [x] `SUBMISSION.md` records the exact 40-character tested implementation SHA. The final snapshot SHA is supplied separately to the coordinator, avoiding a self-referential hash inside its own commit.
+- [x] `SUBMISSION.md` explicitly records the frozen target `1a2175d0ba80cbc07cecff8b668a8d89e41b9d94`, matching the coordinator submission. This metadata-only documentation correction follows the frozen snapshot; it does not change the selected target or application inputs.
 - [ ] Send the repository URL, frozen SHA, full name/roll and problem identifier/title to the assigned campus coordinator before the cutoff. No coordinator message has been sent by this work.
 - [ ] After submission, retain the submitted branch/commit without post-deadline pushes. The user authorized the pre-deadline commit/push sequence; no post-deadline updates are authorized.
 - [ ] Official tournament/leaderboard/live-final integration: PDF says Problem 3 entrants participate automatically; venue specification/SDK, sandbox and live opposing-agent compatibility remain unavailable/unverified.

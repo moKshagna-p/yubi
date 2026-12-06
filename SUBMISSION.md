@@ -2,7 +2,7 @@
 **Candidate Name:** Mokshagna Reddy<br>
 **Institution & Roll Identifier:** Vellore Institute Of Technology Chennai | 23BCE1997<br>
 **GitHub Repository Link:** https://github.com/moKshagna-p/yubi<br>
-**Target Commit Hash:** `5c4f94bb9d4cf3c84cb94e3216c88b3832bffb86` (tested implementation). The final documentation snapshot SHA accompanies the coordinator submission.
+**Target Commit Hash:** `1a2175d0ba80cbc07cecff8b668a8d89e41b9d94`
 
 ## 1. Problem Definition
 
