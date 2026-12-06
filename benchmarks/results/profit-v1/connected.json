@@ -1,0 +1,201 @@
+{
+  "method": {
+    "events": 3600,
+    "streams": 100,
+    "blockEvents": 360,
+    "blockSensitivity": [
+      180,
+      720
+    ],
+    "method": "paired nonoverlapping block bootstrap, 10000 resamples; inventory and policy carried; one final close"
+  },
+  "results": {
+    "quiet": {
+      "summaries": {
+        "incumbent": {
+          "runs": 100,
+          "mean": 4231.37,
+          "worst": 3782,
+          "p5": 3863,
+          "expectedShortfall": 3836.8,
+          "losingRate": 0,
+          "maxDrawdown": 149.5,
+          "meanDrawdown": 57.645,
+          "meanGross": 5197.91,
+          "meanMidNet": 4235.27,
+          "meanFills": 1925.28,
+          "meanInventory": -0.18,
+          "meanAbsInventory": 1.56,
+          "meanExposedSides": 7198,
+          "meanSubmitted": 7200,
+          "meanWithdrawnSides": 0,
+          "meanReduceOnly": 0,
+          "meanCapBlocks": 0,
+          "unsupportedShare": 0,
+          "fallbackShare": 0
+        },
+        "withdraw-w16-b1-c3": {
+          "runs": 100,
+          "mean": 4449.87,
+          "worst": 3430,
+          "p5": 3964,
+          "expectedShortfall": 3824.8,
+          "losingRate": 0,
+          "maxDrawdown": 221,
+          "meanDrawdown": 103.755,
+          "meanGross": 5193.1,
+          "meanMidNet": 4456.195,
+          "meanFills": 1473.81,
+          "meanInventory": -0.49,
+          "meanAbsInventory": 2.53,
+          "meanExposedSides": 7148.16,
+          "meanSubmitted": 7150.13,
+          "meanWithdrawnSides": 49.87,
+          "meanReduceOnly": 0,
+          "meanCapBlocks": 0,
+          "unsupportedShare": 0,
+          "fallbackShare": 0.7596896839637881
+        }
+      },
+      "pairedBlockMeanImprovement95": {
+        "180": [
+          180.11,
+          256.53
+        ],
+        "360": [
+          180.73,
+          256.135
+        ],
+        "720": [
+          182.11,
+          255.64
+        ]
+      }
+    },
+    "mixed": {
+      "summaries": {
+        "incumbent": {
+          "runs": 100,
+          "mean": 1185.36,
+          "worst": -312,
+          "p5": 91,
+          "expectedShortfall": -139,
+          "losingRate": 0.03,
+          "maxDrawdown": 1292.5,
+          "meanDrawdown": 594.315,
+          "meanGross": 1958.59,
+          "meanMidNet": 1191.285,
+          "meanFills": 1534.61,
+          "meanInventory": -0.11,
+          "meanAbsInventory": 2.37,
+          "meanExposedSides": 7197.28,
+          "meanSubmitted": 7199.28,
+          "meanWithdrawnSides": 0,
+          "meanReduceOnly": 0,
+          "meanCapBlocks": 0.72,
+          "unsupportedShare": 0,
+          "fallbackShare": 0
+        },
+        "withdraw-w16-b1-c3": {
+          "runs": 100,
+          "mean": 1704.15,
+          "worst": 30,
+          "p5": 701,
+          "expectedShortfall": 369.6,
+          "losingRate": 0,
+          "maxDrawdown": 1081,
+          "meanDrawdown": 387.975,
+          "meanGross": 2204.39,
+          "meanMidNet": 1709.675,
+          "meanFills": 989.43,
+          "meanInventory": -0.51,
+          "meanAbsInventory": 2.21,
+          "meanExposedSides": 4832.3,
+          "meanSubmitted": 4833.82,
+          "meanWithdrawnSides": 2210.1,
+          "meanReduceOnly": 577.31,
+          "meanCapBlocks": 156.08,
+          "unsupportedShare": 0,
+          "fallbackShare": 0.8488297040435928
+        }
+      },
+      "pairedBlockMeanImprovement95": {
+        "180": [
+          425.2,
+          614.79
+        ],
+        "360": [
+          423.725,
+          613.62
+        ],
+        "720": [
+          435.79,
+          601.505
+        ]
+      }
+    },
+    "stress": {
+      "summaries": {
+        "incumbent": {
+          "runs": 100,
+          "mean": -2602.08,
+          "worst": -5663,
+          "p5": -5171,
+          "expectedShortfall": -5424.8,
+          "losingRate": 1,
+          "maxDrawdown": 6222,
+          "meanDrawdown": 3039.74,
+          "meanGross": -2079.93,
+          "meanMidNet": -2596.005,
+          "meanFills": 1032.15,
+          "meanInventory": -0.15,
+          "meanAbsInventory": 2.43,
+          "meanExposedSides": 7193.28,
+          "meanSubmitted": 7195.28,
+          "meanWithdrawnSides": 0,
+          "meanReduceOnly": 0,
+          "meanCapBlocks": 4.72,
+          "unsupportedShare": 0,
+          "fallbackShare": 0
+        },
+        "withdraw-w16-b1-c3": {
+          "runs": 100,
+          "mean": -13.52,
+          "worst": -217,
+          "p5": -68,
+          "expectedShortfall": -134.4,
+          "losingRate": 0.55,
+          "maxDrawdown": 240,
+          "meanDrawdown": 34.02,
+          "meanGross": -11.79,
+          "meanMidNet": -13.52,
+          "meanFills": 3.46,
+          "meanInventory": 0,
+          "meanAbsInventory": 0,
+          "meanExposedSides": 15.4,
+          "meanSubmitted": 15.4,
+          "meanWithdrawnSides": 7180.35,
+          "meanReduceOnly": 6.81,
+          "meanCapBlocks": 4.25,
+          "unsupportedShare": 0,
+          "fallbackShare": 0.5577922077922078
+        }
+      },
+      "pairedBlockMeanImprovement95": {
+        "180": [
+          2349.17,
+          2829.325
+        ],
+        "360": [
+          2354.58,
+          2827.815
+        ],
+        "720": [
+          2362.17,
+          2820.81
+        ]
+      }
+    }
+  },
+  "caveat": "Carried inventory and policy, one terminal close. Paired nonoverlapping blocks of observed net increments; terminal cost applied once after resampling. Conditional on observed policy actions; not a counterfactual path replay."
+}

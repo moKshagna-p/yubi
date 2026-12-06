@@ -1,0 +1,3412 @@
+{
+  "manifestHash": "b93dc96ebadfc6cd5b731a921fdd7eece4c7b28ad70c3e768b869f6352e8778d",
+  "calibrationHash": "fb95595f1e3f9a1f7315fdddb7249eea45a17b991ba362096d917f647035e4b5",
+  "configs": [
+    {
+      "id": "cost-b1",
+      "policy": {
+        "kind": "toxicity",
+        "overlay": {
+          "mode": "costFloor",
+          "window": 32,
+          "bufferQuarters": 1,
+          "cooldown": 3,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cost-b4",
+      "policy": {
+        "kind": "toxicity",
+        "overlay": {
+          "mode": "costFloor",
+          "window": 32,
+          "bufferQuarters": 4,
+          "cooldown": 3,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "markout-w16-b1",
+      "policy": {
+        "kind": "toxicity",
+        "overlay": {
+          "mode": "markout",
+          "window": 16,
+          "bufferQuarters": 1,
+          "cooldown": 3,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "withdraw-w16-b1-c3",
+      "policy": {
+        "kind": "toxicity",
+        "overlay": {
+          "mode": "withdrawal",
+          "window": 16,
+          "bufferQuarters": 1,
+          "cooldown": 3,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "withdraw-w16-b1-c12",
+      "policy": {
+        "kind": "toxicity",
+        "overlay": {
+          "mode": "withdrawal",
+          "window": 16,
+          "bufferQuarters": 1,
+          "cooldown": 12,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "markout-w16-b4",
+      "policy": {
+        "kind": "toxicity",
+        "overlay": {
+          "mode": "markout",
+          "window": 16,
+          "bufferQuarters": 4,
+          "cooldown": 3,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "withdraw-w16-b4-c3",
+      "policy": {
+        "kind": "toxicity",
+        "overlay": {
+          "mode": "withdrawal",
+          "window": 16,
+          "bufferQuarters": 4,
+          "cooldown": 3,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "withdraw-w16-b4-c12",
+      "policy": {
+        "kind": "toxicity",
+        "overlay": {
+          "mode": "withdrawal",
+          "window": 16,
+          "bufferQuarters": 4,
+          "cooldown": 12,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "markout-w32-b1",
+      "policy": {
+        "kind": "toxicity",
+        "overlay": {
+          "mode": "markout",
+          "window": 32,
+          "bufferQuarters": 1,
+          "cooldown": 3,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "withdraw-w32-b1-c3",
+      "policy": {
+        "kind": "toxicity",
+        "overlay": {
+          "mode": "withdrawal",
+          "window": 32,
+          "bufferQuarters": 1,
+          "cooldown": 3,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "withdraw-w32-b1-c12",
+      "policy": {
+        "kind": "toxicity",
+        "overlay": {
+          "mode": "withdrawal",
+          "window": 32,
+          "bufferQuarters": 1,
+          "cooldown": 12,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "markout-w32-b4",
+      "policy": {
+        "kind": "toxicity",
+        "overlay": {
+          "mode": "markout",
+          "window": 32,
+          "bufferQuarters": 4,
+          "cooldown": 3,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "withdraw-w32-b4-c3",
+      "policy": {
+        "kind": "toxicity",
+        "overlay": {
+          "mode": "withdrawal",
+          "window": 32,
+          "bufferQuarters": 4,
+          "cooldown": 3,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "withdraw-w32-b4-c12",
+      "policy": {
+        "kind": "toxicity",
+        "overlay": {
+          "mode": "withdrawal",
+          "window": 32,
+          "bufferQuarters": 4,
+          "cooldown": 12,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "as-g0",
+      "policy": {
+        "kind": "avellanedaStoikov",
+        "gamma": 0,
+        "k": 0.40593944125791226,
+        "variance": 16.137253976952074,
+        "horizon": 360,
+        "maxDistance": 9,
+        "overlay": null
+      },
+      "rejected": null
+    },
+    {
+      "id": "as-g0-overlay",
+      "policy": {
+        "kind": "avellanedaStoikov",
+        "gamma": 0,
+        "k": 0.40593944125791226,
+        "variance": 16.137253976952074,
+        "horizon": 360,
+        "maxDistance": 9,
+        "overlay": {
+          "mode": "withdrawal",
+          "window": 32,
+          "bufferQuarters": 1,
+          "cooldown": 3,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      },
+      "rejected": null
+    },
+    {
+      "id": "as-g0.0001",
+      "policy": {
+        "kind": "avellanedaStoikov",
+        "gamma": 0.0001,
+        "k": 0.40593944125791226,
+        "variance": 16.137253976952074,
+        "horizon": 360,
+        "maxDistance": 9,
+        "overlay": null
+      },
+      "rejected": null
+    },
+    {
+      "id": "as-g0.0001-overlay",
+      "policy": {
+        "kind": "avellanedaStoikov",
+        "gamma": 0.0001,
+        "k": 0.40593944125791226,
+        "variance": 16.137253976952074,
+        "horizon": 360,
+        "maxDistance": 9,
+        "overlay": {
+          "mode": "withdrawal",
+          "window": 32,
+          "bufferQuarters": 1,
+          "cooldown": 3,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      },
+      "rejected": null
+    },
+    {
+      "id": "as-g0.0005",
+      "policy": {
+        "kind": "avellanedaStoikov",
+        "gamma": 0.0005,
+        "k": 0.40593944125791226,
+        "variance": 16.137253976952074,
+        "horizon": 360,
+        "maxDistance": 9,
+        "overlay": null
+      },
+      "rejected": null
+    },
+    {
+      "id": "as-g0.0005-overlay",
+      "policy": {
+        "kind": "avellanedaStoikov",
+        "gamma": 0.0005,
+        "k": 0.40593944125791226,
+        "variance": 16.137253976952074,
+        "horizon": 360,
+        "maxDistance": 9,
+        "overlay": {
+          "mode": "withdrawal",
+          "window": 32,
+          "bufferQuarters": 1,
+          "cooldown": 3,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      },
+      "rejected": null
+    },
+    {
+      "id": "as-g0.001",
+      "policy": {
+        "kind": "avellanedaStoikov",
+        "gamma": 0.001,
+        "k": 0.40593944125791226,
+        "variance": 16.137253976952074,
+        "horizon": 360,
+        "maxDistance": 9,
+        "overlay": null
+      },
+      "rejected": null
+    },
+    {
+      "id": "as-g0.001-overlay",
+      "policy": {
+        "kind": "avellanedaStoikov",
+        "gamma": 0.001,
+        "k": 0.40593944125791226,
+        "variance": 16.137253976952074,
+        "horizon": 360,
+        "maxDistance": 9,
+        "overlay": {
+          "mode": "withdrawal",
+          "window": 32,
+          "bufferQuarters": 1,
+          "cooldown": 3,
+          "minSamples": 16,
+          "maxAge": 80,
+          "maxDistance": 12,
+          "coverage": [
+            {
+              "side": -1,
+              "distance": 1,
+              "exposures": 2087223,
+              "fills": 1023041,
+              "adverseMean": 1.827084154007513
+            },
+            {
+              "side": -1,
+              "distance": 2,
+              "exposures": 2089603,
+              "fills": 894411,
+              "adverseMean": 2.0674332046452917
+            },
+            {
+              "side": -1,
+              "distance": 3,
+              "exposures": 2091780,
+              "fills": 725083,
+              "adverseMean": 2.3838208867122797
+            },
+            {
+              "side": -1,
+              "distance": 4,
+              "exposures": 2098731,
+              "fills": 575830,
+              "adverseMean": 2.7916659430734767
+            },
+            {
+              "side": -1,
+              "distance": 5,
+              "exposures": 2107507,
+              "fills": 426859,
+              "adverseMean": 3.3926659622966833
+            },
+            {
+              "side": -1,
+              "distance": 6,
+              "exposures": 2123554,
+              "fills": 277480,
+              "adverseMean": 4.502911921579933
+            },
+            {
+              "side": -1,
+              "distance": 7,
+              "exposures": 2145271,
+              "fills": 126227,
+              "adverseMean": 7.9953338033859636
+            },
+            {
+              "side": -1,
+              "distance": 8,
+              "exposures": 2151530,
+              "fills": 84310,
+              "adverseMean": 8.498802040090144
+            },
+            {
+              "side": -1,
+              "distance": 9,
+              "exposures": 2157648,
+              "fills": 42312,
+              "adverseMean": 9
+            },
+            {
+              "side": -1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": -1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 1,
+              "exposures": 2085894,
+              "fills": 1023198,
+              "adverseMean": 1.8336382596525795
+            },
+            {
+              "side": 1,
+              "distance": 2,
+              "exposures": 2086371,
+              "fills": 894637,
+              "adverseMean": 2.0753970604837493
+            },
+            {
+              "side": 1,
+              "distance": 3,
+              "exposures": 2090426,
+              "fills": 725038,
+              "adverseMean": 2.392721484942858
+            },
+            {
+              "side": 1,
+              "distance": 4,
+              "exposures": 2093493,
+              "fills": 576149,
+              "adverseMean": 2.8039795261295257
+            },
+            {
+              "side": 1,
+              "distance": 5,
+              "exposures": 2104011,
+              "fills": 426946,
+              "adverseMean": 3.4047654738538364
+            },
+            {
+              "side": 1,
+              "distance": 6,
+              "exposures": 2119825,
+              "fills": 277337,
+              "adverseMean": 4.523146929547806
+            },
+            {
+              "side": 1,
+              "distance": 7,
+              "exposures": 2142814,
+              "fills": 126598,
+              "adverseMean": 8.00090048815937
+            },
+            {
+              "side": 1,
+              "distance": 8,
+              "exposures": 2148740,
+              "fills": 85176,
+              "adverseMean": 8.496888794965718
+            },
+            {
+              "side": 1,
+              "distance": 9,
+              "exposures": 2156558,
+              "fills": 42667,
+              "adverseMean": 9
+            },
+            {
+              "side": 1,
+              "distance": 10,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 11,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            },
+            {
+              "side": 1,
+              "distance": 12,
+              "exposures": 2160000,
+              "fills": 0,
+              "adverseMean": 0
+            }
+          ]
+        }
+      },
+      "rejected": null
+    }
+  ]
+}

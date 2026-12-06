@@ -1,0 +1,31 @@
+{
+  "commands": {
+    "make test": "passed: 8 Rust unit tests and 95 shared tests",
+    "make lint": "passed: formatting, native/Wasm Clippy and web lint",
+    "make build": "passed: release binaries and production dashboard",
+    "make bench-profit": "passed: parsed JSON identical to existing profit-sensitivity.json",
+    "make bench-replay": "passed: all three regimes, 10000 replay samples and 32 batch pairs/engine"
+  },
+  "deterministicEvidence": {
+    "frozenSourceAndConfigHashes": "matched after all experiment stages",
+    "rawRows": {
+      "validation": 156000,
+      "final": 75000,
+      "sensitivities": 144000,
+      "connected": 600
+    },
+    "rawFinalSeedCoverage": "exact 1000000-1004999 for every policy/regime",
+    "integerAccountingAndCapChecks": "passed",
+    "rawFinalSummaryIdentities": "passed",
+    "continuousMock": "existing repeated-round and stop/snapshot tests passed",
+    "legacyStdio": "both native-agent suites passed"
+  },
+  "limits": {
+    "independentReview": "outstanding; no delegation authorized",
+    "officialVenue": "specification, feed and sandbox absent",
+    "dockerImageAndThreeMinuteInit": "not run; known VM disk limit; Docker copy paths updated and inspected",
+    "candidatePerQuoteStdioLatency": "unmeasured; candidate not integrated"
+  },
+  "defaultPolicy": "incumbent",
+  "liveOrders": false
+}

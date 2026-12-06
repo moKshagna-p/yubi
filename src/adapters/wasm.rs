@@ -7,6 +7,16 @@ fn encode(value: impl Serialize) -> Result<String, JsValue> {
     serde_json::to_string(&value).map_err(|error| JsValue::from_str(&error.to_string()))
 }
 
+#[wasm_bindgen]
+pub fn strategy_config() -> Result<String, JsValue> {
+    use crate::domain::strategy::{DEFAULT_STRATEGY, PRIMARY_EXECUTION, Strategy};
+    encode(
+        json!({"defaultStrategy": DEFAULT_STRATEGY, "policy": Strategy::default().policy(),
+        "execution": PRIMARY_EXECUTION, "promotionGatesPassed": false,
+        "selection": "explicit user request"}),
+    )
+}
+
 fn scenario(name: &str) -> Result<Scenario, JsValue> {
     match name {
         "mixed" => Ok(Scenario::Mixed),
@@ -93,4 +103,12 @@ pub fn market_toxic_edge(
         i64::from(width),
         market(informed_calm, informed_volatile, max_move)?,
     ))
+}
+
+/// Offline experiments use a versioned JSON ledger, leaving the legacy packed buffer intact.
+#[wasm_bindgen]
+pub fn simulate_execution(request: &str) -> Result<String, JsValue> {
+    let request =
+        serde_json::from_str(request).map_err(|error| JsValue::from_str(&error.to_string()))?;
+    encode(crate::adapters::experiment::experiment(request).map_err(JsValue::from_str)?)
 }

@@ -1,0 +1,281 @@
+{
+  "finalist": "withdraw-w16-b1-c3",
+  "policy": {
+    "kind": "toxicity",
+    "overlay": {
+      "mode": "withdrawal",
+      "window": 16,
+      "bufferQuarters": 1,
+      "cooldown": 3,
+      "minSamples": 16,
+      "maxAge": 80,
+      "maxDistance": 12,
+      "coverage": [
+        {
+          "side": -1,
+          "distance": 1,
+          "exposures": 2087223,
+          "fills": 1023041,
+          "adverseMean": 1.827084154007513
+        },
+        {
+          "side": -1,
+          "distance": 2,
+          "exposures": 2089603,
+          "fills": 894411,
+          "adverseMean": 2.0674332046452917
+        },
+        {
+          "side": -1,
+          "distance": 3,
+          "exposures": 2091780,
+          "fills": 725083,
+          "adverseMean": 2.3838208867122797
+        },
+        {
+          "side": -1,
+          "distance": 4,
+          "exposures": 2098731,
+          "fills": 575830,
+          "adverseMean": 2.7916659430734767
+        },
+        {
+          "side": -1,
+          "distance": 5,
+          "exposures": 2107507,
+          "fills": 426859,
+          "adverseMean": 3.3926659622966833
+        },
+        {
+          "side": -1,
+          "distance": 6,
+          "exposures": 2123554,
+          "fills": 277480,
+          "adverseMean": 4.502911921579933
+        },
+        {
+          "side": -1,
+          "distance": 7,
+          "exposures": 2145271,
+          "fills": 126227,
+          "adverseMean": 7.9953338033859636
+        },
+        {
+          "side": -1,
+          "distance": 8,
+          "exposures": 2151530,
+          "fills": 84310,
+          "adverseMean": 8.498802040090144
+        },
+        {
+          "side": -1,
+          "distance": 9,
+          "exposures": 2157648,
+          "fills": 42312,
+          "adverseMean": 9
+        },
+        {
+          "side": -1,
+          "distance": 10,
+          "exposures": 2160000,
+          "fills": 0,
+          "adverseMean": 0
+        },
+        {
+          "side": -1,
+          "distance": 11,
+          "exposures": 2160000,
+          "fills": 0,
+          "adverseMean": 0
+        },
+        {
+          "side": -1,
+          "distance": 12,
+          "exposures": 2160000,
+          "fills": 0,
+          "adverseMean": 0
+        },
+        {
+          "side": 1,
+          "distance": 1,
+          "exposures": 2085894,
+          "fills": 1023198,
+          "adverseMean": 1.8336382596525795
+        },
+        {
+          "side": 1,
+          "distance": 2,
+          "exposures": 2086371,
+          "fills": 894637,
+          "adverseMean": 2.0753970604837493
+        },
+        {
+          "side": 1,
+          "distance": 3,
+          "exposures": 2090426,
+          "fills": 725038,
+          "adverseMean": 2.392721484942858
+        },
+        {
+          "side": 1,
+          "distance": 4,
+          "exposures": 2093493,
+          "fills": 576149,
+          "adverseMean": 2.8039795261295257
+        },
+        {
+          "side": 1,
+          "distance": 5,
+          "exposures": 2104011,
+          "fills": 426946,
+          "adverseMean": 3.4047654738538364
+        },
+        {
+          "side": 1,
+          "distance": 6,
+          "exposures": 2119825,
+          "fills": 277337,
+          "adverseMean": 4.523146929547806
+        },
+        {
+          "side": 1,
+          "distance": 7,
+          "exposures": 2142814,
+          "fills": 126598,
+          "adverseMean": 8.00090048815937
+        },
+        {
+          "side": 1,
+          "distance": 8,
+          "exposures": 2148740,
+          "fills": 85176,
+          "adverseMean": 8.496888794965718
+        },
+        {
+          "side": 1,
+          "distance": 9,
+          "exposures": 2156558,
+          "fills": 42667,
+          "adverseMean": 9
+        },
+        {
+          "side": 1,
+          "distance": 10,
+          "exposures": 2160000,
+          "fills": 0,
+          "adverseMean": 0
+        },
+        {
+          "side": 1,
+          "distance": 11,
+          "exposures": 2160000,
+          "fills": 0,
+          "adverseMean": 0
+        },
+        {
+          "side": 1,
+          "distance": 12,
+          "exposures": 2160000,
+          "fills": 0,
+          "adverseMean": 0
+        }
+      ]
+    }
+  },
+  "sourceHashes": {
+    "Cargo.lock": "36c0af63f29aa79c3dc451a5b4fc92c9a7d18cdaa357f90169d66d1b0b1f00e3",
+    "Cargo.toml": "c3689d6aa21572698a7c390400c563aa27fb44fc85a18a0e629adca0447ef188",
+    "benchmarks/experiments/profit-v1.json": "b93dc96ebadfc6cd5b731a921fdd7eece4c7b28ad70c3e768b869f6352e8778d",
+    "benchmarks/scripts/experiment-stats.mjs": "82ffde65686748ed4d35a75a3ad2641761aa4384788eca2436fbb1e5e7b14f2a",
+    "benchmarks/scripts/profit-experiment.mjs": "e6c17baa1354f6b67d475da59d24ced125604df60f28c1ce776964abd6d0faf4",
+    "benchmarks/scripts/profit-runtime.mjs": "1688cfef000c74e2880c412e4fdcf5a9866e0b345190a95dd61ba945494e3536",
+    "benchmarks/scripts/profit.mjs": "0f1438fa4aa6cfa3bafcb262c0a5499cd20c45e3e62491303d1e3fb53020d1e6",
+    "benchmarks/scripts/quote-agents.mjs": "620c15eb52fd0e00175778946282dfef55393032072164ff2ced4e2a3e846f50",
+    "benchmarks/scripts/rejections.mjs": "eee3a62119a5803ab1a2c5c9ce231c2ba322edf325aabd0d412e58a638ebd0ff",
+    "benchmarks/scripts/render_charts.py": "4c8409a98e9d367a08e6ded8d08b1dcfc067d7221898f3746fef93e75d718d28",
+    "benchmarks/scripts/replay.mjs": "ef8a850b3301dab8c2171efed9727de57cba91c80b47b98e6c357ec75a394e3d",
+    "benchmarks/scripts/strategy.mjs": "f0d4e1b73e75581bc89985d6613e15e4681a9f0e552a3c99630cda6422490204",
+    "rust-toolchain.toml": "83bbfa09682f05ce3db258799c980efab362f7bfa07b3b38dac06ec1eb84d4bb",
+    "scripts/build-wasm.sh": "740ad79adfb82f0e10d6726f774b28cefe8adb027a90327c5af6abf71c21dd5c",
+    "src/adapters/experiment.rs": "7137bb9b6130e577b13b0cb8492b156064566aa88abdcef9dffc16aeec31a569",
+    "src/adapters/mod.rs": "16775bf890623455cfa2d6dfa0ed98e141d5cc3fa1efde8920f8789a661a8168",
+    "src/adapters/stdio.rs": "bc117d90a41392c15d98b4df3f791dc326820c8b217506a690ed06e44ec08f07",
+    "src/adapters/wasm.rs": "31022e044f8cc0377222a6973ee402e0fbc4010e2c006c7068a30a77bd9bd3ed",
+    "src/bin/profit-replay.rs": "488f3b5d17bec85d1f94039b3c7d68026371fddf155959173e27e8ffecd2718d",
+    "src/bondengine/__pycache__/__init__.cpython-312.pyc": "e26ec1efdbfdea8d5307993ede5e4a585d0f0c8b05315131b51c7c43a7c4c049",
+    "src/bondengine/__pycache__/__main__.cpython-312.pyc": "ccdc4be826e212abf417df8f6211b7f4df2de18ba19efcbaf014ee28800b06e2",
+    "src/bondengine/__pycache__/api.cpython-312.pyc": "d5929e2acb420bebc005276e77dadf8280001f2d29b76c64be3af1d84ed73210",
+    "src/bondengine/__pycache__/bench.cpython-312.pyc": "b8ff6deda9312bcb60764d640f642428c4f3165634a445abea1dcd05ac8a7e46",
+    "src/bondengine/__pycache__/bond.cpython-312.pyc": "011e07c835545fad532de72812a0e364b2542c9643c815106875c9db8cd2d564",
+    "src/bondengine/__pycache__/calendars.cpython-312.pyc": "a5389ac46c812ad8d662c31841e018741b045b82a409e38998aef819d450ec6d",
+    "src/bondengine/__pycache__/curve.cpython-312.pyc": "4f998e99b16e6cfa2e7f2977a97b06665dc4f34beca6826cb16e660a73f7537b",
+    "src/bondengine/__pycache__/daycount.cpython-312.pyc": "1a855c0194b0a41e74669eabd1f245d212e7cfd72b0cc170f490da00edc0278c",
+    "src/bondengine/__pycache__/demand.cpython-312.pyc": "e2d54101baf99b667b1cb3ee85167d289bbeb93b7b6facf1392fd77f0356b5c8",
+    "src/bondengine/__pycache__/engine.cpython-312.pyc": "261ec26d1e1a08059a81d1471d59e609fa56fe9277872ad13ac1aff54bc13ed9",
+    "src/bondengine/__pycache__/marketdata.cpython-312.pyc": "5afff7ddd5e400e1798ca34d84c7927736525587b0a18733b5c304d9fed8c24f",
+    "src/bondengine/__pycache__/pricing.cpython-312.pyc": "46694a78b9444849f5de62b6552d62482556ef872be82ed1accd620dd2932731",
+    "src/bondengine/__pycache__/sample.cpython-312.pyc": "3a894aa0ad09a0d97afbea335563f19a7e46101c177e761963265620d63e2cbb",
+    "src/bondengine/data/__pycache__/__init__.cpython-312.pyc": "b87242b78d324b91545cae50cb28900aafacb465e390148a8f942eef76e85f89",
+    "src/domain/execution.rs": "598e3568f78cdce671c38ae072389b14355f0d221112816c2b41c3c55ebab0cc",
+    "src/domain/mod.rs": "e825819608a9061bc8065c429925806d07fcaca5130e812988146067c843ba4a",
+    "src/domain/policy.rs": "5e0dfa13cb943b3033f5ce257e73ee5ecadea1f71b3b84f4bae95e7f9396750e",
+    "src/domain/quoting.rs": "cad2bbaaac82921ca72f71db65e26663c9aeae9390590a1882d9d7f80d1f0db5",
+    "src/domain/replay.rs": "a163f0b59b807ee9c01fa39215bebe1bbf3b590ef17d9a770af1c5e97eb3352b",
+    "src/lib.rs": "cfd969f1fdbf672cd0c9fbb3c65d5338e466213482cf11526b043bf1a178196d",
+    "src/main.rs": "45b02b3918830e1b70996a99f06abe517bbbb8782e356aaa108bc115e95f4770",
+    "tests/.DS_Store": "5e9096fb476938805d51f88db93621c3fe90516bfd945b060126b71d6a23169f",
+    "tests/__pycache__/test_api.cpython-312-pytest-9.2.0.pyc": "f80f150e8b329a13a4d3a5c20b8f61309961ce44a18198969f7e2b8a192901bf",
+    "tests/__pycache__/test_invariants.cpython-312-pytest-9.2.0.pyc": "e56695102ca00d28058e40a56544039fcaf77515a8732fbbcd79cc3280171fb5",
+    "tests/__pycache__/test_pipeline.cpython-312-pytest-9.2.0.pyc": "276faf598b2cc1d7ff7c42efcb2e8f93b4dfddfa2a8c6b66fb0da777e8a76851",
+    "tests/__pycache__/test_quantlib_parity.cpython-312-pytest-9.2.0.pyc": "94262355384b71728cbfa5151ce69dec2ed162085af258c2d4d8b6b9129dce29",
+    "tests/agent/quote-agent.test.mjs": "105d797735c8fcf9f9f66818bea4d209d5f7e3bc52587d11f6759a9f3e85b4cc",
+    "tests/benchmarks/cli.test.mjs": "8873a7ad9b29bc181332691fa203dda52ac6de43a260988e3c2b3046b0f40584",
+    "tests/benchmarks/experiment.test.mjs": "7aece6480e9556ae70dbbee7c1536dc89d0cd14b7c38e0a55fd844a65cc97a9b",
+    "tests/benchmarks/live.test.mjs": "1f2d302d9675d55655fc8569d6510288a03b178d042e77a082fb0f39a8c05a36",
+    "tests/benchmarks/profit.test.mjs": "dba9d9d6235dc154e36fe4bd42b96b81d1412cd34bdc45953448bf8922ce85e3",
+    "tests/replay/execution.test.mjs": "16fefbe71396cc7d085668f339e516e0f0740983e6762dcb7d2541ef2b2db39a",
+    "tests/replay/invariants.test.mjs": "580d641af44a838c26c910f155c057dfbebd42b99f0d45aabd01feebaddffa7e",
+    "tests/replay/parity.test.mjs": "701bb56497e0f4143b1f620ecd7ac1724746492b3edf5409ab11f40c1eb12af3",
+    "tests/replay/policy.test.mjs": "2661338db56a2b56e85d9cbc9b77c680b64b3c409a8aaac7f27e9e117441f2d1",
+    "web/src/reference/execution.ts": "2b7f87b6fda7131f6b521bda70c2875e29ae6af0eb821534d200a459686f9163",
+    "web/src/reference/policy.ts": "5e55422e9a86c98e55f123f8fef440e3549062dcffd5024069ab2077834787d3",
+    "web/src/reference/quoting.ts": "c3009e4ba4735fd600d71579c674be26d5a667d5d509017aca1fdf14724671de",
+    "web/src/reference/replay.ts": "4940790efa2434d45241ced5952c774bf07ceb70a07b52b40692d4c530f1db6a",
+    "web/src/wasm/market.ts": "d57825082c8286eef01742b74a3464e07ad99bc0500c975d20fd70bc2bc26d7f"
+  },
+  "gridHash": "c22536a693111435276336635f8e4b06284f3af12480b63b358e2e50ffdcafd8",
+  "generator": "legacy-lcg-v1-exogenous-tape",
+  "splitManifest": {
+    "training": {
+      "firstSeed": 100000,
+      "runs": 2000
+    },
+    "validation": {
+      "firstSeed": 200000,
+      "runs": 2000
+    },
+    "final": {
+      "firstSeed": 1000000,
+      "runs": 5000
+    }
+  },
+  "timestamp": "2026-12-05T16:01:30.842Z",
+  "primary": {
+    "feeQuarters": 2,
+    "closeTicks": 2,
+    "activationDelay": 1,
+    "cancelDelay": 1
+  },
+  "promotionGates": {
+    "mixedPairedLower95Above": 0,
+    "candidateMeanLower95Above": 0,
+    "quietRetention": 0.95,
+    "toxicImprovementAbove": 0,
+    "maxDownsideLossRatio": 1.1,
+    "maxDrawdownRatio": 1.1,
+    "maxP99Ratio": 1.2,
+    "minThroughputRatio": 0.9,
+    "correctnessFailures": 0,
+    "independentReviewRequired": true
+  }
+}

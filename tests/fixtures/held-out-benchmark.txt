@@ -1,0 +1,19 @@
+Market-making benchmark: seeds 5000-5999, 360 events each, one-lot orders, no fees or latency (P&L in ticks)
+Baselines: fixed 2-tick (tightest) and fixed 4-tick (most profitable fixed width for mixed flow on tuning seeds 1000-1499)
+---- mean P&L ---- -- adapt wins -- ---- mean/σ ---- ---- max drawdown ----
+market flow adapt fix2 fix4 vs 2 vs 4 adapt fix2 fix4 adapt fix2 fix4
+default mixed 367 207 403 67% 42% 2.6 0.5 1.0 731 2325 2424
+default quiet 614 522 632 75% 42% 9.9 3.1 3.9 111 400 371
+default stress -4 -738 -292 85% 60% -0.0 -1.0 -0.4 825 4414 4012
+more informed mixed 312 62 284 75% 48% 2.2 0.1 0.7 621 2875 2331
+more informed quiet 547 467 565 72% 43% 9.0 2.8 3.4 103 473 379
+more informed stress -26 -1072 -560 96% 74% -0.2 -1.4 -0.7 748 4455 4069
+less informed mixed 408 310 485 59% 37% 2.9 0.7 1.2 617 1829 1615
+less informed quiet 650 559 677 74% 42% 10.9 3.4 4.1 88 368 352
+less informed stress -5 -323 28 65% 43% -0.0 -0.4 0.0 744 3404 3395
+bigger jumps mixed 293 43 261 70% 51% 1.4 0.1 0.5 1370 3543 3610
+bigger jumps stress -38 -1379 -898 91% 80% -0.1 -1.3 -0.8 2169 6500 6071
+
+Toxic flow, default market: exact expected P&L per order for a fixed width, before fees/latency. No width earns money, so the best is to stop trading:
+width 1 2 3 4 5 6 7 8 9 10
+edge -3.07 -2.16 -1.42 -0.87 -0.49 -0.29 -0.28 -0.09 0.00 0.00

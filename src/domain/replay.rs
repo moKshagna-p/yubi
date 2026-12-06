@@ -1,12 +1,12 @@
 use crate::{INVENTORY_LIMIT, quote_distances, update_recent_move};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 pub const REPLAY_EVENTS: u32 = 360;
 pub const FIXED_SPREAD: i64 = 2;
 // The best fixed width on mixed-flow tuning seeds 1000–1499.
 pub const BEST_FIXED_SPREAD: i64 = 4;
 
-#[derive(Clone, Copy, Serialize)]
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Scenario {
     Mixed,
@@ -16,7 +16,7 @@ pub enum Scenario {
 
 pub const SCENARIOS: [Scenario; 3] = [Scenario::Mixed, Scenario::Quiet, Scenario::Stress];
 
-#[derive(Clone, Copy, Serialize)]
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Market {
     pub informed_calm: f64,
@@ -32,14 +32,14 @@ pub const DEFAULT_MARKET: Market = Market {
 
 #[derive(Default)]
 pub struct Ledger {
-    cash: i64,
-    inventory: i64,
-    peak: i64,
-    fills: u32,
-    adverse: u32,
-    markout: i64,
-    high_water: i64,
-    drawdown: i64,
+    pub(crate) cash: i64,
+    pub(crate) inventory: i64,
+    pub(crate) peak: i64,
+    pub(crate) fills: u32,
+    pub(crate) adverse: u32,
+    pub(crate) markout: i64,
+    pub(crate) high_water: i64,
+    pub(crate) drawdown: i64,
 }
 
 impl Ledger {
@@ -67,19 +67,19 @@ impl Ledger {
 
 #[derive(Default)]
 pub struct Point {
-    event: u32,
-    adaptive_pnl: i64,
-    baseline_pnl: i64,
-    adaptive_inventory: i64,
-    baseline_inventory: i64,
-    volatile: bool,
+    pub(crate) event: u32,
+    pub(crate) adaptive_pnl: i64,
+    pub(crate) baseline_pnl: i64,
+    pub(crate) adaptive_inventory: i64,
+    pub(crate) baseline_inventory: i64,
+    pub(crate) volatile: bool,
 }
 
 pub struct Replay {
-    points: Vec<Point>,
-    mid: i64,
-    adaptive: Ledger,
-    baseline: Ledger,
+    pub(crate) points: Vec<Point>,
+    pub(crate) mid: i64,
+    pub(crate) adaptive: Ledger,
+    pub(crate) baseline: Ledger,
 }
 
 impl Replay {
@@ -113,58 +113,101 @@ impl Replay {
     }
 }
 
-fn simulate(
+/// Exogenous tape only: informed labels and generator regime state are never policy inputs.
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct PathEvent {
+    pub mid: i64,
+    pub next_mid: i64,
+    pub order: i64,
+    pub tolerance: i64,
+    pub volatile: bool,
+}
+
+pub fn generate_path(
     mut seed: u32,
+    scenario: Scenario,
+    market: Market,
+    events: u32,
+) -> Vec<PathEvent> {
+    let mut random = || {
+        seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+        f64::from(seed) / 4_294_967_296.0
+    };
+    let mut mid = 1000;
+    let mut stressed = false;
+    (0..events)
+        .map(|_| {
+            stressed = random() < if stressed { 0.91 } else { 0.035 };
+            let volatile = match scenario {
+                Scenario::Quiet => false,
+                Scenario::Mixed => stressed,
+                Scenario::Stress => true,
+            };
+            let direction = if random() < 0.5 { -1 } else { 1 };
+            let informed = random()
+                < if volatile {
+                    market.informed_volatile
+                } else {
+                    market.informed_calm
+                };
+            let movement = if volatile {
+                2 + (random() * (f64::from(market.max_volatile_move) - 1.0)) as i64
+            } else {
+                (random() * 3.0) as i64
+            };
+            let order = if informed {
+                direction
+            } else if random() < 0.5 {
+                -1
+            } else {
+                1
+            };
+            let tolerance = if informed {
+                movement
+            } else {
+                1 + (random() * 6.0) as i64
+            };
+            let next_mid = mid + direction * movement;
+            let tick = PathEvent {
+                mid,
+                next_mid,
+                order,
+                tolerance,
+                volatile,
+            };
+            mid = next_mid;
+            tick
+        })
+        .collect()
+}
+
+fn simulate(
+    seed: u32,
     scenario: Scenario,
     market: Market,
     fixed_spread: i64,
     mut record: impl FnMut(Point),
 ) -> (i64, Ledger, Ledger) {
-    let mut random = || {
-        seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
-        f64::from(seed) / 4_294_967_296.0
-    };
     let mut adaptive = Ledger::default();
     let mut baseline = Ledger::default();
     let mut mid = 1000;
     let mut recent_move = 0.0;
-    let mut stressed = false;
 
     record(Point::default());
-    for event in 1..=REPLAY_EVENTS {
-        // Form both quotes using completed events before drawing this order and price move.
+    for (index, tick) in generate_path(seed, scenario, market, REPLAY_EVENTS)
+        .iter()
+        .enumerate()
+    {
+        let event = index as u32 + 1;
         let (bid, ask) = quote_distances(recent_move, adaptive.inventory);
-        stressed = random() < if stressed { 0.91 } else { 0.035 };
-        let volatile = match scenario {
-            Scenario::Quiet => false,
-            Scenario::Mixed => stressed,
-            Scenario::Stress => true,
-        };
-        let direction = if random() < 0.5 { -1 } else { 1 };
-        let informed = random()
-            < if volatile {
-                market.informed_volatile
-            } else {
-                market.informed_calm
-            };
-        let movement = if volatile {
-            2 + (random() * (f64::from(market.max_volatile_move) - 1.0)) as i64
-        } else {
-            (random() * 3.0) as i64
-        };
-        let order = if informed {
-            direction
-        } else if random() < 0.5 {
-            -1
-        } else {
-            1
-        };
-        let tolerance = if informed {
-            movement
-        } else {
-            1 + (random() * 6.0) as i64
-        };
-        let next_mid = mid + direction * movement;
+        let PathEvent {
+            next_mid,
+            order,
+            tolerance,
+            volatile,
+            ..
+        } = *tick;
 
         adaptive.apply_order(
             order,
@@ -203,16 +246,16 @@ pub fn run_replay(seed: u32, scenario: Scenario, market: Market, fixed_spread: i
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-struct Summary {
-    mean: f64,
-    sd: f64,
-    ratio: f64,
-    worst: i64,
-    max_drawdown: i64,
-    mean_drawdown: f64,
+pub(crate) struct Summary {
+    pub(crate) mean: f64,
+    pub(crate) sd: f64,
+    pub(crate) ratio: f64,
+    pub(crate) worst: i64,
+    pub(crate) max_drawdown: i64,
+    pub(crate) mean_drawdown: f64,
 }
 
-fn summarize(results: &[(i64, i64)]) -> Summary {
+pub(crate) fn summarize(results: &[(i64, i64)]) -> Summary {
     let runs = results.len() as f64;
     let mean = results.iter().map(|&(pnl, _)| pnl as f64).sum::<f64>() / runs;
     let sd = (results
@@ -242,10 +285,10 @@ fn summarize(results: &[(i64, i64)]) -> Summary {
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Benchmark {
-    runs: u32,
-    win_rate: f64,
-    adaptive: Summary,
-    baseline: Summary,
+    pub(crate) runs: u32,
+    pub(crate) win_rate: f64,
+    pub(crate) adaptive: Summary,
+    pub(crate) baseline: Summary,
 }
 
 pub fn benchmark(
@@ -286,3 +329,7 @@ pub fn toxic_edge(width: i64, market: Market) -> f64 {
         / (f64::from(market.max_volatile_move) - 1.0);
     (1.0 - market.informed_volatile) * ordinary - market.informed_volatile * informed
 }
+
+#[cfg(test)]
+#[path = "replay_tests.rs"]
+mod tests;

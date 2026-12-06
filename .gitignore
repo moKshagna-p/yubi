@@ -2,6 +2,7 @@ target/
 /web/src/wasm/generated/
 node_modules/
 web/dist/
+web/dist-rust/
 .DS_Store
 .venv/
 .venv-charts/

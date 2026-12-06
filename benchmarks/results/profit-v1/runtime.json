@@ -1,0 +1,204 @@
+{
+  "environment": {
+    "node": "v22.17.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3"
+  },
+  "method": {
+    "samples": 10000,
+    "warmup": 200,
+    "order": "alternating candidate/incumbent",
+    "build": "matched release native and Wasm; include JSON transfer/parse"
+  },
+  "build": "cargo --release for native and wasm32-unknown-unknown; full JSON response and transfer/parse included",
+  "firstSeed": 5000,
+  "timings": {
+    "quiet": {
+      "native": {
+        "incumbent": {
+          "samples": 10000,
+          "p50Us": 58.250000000043656,
+          "p99Us": 71.62499999998317,
+          "p999Us": 134.50000000011642,
+          "replaysPerSecond": 16566.62150207976
+        },
+        "candidate": {
+          "samples": 10000,
+          "p50Us": 300.5420000001777,
+          "p99Us": 336.1249999998108,
+          "p999Us": 698.3750000003965,
+          "replaysPerSecond": 3307.0277585054787
+        }
+      },
+      "wasm": {
+        "incumbent": {
+          "samples": 10000,
+          "p50Us": 59.333000000151515,
+          "p99Us": 69.12499999998545,
+          "p999Us": 147.16700000008132,
+          "replaysPerSecond": 16760.27068339919
+        },
+        "candidate": {
+          "samples": 10000,
+          "p50Us": 284.3749999992724,
+          "p99Us": 314.37500000083674,
+          "p999Us": 373.12500000007276,
+          "replaysPerSecond": 3512.872829215858
+        }
+      }
+    },
+    "mixed": {
+      "native": {
+        "incumbent": {
+          "samples": 10000,
+          "p50Us": 72.70900000003166,
+          "p99Us": 84.83299999898009,
+          "p999Us": 158.08300000026065,
+          "replaysPerSecond": 13725.035544858934
+        },
+        "candidate": {
+          "samples": 10000,
+          "p50Us": 264.5409999995536,
+          "p99Us": 311.99999999989814,
+          "p999Us": 341.0829999993439,
+          "replaysPerSecond": 3785.191337873464
+        }
+      },
+      "wasm": {
+        "incumbent": {
+          "samples": 10000,
+          "p50Us": 71.20799999938754,
+          "p99Us": 82.749999999578,
+          "p999Us": 206.00000000013097,
+          "replaysPerSecond": 13924.349546395459
+        },
+        "candidate": {
+          "samples": 10000,
+          "p50Us": 284.62500000023283,
+          "p99Us": 323.16699999864795,
+          "p999Us": 579.6659999996336,
+          "replaysPerSecond": 3514.481394755548
+        }
+      }
+    },
+    "stress": {
+      "native": {
+        "incumbent": {
+          "samples": 10000,
+          "p50Us": 75.08299999972223,
+          "p99Us": 86.20899999732501,
+          "p999Us": 107.83300000002782,
+          "replaysPerSecond": 13193.877687682818
+        },
+        "candidate": {
+          "samples": 10000,
+          "p50Us": 152.04200000152923,
+          "p99Us": 171.45800000071176,
+          "p999Us": 201.25000000007276,
+          "replaysPerSecond": 6595.894168932934
+        }
+      },
+      "wasm": {
+        "incumbent": {
+          "samples": 10000,
+          "p50Us": 72.12499999877764,
+          "p99Us": 82.70900000206893,
+          "p999Us": 125.20800000129384,
+          "replaysPerSecond": 13782.550747993535
+        },
+        "candidate": {
+          "samples": 10000,
+          "p50Us": 176.95800000001327,
+          "p99Us": 202.832999999373,
+          "p999Us": 260.62499999898137,
+          "replaysPerSecond": 5621.158731293397
+        }
+      }
+    }
+  },
+  "pausedReader": {
+    "quiet": {
+      "incumbent": {
+        "responses": 32,
+        "requestedPauseMs": 25,
+        "elapsedMs": 90.22008300000016,
+        "allResponsesPreserved": true
+      },
+      "candidate": {
+        "responses": 32,
+        "requestedPauseMs": 25,
+        "elapsedMs": 94.22358299999996,
+        "allResponsesPreserved": true
+      }
+    },
+    "mixed": {
+      "incumbent": {
+        "responses": 32,
+        "requestedPauseMs": 25,
+        "elapsedMs": 85.82750000000124,
+        "allResponsesPreserved": true
+      },
+      "candidate": {
+        "responses": 32,
+        "requestedPauseMs": 25,
+        "elapsedMs": 90.96533400000044,
+        "allResponsesPreserved": true
+      }
+    },
+    "stress": {
+      "incumbent": {
+        "responses": 32,
+        "requestedPauseMs": 25,
+        "elapsedMs": 80.87999999999738,
+        "allResponsesPreserved": true
+      },
+      "candidate": {
+        "responses": 32,
+        "requestedPauseMs": 25,
+        "elapsedMs": 80.7554170000003,
+        "allResponsesPreserved": true
+      }
+    }
+  },
+  "gates": {
+    "quiet": {
+      "native": {
+        "p99Ratio": 4.692844677136332,
+        "throughputRatio": 0.19961992601148743,
+        "pass": false
+      },
+      "wasm": {
+        "p99Ratio": 4.547920434009446,
+        "throughputRatio": 0.2095952324144328,
+        "pass": false
+      }
+    },
+    "mixed": {
+      "native": {
+        "p99Ratio": 3.677814058251496,
+        "throughputRatio": 0.2757873613880224,
+        "pass": false
+      },
+      "wasm": {
+        "p99Ratio": 3.905341389731674,
+        "throughputRatio": 0.2523982454652848,
+        "pass": false
+      }
+    },
+    "stress": {
+      "native": {
+        "p99Ratio": 1.9888642717817393,
+        "throughputRatio": 0.49992082123745546,
+        "pass": false
+      },
+      "wasm": {
+        "p99Ratio": 2.4523691496003965,
+        "throughputRatio": 0.4078460391021398,
+        "pass": false
+      }
+    }
+  },
+  "checksum": 70761700,
+  "limitation": "Offline whole-replay JSON response latency; not per-quote native stdio candidate latency. Native protocol still runs incumbent only. That promotion gate remains outstanding."
+}

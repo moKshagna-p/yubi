@@ -12,7 +12,7 @@ const args = ['--experimental-strip-types', '--disable-warning=ExperimentalWarni
 const commands = [{ name: 'TypeScript', command: process.execPath, args }]
 if (process.env.RUST_QUOTE_AGENT) {
   accessSync(process.env.RUST_QUOTE_AGENT, constants.X_OK)
-  commands.push({ name: 'Rust', command: process.env.RUST_QUOTE_AGENT, args: [] })
+  commands.push({ name: 'Rust', command: process.env.RUST_QUOTE_AGENT, args: ['--strategy', 'incumbent'] })
 }
 const tick = (seq, mid = 1000, inventory = 0, fill = null) => ({ type: 'tick', seq, mid, inventory, fill })
 const maxFrameBytes = 4096

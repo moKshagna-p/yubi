@@ -8,4 +8,7 @@ out
 **/target
 web/node_modules
 web/dist
+web/dist-rust
 web/src/wasm/generated
+benchmarks/results/profit-v1
+**/*.tsbuildinfo

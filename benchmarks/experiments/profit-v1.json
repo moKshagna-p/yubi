@@ -1,0 +1,164 @@
+{
+  "version": "profit-v1",
+  "generator": "legacy-lcg-v1-exogenous-tape",
+  "splitAudit": "No prior experiment artifacts or script seed ranges use these blocks; numeric occurrences in timing samples are not seed use. Discovery seeds 5000-5999 excluded from tuning and final claims.",
+  "splits": {
+    "training": {
+      "firstSeed": 100000,
+      "runs": 2000
+    },
+    "validation": {
+      "firstSeed": 200000,
+      "runs": 2000
+    },
+    "final": {
+      "firstSeed": 1000000,
+      "runs": 5000
+    }
+  },
+  "events": 360,
+  "regimes": [
+    "quiet",
+    "mixed",
+    "stress"
+  ],
+  "primaryExecution": {
+    "feeQuarters": 2,
+    "closeTicks": 2,
+    "activationDelay": 1,
+    "cancelDelay": 1
+  },
+  "costQuarters": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "closeTicks": [
+    1,
+    2,
+    4
+  ],
+  "delays": [
+    0,
+    1,
+    3
+  ],
+  "combinedCorners": [
+    {
+      "feeQuarters": 4,
+      "closeTicks": 4,
+      "activationDelay": 3,
+      "cancelDelay": 3
+    },
+    {
+      "feeQuarters": 4,
+      "closeTicks": 4,
+      "activationDelay": 3,
+      "cancelDelay": 1
+    },
+    {
+      "feeQuarters": 4,
+      "closeTicks": 4,
+      "activationDelay": 1,
+      "cancelDelay": 3
+    }
+  ],
+  "toxicity": {
+    "windows": [
+      16,
+      32
+    ],
+    "bufferQuarters": [
+      1,
+      4
+    ],
+    "cooldowns": [
+      3,
+      12
+    ],
+    "minSamples": 16,
+    "maxAge": 80,
+    "maxDistance": 12,
+    "fallback": "v1: max(1 tick, 1.5 * completed EWMA absolute move, supported local training adverse mean)",
+    "support": "Exact distance and side only; >=100 exposed order-events and >=16 fills. No extrapolation.",
+    "reentry": "v1: cooldown elapsed, EWMA absolute move <=1.5 ticks/event, supported positive edge",
+    "reduceOnly": "v1: <=2 ticks estimated loss/lot; reserve reducing orders against current inventory, cancel at flat"
+  },
+  "as": {
+    "gammas": [
+      0,
+      0.0001,
+      0.0005,
+      0.001
+    ],
+    "units": "gamma 1/tick; k 1/tick; variance ticks^2/event; tau remaining declared events",
+    "fit": "Exposure-weighted least squares of log(fills/exposure) on distance; side fits then symmetric pooled fit; require >=4 supported distances, negative slope, R^2 >=0.5. Zero-fill distances reported and excluded, never treated as positive intensity.",
+    "variance": "Training sample variance until 16 completed moves; then sample variance of last <=32 completed moves",
+    "overlay": "Frozen window=32, bufferQuarters=1, cooldown=3 withdrawal variant; no side-specific A-S formula"
+  },
+  "configurationLimit": 24,
+  "configurationCount": 22,
+  "selection": "One highest validation mixed-flow mean liquidated P&L candidate with <=5% unsupported submissions; deterministic ID tie break. No final-set retuning.",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 314159,
+    "unit": "whole session",
+    "confidence": 0.95
+  },
+  "connected": {
+    "events": 3600,
+    "streams": 100,
+    "blockEvents": 360,
+    "blockSensitivity": [
+      180,
+      720
+    ],
+    "method": "paired nonoverlapping block bootstrap, 10000 resamples; inventory and policy carried; one final close"
+  },
+  "runtime": {
+    "samples": 10000,
+    "warmup": 200,
+    "order": "alternating candidate/incumbent",
+    "build": "matched release native and Wasm; include JSON transfer/parse"
+  },
+  "gates": {
+    "mixedPairedLower95Above": 0,
+    "candidateMeanLower95Above": 0,
+    "quietRetention": 0.95,
+    "toxicImprovementAbove": 0,
+    "maxDownsideLossRatio": 1.1,
+    "maxDrawdownRatio": 1.1,
+    "maxP99Ratio": 1.2,
+    "minThroughputRatio": 0.9,
+    "correctnessFailures": 0,
+    "independentReviewRequired": true
+  },
+  "promotion": "Incumbent remains default if any required gate fails or independent review is outstanding.",
+  "hypothetical": true,
+  "sensitivityRuns": 1000,
+  "stressVariants": [
+    "informedBuyOnly",
+    "abruptReversal",
+    "fakeCalmThenJump",
+    "burstyExecutions",
+    "staleObservations"
+  ],
+  "perturbedMarkets": [
+    {
+      "informedCalm": 0.2,
+      "informedVolatile": 0.9,
+      "maxVolatileMove": 14
+    },
+    {
+      "informedCalm": 0.05,
+      "informedVolatile": 0.5,
+      "maxVolatileMove": 7
+    },
+    {
+      "informedCalm": 0.15,
+      "informedVolatile": 0.85,
+      "maxVolatileMove": 20
+    }
+  ]
+}

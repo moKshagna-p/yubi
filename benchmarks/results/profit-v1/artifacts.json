@@ -1,0 +1,79 @@
+{
+  "files": {
+    "calibration.json": {
+      "bytes": 18905,
+      "sha256": "fb95595f1e3f9a1f7315fdddb7249eea45a17b991ba362096d917f647035e4b5"
+    },
+    "candidate-grid.json": {
+      "bytes": 91225,
+      "sha256": "c22536a693111435276336635f8e4b06284f3af12480b63b358e2e50ffdcafd8"
+    },
+    "connected.json": {
+      "bytes": 5460,
+      "sha256": "e1de63e04c16fc252ad8220661c98d4c15cb52dbdc1ea28604816a32c42c3664"
+    },
+    "connected.jsonl.gz": {
+      "bytes": 13896,
+      "sha256": "b65164f000623528c0b8769159fd220afc39976577f2cb245e470bb98b5e2885"
+    },
+    "decision.json": {
+      "bytes": 499,
+      "sha256": "b883539cd2b985d42c456c83d9f52dad6b410a3915297217e1700b4b983a9983"
+    },
+    "final-freeze.json": {
+      "bytes": 11597,
+      "sha256": "25f7619b6ae8389c3cffa6d71027ac797be62a850b0e3480457aa1667971aeb5"
+    },
+    "final.json": {
+      "bytes": 12767,
+      "sha256": "01fd74f90decdfd8b2664a4a0b63cdb829aeed85d718d5655f01aa18a5e05950"
+    },
+    "final.jsonl.gz": {
+      "bytes": 1236858,
+      "sha256": "923b82d15437b235002f0d2cafd00d1e61b2d52c3ef01c2ee214af43b5f5afc1"
+    },
+    "runtime-samples.json.gz": {
+      "bytes": 453316,
+      "sha256": "279b364a05454e38659dee89a02c0946c9c3a1dad523ee407a71fc50de61da35"
+    },
+    "runtime.json": {
+      "bytes": 5577,
+      "sha256": "d2fe853ff31da3f26415c69a844635932fddffec15f26c1833675052f9cd3dc3"
+    },
+    "sensitivities.json": {
+      "bytes": 102299,
+      "sha256": "208181e8ab36d645e6dbb7ca251933f36037390e5b3af9a0859fda5aa929788d"
+    },
+    "sensitivities.jsonl.gz": {
+      "bytes": 2419304,
+      "sha256": "c63245a5d207f0d32d67d6f0c27f8a37e48ce6de687b139573a361c760abd02b"
+    },
+    "validate.json": {
+      "bytes": 51131,
+      "sha256": "bd1fa56c8f0977c7f5a4710ddd1509acdb24c16411f9ffd0085a50643aadc212"
+    },
+    "validate.jsonl.gz": {
+      "bytes": 2345264,
+      "sha256": "16b0421df5ff8432a07865cebaa2d0b77b2a9e4aac9b6641aca8112a1a8a1f47"
+    },
+    "verification.json": {
+      "bytes": 1353,
+      "sha256": "c331739e85396e85d992b2164266bfe1dd319de241547ba80a57d912a8bdd36f"
+    }
+  },
+  "releaseBuilds": {
+    "target/release/quote-agent": {
+      "bytes": 542368,
+      "sha256": "235280b2220befc9808d843cad3b6856803d6c9370e1f158125dfbf99638ad5f"
+    },
+    "target/release/profit-replay": {
+      "bytes": 726480,
+      "sha256": "07338d10565fc794fdc0b52316312200ce46980204f562abab68d60c17d7d1dc"
+    },
+    "web/src/wasm/generated/market_bg.wasm": {
+      "bytes": 326672,
+      "sha256": "8e290de681780b0c20d6e4e882dfa839d15dc9d7f29492b9d6888d928adcafc3"
+    }
+  },
+  "method": "SHA-256 of saved experiment evidence and exact measured release builds; original pre-final source/config freeze retained separately."
+}

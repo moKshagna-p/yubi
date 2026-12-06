@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><title>Adversarial Market-Making Agent | Yubi</title><link rel="stylesheet" href="/assets/dashboard.css"><link rel="icon" href="data:,"></head>
+<body><div id="root"><p role="status" class="loading">Loading market simulation…</p></div>
+<script type="module">
+try { const { default: init, mount_dashboard } = await import('./assets/market.js'); await init(); mount_dashboard(); }
+catch (error) { console.error(error); const message = document.createElement('p'); message.className = 'loading'; message.setAttribute('role', 'alert'); message.textContent = 'Unable to load the market-making dashboard. Reload to try again.'; document.getElementById('root').replaceChildren(message); }
+</script></body></html>

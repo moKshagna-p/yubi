@@ -22,3 +22,7 @@ jobs:
       - run: make test
       - run: make build
       - run: make bench
+      - run: make setup-reference
+      - run: make lint-reference
+      - run: make test-reference
+      - run: make build-reference

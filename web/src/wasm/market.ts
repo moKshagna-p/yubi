@@ -1,4 +1,4 @@
-import { market_config, market_toxic_edge, simulate_benchmark, simulate_replay } from './generated/market.js'
+import { market_config, market_toxic_edge, simulate_benchmark, simulate_replay, simulate_execution } from './generated/market.js'
 import type { benchmark as referenceBenchmark, Market, runReplay as referenceReplay, Scenario } from '../reference/replay.ts'
 
 export { default as initMarket, initSync as initMarketSync } from './generated/market.js'
@@ -41,4 +41,8 @@ export function benchmark(firstSeed: number, runs: number, mode: Scenario, marke
 
 export function toxicEdge(width: number, market: Market) {
   return market_toxic_edge(width, market.informedCalm, market.informedVolatile, market.maxVolatileMove)
+}
+
+export function runExecution(request: import('../reference/execution.ts').ExperimentRequest): ReturnType<typeof import('../reference/execution.ts').runExecution> {
+  return JSON.parse(simulate_execution(JSON.stringify(request)))
 }

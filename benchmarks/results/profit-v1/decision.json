@@ -1,0 +1,13 @@
+{
+  "finalist": "withdraw-w16-b1-c3",
+  "promoted": false,
+  "defaultPolicy": "incumbent",
+  "failedOrOutstandingFinalGates": [
+    "drawdown",
+    "independentReview",
+    "nativeCandidateProtocolRuntime"
+  ],
+  "offlineRuntimePassed": false,
+  "decision": "Reject promotion: quiet drawdown and offline runtime fail; independent review and candidate native quote latency outstanding. No final-set retuning.",
+  "report": "../../../PERFORMANCE.md#profit-improvement-experiment-v1-5-december-2026"
+}

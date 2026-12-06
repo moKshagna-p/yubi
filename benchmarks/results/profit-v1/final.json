@@ -1,0 +1,509 @@
+{
+  "split": {
+    "firstSeed": 1000000,
+    "runs": 5000
+  },
+  "finalist": "withdraw-w16-b1-c3",
+  "summaries": {
+    "quiet": {
+      "incumbent": {
+        "runs": 5000,
+        "mean": 416.3338,
+        "worst": 143,
+        "p5": 312,
+        "expectedShortfall": 279.58,
+        "losingRate": 0,
+        "maxDrawdown": 152.5,
+        "meanDrawdown": 29.2898,
+        "meanGross": 517.5722,
+        "meanMidNet": 421.0198,
+        "meanFills": 193.1048,
+        "meanInventory": 0.0092,
+        "meanAbsInventory": 1.8744,
+        "meanExposedSides": 717.999,
+        "meanSubmitted": 719.999,
+        "meanWithdrawnSides": 0,
+        "meanReduceOnly": 0,
+        "meanCapBlocks": 0.001,
+        "unsupportedShare": 0,
+        "fallbackShare": 0
+      },
+      "fixed-2": {
+        "runs": 5000,
+        "mean": 275.316,
+        "worst": -467,
+        "p5": -11,
+        "expectedShortfall": -95.08,
+        "losingRate": 0.0556,
+        "maxDrawdown": 541.5,
+        "meanDrawdown": 131.565,
+        "meanGross": 422.4506,
+        "meanMidNet": 290.2165,
+        "meanFills": 264.4682,
+        "meanInventory": -0.0966,
+        "meanAbsInventory": 5.9602,
+        "meanExposedSides": 692.3748,
+        "meanSubmitted": 694.289,
+        "meanWithdrawnSides": 0,
+        "meanReduceOnly": 0,
+        "meanCapBlocks": 25.711,
+        "unsupportedShare": 0,
+        "fallbackShare": 0
+      },
+      "fixed-4": {
+        "runs": 5000,
+        "mean": 442.3056,
+        "worst": -298,
+        "p5": 145,
+        "expectedShortfall": 46.036,
+        "losingRate": 0.0122,
+        "maxDrawdown": 522.5,
+        "meanDrawdown": 109.452,
+        "meanGross": 536.5058,
+        "meanMidNet": 457.2326,
+        "meanFills": 158.5464,
+        "meanInventory": -0.2028,
+        "meanAbsInventory": 5.9708,
+        "meanExposedSides": 696.6768,
+        "meanSubmitted": 698.5874,
+        "meanWithdrawnSides": 0,
+        "meanReduceOnly": 0,
+        "meanCapBlocks": 21.4126,
+        "unsupportedShare": 0,
+        "fallbackShare": 0
+      },
+      "no-trade": {
+        "runs": 5000,
+        "mean": 0,
+        "worst": 0,
+        "p5": 0,
+        "expectedShortfall": 0,
+        "losingRate": 0,
+        "maxDrawdown": 0,
+        "meanDrawdown": 0,
+        "meanGross": 0,
+        "meanMidNet": 0,
+        "meanFills": 0,
+        "meanInventory": 0,
+        "meanAbsInventory": 0,
+        "meanExposedSides": 0,
+        "meanSubmitted": 0,
+        "meanWithdrawnSides": 720,
+        "meanReduceOnly": 0,
+        "meanCapBlocks": 0,
+        "unsupportedShare": 0,
+        "fallbackShare": 0
+      },
+      "withdraw-w16-b1-c3": {
+        "runs": 5000,
+        "mean": 439.942,
+        "worst": 14,
+        "p5": 282,
+        "expectedShortfall": 229.296,
+        "losingRate": 0,
+        "maxDrawdown": 274.5,
+        "meanDrawdown": 51.1782,
+        "meanGross": 521.3222,
+        "meanMidNet": 447.1935,
+        "meanFills": 148.2574,
+        "meanInventory": -0.0846,
+        "meanAbsInventory": 2.9006,
+        "meanExposedSides": 713.4514,
+        "meanSubmitted": 715.4374,
+        "meanWithdrawnSides": 4.5624,
+        "meanReduceOnly": 0.0002,
+        "meanCapBlocks": 0.0002,
+        "unsupportedShare": 0,
+        "fallbackShare": 0.8013285299314796
+      }
+    },
+    "mixed": {
+      "incumbent": {
+        "runs": 5000,
+        "mean": 121.3558,
+        "worst": -1322,
+        "p5": -266,
+        "expectedShortfall": -438.136,
+        "losingRate": 0.2304,
+        "maxDrawdown": 1789,
+        "meanDrawdown": 213.8879,
+        "meanGross": 204.5626,
+        "meanMidNet": 126.7363,
+        "meanFills": 155.6526,
+        "meanInventory": -0.0366,
+        "meanAbsInventory": 2.1522,
+        "meanExposedSides": 717.9244,
+        "meanSubmitted": 719.9244,
+        "meanWithdrawnSides": 0,
+        "meanReduceOnly": 0,
+        "meanCapBlocks": 0.0756,
+        "unsupportedShare": 0,
+        "fallbackShare": 0
+      },
+      "fixed-2": {
+        "runs": 5000,
+        "mean": -205.557,
+        "worst": -2563,
+        "p5": -1019,
+        "expectedShortfall": -1312.128,
+        "losingRate": 0.642,
+        "maxDrawdown": 2567,
+        "meanDrawdown": 566.0214,
+        "meanGross": -64.5742,
+        "meanMidNet": -190.559,
+        "meanFills": 251.9696,
+        "meanInventory": -0.2164,
+        "meanAbsInventory": 5.9992,
+        "meanExposedSides": 689.258,
+        "meanSubmitted": 691.1552,
+        "meanWithdrawnSides": 0,
+        "meanReduceOnly": 0,
+        "meanCapBlocks": 28.8448,
+        "unsupportedShare": 0,
+        "fallbackShare": 0
+      },
+      "fixed-4": {
+        "runs": 5000,
+        "mean": 17.2578,
+        "worst": -2348,
+        "p5": -818,
+        "expectedShortfall": -1093.588,
+        "losingRate": 0.4088,
+        "maxDrawdown": 2521,
+        "meanDrawdown": 485.3929,
+        "meanGross": 116.4506,
+        "meanMidNet": 32.2763,
+        "meanFills": 168.3486,
+        "meanInventory": -0.2054,
+        "meanAbsInventory": 6.0074,
+        "meanExposedSides": 690.8906,
+        "meanSubmitted": 692.7932,
+        "meanWithdrawnSides": 0,
+        "meanReduceOnly": 0,
+        "meanCapBlocks": 27.2068,
+        "unsupportedShare": 0,
+        "fallbackShare": 0
+      },
+      "no-trade": {
+        "runs": 5000,
+        "mean": 0,
+        "worst": 0,
+        "p5": 0,
+        "expectedShortfall": 0,
+        "losingRate": 0,
+        "maxDrawdown": 0,
+        "meanDrawdown": 0,
+        "meanGross": 0,
+        "meanMidNet": 0,
+        "meanFills": 0,
+        "meanInventory": 0,
+        "meanAbsInventory": 0,
+        "meanExposedSides": 0,
+        "meanSubmitted": 0,
+        "meanWithdrawnSides": 720,
+        "meanReduceOnly": 0,
+        "meanCapBlocks": 0,
+        "unsupportedShare": 0,
+        "fallbackShare": 0
+      },
+      "withdraw-w16-b1-c3": {
+        "runs": 5000,
+        "mean": 165.2486,
+        "worst": -1290,
+        "p5": -129,
+        "expectedShortfall": -258.688,
+        "losingRate": 0.1446,
+        "maxDrawdown": 1799.5,
+        "meanDrawdown": 152.6783,
+        "meanGross": 220.7036,
+        "meanMidNet": 170.0281,
+        "meanFills": 101.351,
+        "meanInventory": -0.0418,
+        "meanAbsInventory": 1.9118,
+        "meanExposedSides": 494.6182,
+        "meanSubmitted": 495.9696,
+        "meanWithdrawnSides": 208.565,
+        "meanReduceOnly": 55.8652,
+        "meanCapBlocks": 15.4654,
+        "unsupportedShare": 0,
+        "fallbackShare": 0.8615217545591504
+      }
+    },
+    "stress": {
+      "incumbent": {
+        "runs": 5000,
+        "mean": -269.3578,
+        "worst": -2299,
+        "p5": -995,
+        "expectedShortfall": -1321.828,
+        "losingRate": 0.7458,
+        "maxDrawdown": 2385,
+        "meanDrawdown": 541.2451,
+        "meanGross": -209.6506,
+        "meanMidNet": -262.1333,
+        "meanFills": 104.9654,
+        "meanInventory": -0.0918,
+        "meanAbsInventory": 2.8898,
+        "meanExposedSides": 717.6194,
+        "meanSubmitted": 719.6186,
+        "meanWithdrawnSides": 0,
+        "meanReduceOnly": 0,
+        "meanCapBlocks": 0.3814,
+        "unsupportedShare": 0,
+        "fallbackShare": 0
+      },
+      "fixed-2": {
+        "runs": 5000,
+        "mean": -1441.774,
+        "worst": -5015,
+        "p5": -2815,
+        "expectedShortfall": -3279.816,
+        "losingRate": 0.9974,
+        "maxDrawdown": 5229,
+        "meanDrawdown": 1640,
+        "meanGross": -1317.6938,
+        "meanMidNet": -1426.083,
+        "meanFills": 216.7784,
+        "meanInventory": -0.0496,
+        "meanAbsInventory": 6.2764,
+        "meanExposedSides": 679.29,
+        "meanSubmitted": 681.1674,
+        "meanWithdrawnSides": 0,
+        "meanReduceOnly": 0,
+        "meanCapBlocks": 38.8326,
+        "unsupportedShare": 0,
+        "fallbackShare": 0
+      },
+      "fixed-4": {
+        "runs": 5000,
+        "mean": -1063.4342,
+        "worst": -4727,
+        "p5": -2446,
+        "expectedShortfall": -2924.94,
+        "losingRate": 0.9668,
+        "maxDrawdown": 4961,
+        "meanDrawdown": 1356.7964,
+        "meanGross": -952.96,
+        "meanMidNet": -1047.5947,
+        "meanFills": 189.2694,
+        "meanInventory": -0.0222,
+        "meanAbsInventory": 6.3358,
+        "meanExposedSides": 677.9204,
+        "meanSubmitted": 679.7922,
+        "meanWithdrawnSides": 0,
+        "meanReduceOnly": 0,
+        "meanCapBlocks": 40.2078,
+        "unsupportedShare": 0,
+        "fallbackShare": 0
+      },
+      "no-trade": {
+        "runs": 5000,
+        "mean": 0,
+        "worst": 0,
+        "p5": 0,
+        "expectedShortfall": 0,
+        "losingRate": 0,
+        "maxDrawdown": 0,
+        "meanDrawdown": 0,
+        "meanGross": 0,
+        "meanMidNet": 0,
+        "meanFills": 0,
+        "meanInventory": 0,
+        "meanAbsInventory": 0,
+        "meanExposedSides": 0,
+        "meanSubmitted": 0,
+        "meanWithdrawnSides": 720,
+        "meanReduceOnly": 0,
+        "meanCapBlocks": 0,
+        "unsupportedShare": 0,
+        "fallbackShare": 0
+      },
+      "withdraw-w16-b1-c3": {
+        "runs": 5000,
+        "mean": -15.0386,
+        "worst": -430,
+        "p5": -86,
+        "expectedShortfall": -132.656,
+        "losingRate": 0.5866,
+        "maxDrawdown": 505,
+        "meanDrawdown": 36.6233,
+        "meanGross": -13.2518,
+        "meanMidNet": -15.0386,
+        "meanFills": 3.5736,
+        "meanInventory": 0,
+        "meanAbsInventory": 0,
+        "meanExposedSides": 15.8994,
+        "meanSubmitted": 15.8994,
+        "meanWithdrawnSides": 699.7036,
+        "meanReduceOnly": 7.3706,
+        "meanCapBlocks": 4.397,
+        "unsupportedShare": 0,
+        "fallbackShare": 0.5364227580915003
+      }
+    }
+  },
+  "uncertainty": {
+    "quiet": {
+      "candidateMean": [
+        437.368,
+        442.4388
+      ],
+      "improvement": [
+        21.8592,
+        25.3232
+      ],
+      "vsFixed4": [
+        -5.3342,
+        0.576
+      ],
+      "candidateES": [
+        220.312,
+        237.968
+      ],
+      "incumbentES": [
+        274.22,
+        284.872
+      ],
+      "esDifference": [
+        -58.12399999999997,
+        -42.65199999999999
+      ],
+      "candidateLosingRate": [
+        0,
+        0
+      ],
+      "candidateWorst": [
+        14,
+        62
+      ],
+      "incumbentWorst": [
+        143,
+        194
+      ],
+      "candidateDrawdown": [
+        234.5,
+        274.5
+      ],
+      "incumbentDrawdown": [
+        124,
+        152.5
+      ]
+    },
+    "mixed": {
+      "candidateMean": [
+        160.5326,
+        169.905
+      ],
+      "improvement": [
+        39.7484,
+        48.1122
+      ],
+      "vsFixed4": [
+        138.2946,
+        157.8108
+      ],
+      "candidateES": [
+        -283.728,
+        -235.032
+      ],
+      "incumbentES": [
+        -467.292,
+        -408.844
+      ],
+      "esDifference": [
+        151.656,
+        206.33599999999998
+      ],
+      "candidateLosingRate": [
+        0.1348,
+        0.1544
+      ],
+      "candidateWorst": [
+        -1290,
+        -729
+      ],
+      "incumbentWorst": [
+        -1322,
+        -968
+      ],
+      "candidateDrawdown": [
+        888,
+        1799.5
+      ],
+      "incumbentDrawdown": [
+        1179.5,
+        1789
+      ]
+    },
+    "stress": {
+      "candidateMean": [
+        -16.0522,
+        -14.056
+      ],
+      "improvement": [
+        243.887,
+        264.5874
+      ],
+      "vsFixed4": [
+        1028.0662,
+        1068.4858
+      ],
+      "candidateES": [
+        -140.808,
+        -124.908
+      ],
+      "incumbentES": [
+        -1373.92,
+        -1269.312
+      ],
+      "esDifference": [
+        1136.92,
+        1240.872
+      ],
+      "candidateLosingRate": [
+        0.5728,
+        0.6004
+      ],
+      "candidateWorst": [
+        -430,
+        -260
+      ],
+      "incumbentWorst": [
+        -2299,
+        -2099
+      ],
+      "candidateDrawdown": [
+        298,
+        505
+      ],
+      "incumbentDrawdown": [
+        2340.5,
+        2385
+      ]
+    }
+  },
+  "gates": {
+    "mixedImprovement": true,
+    "positiveCandidate": true,
+    "quietRetention": true,
+    "toxicImprovement": true,
+    "downside": true,
+    "drawdown": false,
+    "support": true,
+    "independentReview": false,
+    "nativeCandidateProtocolRuntime": false
+  },
+  "decision": "Keep incumbent default. Independent review and candidate stdio latency gate are outstanding; no promotion authorized by self-review.",
+  "hypotheses": {
+    "positiveMixedImprovement": true,
+    "toxicityProfitable": false
+  },
+  "units": "ticks; costs hypothetical; mid-net and executable terminal-close net reported separately; no-trade visible",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 314159,
+    "unit": "whole session",
+    "confidence": 0.95
+  },
+  "freezeHash": "25f7619b6ae8389c3cffa6d71027ac797be62a850b0e3480457aa1667971aeb5"
+}

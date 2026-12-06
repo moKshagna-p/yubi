@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 export const COSTS_PER_FILL = [0, 0.25, 0.5, 1]
 
 export function costedReplay(replay, costPerFill) {
+  assert.ok(!replay.accounting, 'Replay already contains execution costs')
   assert.ok(Number.isFinite(costPerFill) && costPerFill >= 0, 'Invalid execution cost')
   const result = { path: replay.points.map(() => []) }
   for (const strategy of ['adaptive', 'baseline']) {

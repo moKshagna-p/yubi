@@ -66,7 +66,7 @@ async function stream(response, { title, ticks }) {
   const emit = openStream(response)
   try {
     emit('scenario', { title, count: ticks.length })
-    const agents = [openAgent(rust, [], signal), openAgent(process.execPath,
+    const agents = [openAgent(rust, ['--strategy', 'incumbent'], signal), openAgent(process.execPath,
       ['--experimental-strip-types', '--disable-warning=ExperimentalWarning', reference], signal)]
     let inventory = 0
     let previous = null

@@ -1,0 +1,805 @@
+{
+  "generator": "legacy-lcg-v1-exogenous-tape",
+  "split": {
+    "firstSeed": 100000,
+    "runs": 2000
+  },
+  "trials": [
+    {
+      "regime": "quiet",
+      "firstSeed": 100000,
+      "runs": 2000,
+      "fixedWidths": [
+        1,
+        12
+      ],
+      "events": 360
+    },
+    {
+      "regime": "mixed",
+      "firstSeed": 100000,
+      "runs": 2000,
+      "fixedWidths": [
+        1,
+        12
+      ],
+      "events": 360
+    },
+    {
+      "regime": "stress",
+      "firstSeed": 100000,
+      "runs": 2000,
+      "fixedWidths": [
+        1,
+        12
+      ],
+      "events": 360
+    }
+  ],
+  "coverage": [
+    {
+      "side": -1,
+      "distance": 1,
+      "exposures": 2087223,
+      "fills": 1023041,
+      "adverseMean": 1.827084154007513
+    },
+    {
+      "side": -1,
+      "distance": 2,
+      "exposures": 2089603,
+      "fills": 894411,
+      "adverseMean": 2.0674332046452917
+    },
+    {
+      "side": -1,
+      "distance": 3,
+      "exposures": 2091780,
+      "fills": 725083,
+      "adverseMean": 2.3838208867122797
+    },
+    {
+      "side": -1,
+      "distance": 4,
+      "exposures": 2098731,
+      "fills": 575830,
+      "adverseMean": 2.7916659430734767
+    },
+    {
+      "side": -1,
+      "distance": 5,
+      "exposures": 2107507,
+      "fills": 426859,
+      "adverseMean": 3.3926659622966833
+    },
+    {
+      "side": -1,
+      "distance": 6,
+      "exposures": 2123554,
+      "fills": 277480,
+      "adverseMean": 4.502911921579933
+    },
+    {
+      "side": -1,
+      "distance": 7,
+      "exposures": 2145271,
+      "fills": 126227,
+      "adverseMean": 7.9953338033859636
+    },
+    {
+      "side": -1,
+      "distance": 8,
+      "exposures": 2151530,
+      "fills": 84310,
+      "adverseMean": 8.498802040090144
+    },
+    {
+      "side": -1,
+      "distance": 9,
+      "exposures": 2157648,
+      "fills": 42312,
+      "adverseMean": 9
+    },
+    {
+      "side": -1,
+      "distance": 10,
+      "exposures": 2160000,
+      "fills": 0,
+      "adverseMean": 0
+    },
+    {
+      "side": -1,
+      "distance": 11,
+      "exposures": 2160000,
+      "fills": 0,
+      "adverseMean": 0
+    },
+    {
+      "side": -1,
+      "distance": 12,
+      "exposures": 2160000,
+      "fills": 0,
+      "adverseMean": 0
+    },
+    {
+      "side": 1,
+      "distance": 1,
+      "exposures": 2085894,
+      "fills": 1023198,
+      "adverseMean": 1.8336382596525795
+    },
+    {
+      "side": 1,
+      "distance": 2,
+      "exposures": 2086371,
+      "fills": 894637,
+      "adverseMean": 2.0753970604837493
+    },
+    {
+      "side": 1,
+      "distance": 3,
+      "exposures": 2090426,
+      "fills": 725038,
+      "adverseMean": 2.392721484942858
+    },
+    {
+      "side": 1,
+      "distance": 4,
+      "exposures": 2093493,
+      "fills": 576149,
+      "adverseMean": 2.8039795261295257
+    },
+    {
+      "side": 1,
+      "distance": 5,
+      "exposures": 2104011,
+      "fills": 426946,
+      "adverseMean": 3.4047654738538364
+    },
+    {
+      "side": 1,
+      "distance": 6,
+      "exposures": 2119825,
+      "fills": 277337,
+      "adverseMean": 4.523146929547806
+    },
+    {
+      "side": 1,
+      "distance": 7,
+      "exposures": 2142814,
+      "fills": 126598,
+      "adverseMean": 8.00090048815937
+    },
+    {
+      "side": 1,
+      "distance": 8,
+      "exposures": 2148740,
+      "fills": 85176,
+      "adverseMean": 8.496888794965718
+    },
+    {
+      "side": 1,
+      "distance": 9,
+      "exposures": 2156558,
+      "fills": 42667,
+      "adverseMean": 9
+    },
+    {
+      "side": 1,
+      "distance": 10,
+      "exposures": 2160000,
+      "fills": 0,
+      "adverseMean": 0
+    },
+    {
+      "side": 1,
+      "distance": 11,
+      "exposures": 2160000,
+      "fills": 0,
+      "adverseMean": 0
+    },
+    {
+      "side": 1,
+      "distance": 12,
+      "exposures": 2160000,
+      "fills": 0,
+      "adverseMean": 0
+    }
+  ],
+  "sides": [
+    {
+      "side": 1,
+      "units": "per exposed order-event; A events^-1; k ticks^-1",
+      "buckets": [
+        {
+          "side": 1,
+          "distance": 1,
+          "exposures": 2085894,
+          "fills": 1023198,
+          "adverseMean": 1.8336382596525795
+        },
+        {
+          "side": 1,
+          "distance": 2,
+          "exposures": 2086371,
+          "fills": 894637,
+          "adverseMean": 2.0753970604837493
+        },
+        {
+          "side": 1,
+          "distance": 3,
+          "exposures": 2090426,
+          "fills": 725038,
+          "adverseMean": 2.392721484942858
+        },
+        {
+          "side": 1,
+          "distance": 4,
+          "exposures": 2093493,
+          "fills": 576149,
+          "adverseMean": 2.8039795261295257
+        },
+        {
+          "side": 1,
+          "distance": 5,
+          "exposures": 2104011,
+          "fills": 426946,
+          "adverseMean": 3.4047654738538364
+        },
+        {
+          "side": 1,
+          "distance": 6,
+          "exposures": 2119825,
+          "fills": 277337,
+          "adverseMean": 4.523146929547806
+        },
+        {
+          "side": 1,
+          "distance": 7,
+          "exposures": 2142814,
+          "fills": 126598,
+          "adverseMean": 8.00090048815937
+        },
+        {
+          "side": 1,
+          "distance": 8,
+          "exposures": 2148740,
+          "fills": 85176,
+          "adverseMean": 8.496888794965718
+        },
+        {
+          "side": 1,
+          "distance": 9,
+          "exposures": 2156558,
+          "fills": 42667,
+          "adverseMean": 9
+        },
+        {
+          "side": 1,
+          "distance": 10,
+          "exposures": 2160000,
+          "fills": 0,
+          "adverseMean": 0
+        },
+        {
+          "side": 1,
+          "distance": 11,
+          "exposures": 2160000,
+          "fills": 0,
+          "adverseMean": 0
+        },
+        {
+          "side": 1,
+          "distance": 12,
+          "exposures": 2160000,
+          "fills": 0,
+          "adverseMean": 0
+        }
+      ],
+      "includedDistances": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "supported": true,
+      "A": 1.0831823820167132,
+      "k": 0.4053842829361799,
+      "r2": 0.9434861574544672,
+      "residuals": [
+        {
+          "distance": 1,
+          "exposures": 2085894,
+          "fills": 1023198,
+          "observed": 0.4905321171641512,
+          "predicted": 0.7221799559714552,
+          "logResidual": -0.38678359905389015
+        },
+        {
+          "distance": 2,
+          "exposures": 2086371,
+          "fills": 894637,
+          "observed": 0.42880053451663197,
+          "predicted": 0.4814922190997064,
+          "logResidual": -0.11589821510129084
+        },
+        {
+          "distance": 3,
+          "exposures": 2090426,
+          "fills": 725038,
+          "observed": 0.34683743887609514,
+          "predicted": 0.3210207582425939,
+          "logResidual": 0.07735040585478226
+        },
+        {
+          "distance": 4,
+          "exposures": 2093493,
+          "fills": 576149,
+          "observed": 0.2752094227207829,
+          "predicted": 0.2140311372327901,
+          "logResidual": 0.2514108394853585
+        },
+        {
+          "distance": 5,
+          "exposures": 2104011,
+          "fills": 426946,
+          "observed": 0.20292004176784248,
+          "predicted": 0.14269895802359153,
+          "logResidual": 0.35207479594328417
+        },
+        {
+          "distance": 6,
+          "exposures": 2119825,
+          "fills": 277337,
+          "observed": 0.13083013928036513,
+          "predicted": 0.0951403281050225,
+          "logResidual": 0.318546895459602
+        },
+        {
+          "distance": 7,
+          "exposures": 2142814,
+          "fills": 126598,
+          "observed": 0.059080256149157136,
+          "predicted": 0.06343201209944975,
+          "logResidual": -0.07107186343076499
+        },
+        {
+          "distance": 8,
+          "exposures": 2148740,
+          "fills": 85176,
+          "observed": 0.0396399750551486,
+          "predicted": 0.042291426139956,
+          "logResidual": -0.06474629360393891
+        },
+        {
+          "distance": 9,
+          "exposures": 2156558,
+          "fills": 42667,
+          "observed": 0.019784768135148696,
+          "predicted": 0.02819656299325982,
+          "logResidual": -0.3542877353000087
+        },
+        {
+          "distance": 10,
+          "exposures": 2160000,
+          "fills": 0,
+          "observed": 0,
+          "predicted": 0.018799228051610373,
+          "logResidual": null
+        },
+        {
+          "distance": 11,
+          "exposures": 2160000,
+          "fills": 0,
+          "observed": 0,
+          "predicted": 0.012533831709238273,
+          "logResidual": null
+        },
+        {
+          "distance": 12,
+          "exposures": 2160000,
+          "fills": 0,
+          "observed": 0,
+          "predicted": 0.008356563199521896,
+          "logResidual": null
+        }
+      ],
+      "reason": "supported symmetric event-time approximation; residuals retained"
+    },
+    {
+      "side": -1,
+      "units": "per exposed order-event; A events^-1; k ticks^-1",
+      "buckets": [
+        {
+          "side": -1,
+          "distance": 1,
+          "exposures": 2087223,
+          "fills": 1023041,
+          "adverseMean": 1.827084154007513
+        },
+        {
+          "side": -1,
+          "distance": 2,
+          "exposures": 2089603,
+          "fills": 894411,
+          "adverseMean": 2.0674332046452917
+        },
+        {
+          "side": -1,
+          "distance": 3,
+          "exposures": 2091780,
+          "fills": 725083,
+          "adverseMean": 2.3838208867122797
+        },
+        {
+          "side": -1,
+          "distance": 4,
+          "exposures": 2098731,
+          "fills": 575830,
+          "adverseMean": 2.7916659430734767
+        },
+        {
+          "side": -1,
+          "distance": 5,
+          "exposures": 2107507,
+          "fills": 426859,
+          "adverseMean": 3.3926659622966833
+        },
+        {
+          "side": -1,
+          "distance": 6,
+          "exposures": 2123554,
+          "fills": 277480,
+          "adverseMean": 4.502911921579933
+        },
+        {
+          "side": -1,
+          "distance": 7,
+          "exposures": 2145271,
+          "fills": 126227,
+          "adverseMean": 7.9953338033859636
+        },
+        {
+          "side": -1,
+          "distance": 8,
+          "exposures": 2151530,
+          "fills": 84310,
+          "adverseMean": 8.498802040090144
+        },
+        {
+          "side": -1,
+          "distance": 9,
+          "exposures": 2157648,
+          "fills": 42312,
+          "adverseMean": 9
+        },
+        {
+          "side": -1,
+          "distance": 10,
+          "exposures": 2160000,
+          "fills": 0,
+          "adverseMean": 0
+        },
+        {
+          "side": -1,
+          "distance": 11,
+          "exposures": 2160000,
+          "fills": 0,
+          "adverseMean": 0
+        },
+        {
+          "side": -1,
+          "distance": 12,
+          "exposures": 2160000,
+          "fills": 0,
+          "adverseMean": 0
+        }
+      ],
+      "includedDistances": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "supported": true,
+      "A": 1.0852670749108013,
+      "k": 0.40649715675592635,
+      "r2": 0.9432356605399329,
+      "residuals": [
+        {
+          "distance": 1,
+          "exposures": 2087223,
+          "fills": 1023041,
+          "observed": 0.4901445604997645,
+          "predicted": 0.7227650695114172,
+          "logResidual": -0.3883838618972256
+        },
+        {
+          "distance": 2,
+          "exposures": 2089603,
+          "fills": 894411,
+          "observed": 0.42802915194895874,
+          "predicted": 0.48134635038916945,
+          "logResidual": -0.11739576887124303
+        },
+        {
+          "distance": 3,
+          "exposures": 2091780,
+          "fills": 725083,
+          "observed": 0.3466344453049556,
+          "predicted": 0.32056655586523636,
+          "logResidual": 0.0781808355039626
+        },
+        {
+          "distance": 4,
+          "exposures": 2098731,
+          "fills": 575830,
+          "observed": 0.27437056011465977,
+          "predicted": 0.2134905908317694,
+          "logResidual": 0.25088684123211147
+        },
+        {
+          "distance": 5,
+          "exposures": 2107507,
+          "fills": 426859,
+          "observed": 0.2025421505124301,
+          "predicted": 0.14218024787607197,
+          "logResidual": 0.35385241166889503
+        },
+        {
+          "distance": 6,
+          "exposures": 2123554,
+          "fills": 277480,
+          "observed": 0.13066773908268875,
+          "predicted": 0.0946890577581982,
+          "logResidual": 0.32205931121405573
+        },
+        {
+          "distance": 7,
+          "exposures": 2145271,
+          "fills": 126227,
+          "observed": 0.05883965242619697,
+          "predicted": 0.0630609229697673,
+          "logResidual": -0.0692853017690398
+        },
+        {
+          "distance": 8,
+          "exposures": 2151530,
+          "fills": 84310,
+          "observed": 0.03918606758911101,
+          "predicted": 0.0419972497345357,
+          "logResidual": -0.0692828686531275
+        },
+        {
+          "distance": 9,
+          "exposures": 2157648,
+          "fills": 42312,
+          "observed": 0.019610242263798358,
+          "predicted": 0.027969285925462044,
+          "logResidual": -0.355054982645604
+        },
+        {
+          "distance": 10,
+          "exposures": 2160000,
+          "fills": 0,
+          "observed": 0,
+          "predicted": 0.01862695676800365,
+          "logResidual": null
+        },
+        {
+          "distance": 11,
+          "exposures": 2160000,
+          "fills": 0,
+          "observed": 0,
+          "predicted": 0.01240516183937382,
+          "logResidual": null
+        },
+        {
+          "distance": 12,
+          "exposures": 2160000,
+          "fills": 0,
+          "observed": 0,
+          "predicted": 0.008261577142080274,
+          "logResidual": null
+        }
+      ],
+      "reason": "supported symmetric event-time approximation; residuals retained"
+    }
+  ],
+  "pooled": {
+    "units": "per exposed order-event; A events^-1; k ticks^-1",
+    "buckets": [
+      {
+        "distance": 1,
+        "exposures": 4173117,
+        "fills": 2046239
+      },
+      {
+        "distance": 2,
+        "exposures": 4175974,
+        "fills": 1789048
+      },
+      {
+        "distance": 3,
+        "exposures": 4182206,
+        "fills": 1450121
+      },
+      {
+        "distance": 4,
+        "exposures": 4192224,
+        "fills": 1151979
+      },
+      {
+        "distance": 5,
+        "exposures": 4211518,
+        "fills": 853805
+      },
+      {
+        "distance": 6,
+        "exposures": 4243379,
+        "fills": 554817
+      },
+      {
+        "distance": 7,
+        "exposures": 4288085,
+        "fills": 252825
+      },
+      {
+        "distance": 8,
+        "exposures": 4300270,
+        "fills": 169486
+      },
+      {
+        "distance": 9,
+        "exposures": 4314206,
+        "fills": 84979
+      },
+      {
+        "distance": 10,
+        "exposures": 4320000,
+        "fills": 0
+      },
+      {
+        "distance": 11,
+        "exposures": 4320000,
+        "fills": 0
+      },
+      {
+        "distance": 12,
+        "exposures": 4320000,
+        "fills": 0
+      }
+    ],
+    "includedDistances": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "supported": true,
+    "A": 1.0842197626393602,
+    "k": 0.40593944125791226,
+    "r2": 0.9433619892478766,
+    "residuals": [
+      {
+        "distance": 1,
+        "exposures": 4173117,
+        "fills": 2046239,
+        "observed": 0.49033827711995615,
+        "predicted": 0.7224704021435987,
+        "logResidual": -0.3875809388721396
+      },
+      {
+        "distance": 2,
+        "exposures": 4175974,
+        "fills": 1789048,
+        "observed": 0.4284145447265716,
+        "predicted": 0.48141852782953937,
+        "logResidual": -0.11664572272523088
+      },
+      {
+        "distance": 3,
+        "exposures": 4182206,
+        "fills": 1450121,
+        "observed": 0.34673590923067876,
+        "predicted": 0.32079348614131237,
+        "logResidual": 0.0777658509472916
+      },
+      {
+        "distance": 4,
+        "exposures": 4192224,
+        "fills": 1151979,
+        "observed": 0.2747894673567061,
+        "predicted": 0.21376090615925405,
+        "logResidual": 0.2511471017348639
+      },
+      {
+        "distance": 5,
+        "exposures": 4211518,
+        "fills": 853805,
+        "observed": 0.2027309392955224,
+        "predicted": 0.1424396908791874,
+        "logResidual": 0.3529609894787369
+      },
+      {
+        "distance": 6,
+        "exposures": 4243379,
+        "fills": 554817,
+        "observed": 0.13074886782443898,
+        "predicted": 0.09491476202221416,
+        "logResidual": 0.32029919685434516
+      },
+      {
+        "distance": 7,
+        "exposures": 4288085,
+        "fills": 252825,
+        "observed": 0.05895988535675016,
+        "predicted": 0.06324650098668441,
+        "logResidual": -0.07018250225376832
+      },
+      {
+        "distance": 8,
+        "exposures": 4300270,
+        "fills": 169486,
+        "observed": 0.039412874075348756,
+        "predicted": 0.042144338792341626,
+        "logResidual": -0.0670078483377301
+      },
+      {
+        "distance": 9,
+        "exposures": 4314206,
+        "fills": 84979,
+        "observed": 0.019697483152172148,
+        "predicted": 0.0280829020504646,
+        "logResidual": -0.3546700543838437
+      },
+      {
+        "distance": 10,
+        "exposures": 4320000,
+        "fills": 0,
+        "observed": 0,
+        "predicted": 0.018713056371863178,
+        "logResidual": null
+      },
+      {
+        "distance": 11,
+        "exposures": 4320000,
+        "fills": 0,
+        "observed": 0,
+        "predicted": 0.012469454835802321,
+        "logResidual": null
+      },
+      {
+        "distance": 12,
+        "exposures": 4320000,
+        "fills": 0,
+        "observed": 0,
+        "predicted": 0.0083090277083707,
+        "logResidual": null
+      }
+    ],
+    "reason": "supported symmetric event-time approximation; residuals retained"
+  },
+  "variance": 16.137253976952074,
+  "moves": 2160000,
+  "blockChoice": {
+    "events": 360,
+    "rationale": "Predeclared 360-event session scale; training generator regime persistence 0.91 (mean volatile run ~11 events), far shorter than 180/360/720-event sensitivity blocks. No validation/final tuning."
+  },
+  "limitations": "Exposure-conditioned synthetic intensity, not exchange arrivals. Zero-fill tail buckets excluded from log fit and no quotes permitted beyond the largest distance supported on both sides. Residuals/model mismatch retained."
+}
