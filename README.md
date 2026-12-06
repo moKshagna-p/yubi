@@ -122,5 +122,3 @@ Frozen experiment commands refuse to overwrite evidence and verify their recorde
 | `benchmarks/results/` | Recorded measurements, assumptions and provenance |
 
 [Architecture](docs/architecture.md) explains the execution paths. [Performance](PERFORMANCE.md) contains uncertainty, failed gates and historical engine benchmarks. [SUBMISSION.md](SUBMISSION.md) follows the assignment's eight-section, 800-word format. The [submission checklist](docs/submission-checklist.md) tracks the remaining freeze, access and coordinator steps.
-
-Problem 1 remains archived on [`feat/bond-pricing-engine`](https://github.com/moKshagna-p/yubi/tree/feat/bond-pricing-engine), at former `main` commit `551f24b270a0f369583f3326a0a75115d87a962c`. This checkout addresses Problem 3.
