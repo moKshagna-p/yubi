@@ -1,45 +1,63 @@
-**Submission Header:** Problem 3 – Adversarial Market-Making Agent
-**Candidate Name:** Mokshagna Reddy
-**Institution & Roll Identifier:** Vellore Institute Of Technology Chennai | 23BCE1997
-**GitHub Repository Link:** https://github.com/moKshagna-p/yubi (private; confirm reviewer access)
-**Target Commit Hash:** _[Fill the frozen implementation SHA before submission]_
+**Submission Header:** Problem 3 – Adversarial Market-Making Agent<br>
+**Candidate Name:** Mokshagna Reddy<br>
+**Institution & Roll Identifier:** Vellore Institute Of Technology Chennai | 23BCE1997<br>
+**GitHub Repository Link:** https://github.com/moKshagna-p/yubi<br>
+**Target Commit Hash:** `5c4f94bb9d4cf3c84cb94e3216c88b3832bffb86` (tested implementation). The final documentation snapshot SHA accompanies the coordinator submission.
 
 ## 1. Problem Definition
-Earn spreads from ordinary orders while limiting adverse-selection losses and inventory exposure. Sustained informed flow can make every trading width unprofitable; profitability is measured across unseen simulated markets, not promised in every regime.
+
+Earn spreads while controlling inventory and adverse selection. Measure profit, drawdown, costs and runtime together. Synthetic results cannot guarantee live returns.
 
 ## 2. Solution Approach with Use Case
-1. Run `make run`: build, test, print the held-out evaluation and open http://localhost:8000.
-2. Compare adaptive quotes with fixed 2-tick and tuned 4-tick baselines on identical orders.
-3. Change flow, seed, informed share and jump size; inspect P&L, inventory, drawdown and adverse fills.
 
-Before observing each order, width is `2 + round(1.5 × EWMA(|move|))`; EWMA weights the newest move by 0.2. Inventory shifts quotes one tick per three lots. Wider quotes during volatile bursts sacrifice fills to reduce toxic execution. A ±12-lot cap disables the exposed side.
+1. Run `make run`: build, test, evaluate and serve http://localhost:8000.
+2. Select experimental/incumbent quotes; compare fixed 2/4-tick baselines on identical tapes.
+3. Change market/seed controls; inspect P&L, inventory, drawdown and adverse fills.
+
+Default `withdraw-w16-b1-c3` adds causal markouts, learned training coverage, widening, withdrawal and bounded reduce-only quotes. A 16-fill window bounds memory; a three-event cooldown controls re-entry. The incumbent remains selectable.
 
 ## 3. User Interface Design
-React controls, KPI cards, P&L/inventory charts and a 500-seed comparison use Rust/Wasm. Initialization failures display an error. A separate loopback mock venue demonstrates fills, inventory limits and execution speed.
+
+Rust/Wasm provides controls, metrics, responsive P&L/inventory charts and 500 paired runs. Replay shows net marked value; benchmarks include closing costs. Keyboard inspection, tooltips, validation and loading errors are supported. React/comparison tools remain optional.
 
 ## 4. System Architecture & Technical Approach
-`src/domain/quoting.rs` shares quote math between the native sequential agent and replay. `src/domain/replay.rs` generates seeded LCG orders, regime changes, one-lot fills, cash/inventory ledgers and sample-statistic summaries. Quotes use completed events only; hidden market parameters never reach the strategy. `src/adapters/wasm.rs` exposes the replay through `web/src/wasm/market.ts` to the dashboard and CLI. The unchanged TypeScript replay is the parity oracle. Lockfiles and exact dependencies/base-image digests pin builds; README documents tool setup and the mock wire contract.
+
+Rust separates quoting, policy, seeded tapes and execution. Incumbent width is `2 + round(1.5 × EWMA(|move|))`, with newest-move weight 0.2 and one-tick skew/three lots. Policies receive completed observations without hidden informed labels or future orders.
+
+Integer quarter-tick accounting uses `netQ = cashQ + 4 × inventory × mid − feesQ`. Active/pending orders reserve capacity; liquidation charges remaining inventory once. Dashboard/benchmark assumptions are 0.5 tick/fill, one-event activation/cancel delays and a 2-tick close penalty/lot plus fee. Native stdio replaces immediately and matures confirmed fills next tick; delayed cancellations are unavailable.
+
+Sequential sessions avoid locks; owned Wasm buffers retain reference results. Dependencies/images/tools are pinned. Production needs no Node/pnpm/Python.
 
 ## 5. Invariants, Concurrency & Edge Conditions
-Tests enforce |inventory| ≤12, one-lot fills, fill/inventory reconciliation, cash + inventory × mid P&L, recomputed drawdown and deterministic seeds. Full Rust/Wasm points and ledgers match TypeScript exactly; aggregates match within 1e−10 across regimes, perturbed markets, both baselines and 32-bit seed boundaries.
 
-Both native agents face fragmented UTF-8, LF/CRLF, the 4,096-byte payload bound, malformed/nonfinite JSON, skipped sequences, unquoted fills, both caps and fresh-process recovery. Invalid input fails closed; accepted quotes flush immediately. Each process owns one sequential session; replays share no mutable state. Verification: 82 shared tests and Rust rounding tests pass.
+Enforce ±12 inventory, pending-order reservations, one-lot fills, fill/inventory reconciliation, fee/close identities and deterministic seeds. Independent TypeScript/native/Wasm ledgers match exactly; aggregate tolerances are 1e−10.
+
+Tests cover causal prefixes, estimator maturity/expiry, withdrawal, reduce-only actions, cancel/fill races, seed bounds, malformed/nonfinite JSON, UTF-8 and 4,096-byte framing. Invalid input fails closed; accepted quotes flush. 25 Rust/98 optional checks pass without skips; browser checks cover nine oracle cases, keyboard and mobile.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-Apple Silicon Mac15,12; macOS arm64; Rust 1.94.1 release/Wasm, Node 22.17.0, pnpm 10.13.1. Tuning seeds 1000–1499; evaluation 5000–5999, 360 orders/run, no fees/latency. Adaptive / fixed-2 / fixed-4 mean P&L (ticks):
 
-| Flow | Mean P&L | Maximum drawdown |
-|---|---|---|
-| Mixed | 367 / 207 / 403 | 731 / 2325 / 2424 |
-| Quiet | 614 / 522 / 632 | 111 / 400 / 371 |
-| Toxic | −4 / −738 / −292 | 825 / 4414 / 4012 |
+Frozen final evaluation: 5,000 sessions/regime, seeds 1000000–1004999, 360 events/session; training/validation are disjoint. Mean terminal net P&L, ticks/session:
 
-`pnpm -C web --silent benchmark:replay` alternates matched engine order. Two passes, each 32 paired 1,000-run batches/scenario, favor Wasm in every pair. Repeat mixed batch median: TypeScript 27.34 ms versus Wasm 5.79 ms. Full 361-point replay median/p99: 25.92/94.88 µs versus 11.46/15.00 µs (10,000 calls); transfer/object reconstruction included, initialization excluded. Native bounded-load throughput: Rust 1.01M versus TypeScript 344k quotes/s; p99 2.29 versus 8.22 ms. With 8 ms reader pauses: 206k versus 203k quotes/s; p99 10.69 versus 12.21 ms. PERFORMANCE.md gives figures, methods and reproduction commands.
+![Frozen terminal net P&L by regime with incumbent and finalist](docs/assets/performance/finalist-outcomes.png)
+
+| Flow | Incumbent | Finalist | Paired improvement 95% CI |
+|---|---:|---:|---|
+| Quiet | 416.33 | 439.94 | [21.86, 25.32] |
+| Mixed | 121.36 | 165.25 | [39.75, 48.11] |
+| Toxic | −269.36 | −15.04 | [243.89, 264.59] |
+
+10,000 paired session-bootstrap resamples preserve shared indices. Environment: Apple M3/Mac15,12, macOS arm64, Rust 1.94.1 release/Wasm, Node 22.17.0, pnpm 10.13.1. Mixed native offline p99: incumbent/finalist 84.83/312.00 µs for whole-response JSON transfer/parse; candidate per-quote latency is unmeasured.
+
+![Warm build and complete verification durations with cold limitation](docs/assets/performance/build-verification.png)
+
+Final AMD64 build/tests/image load: 142.46 seconds with warm caches; build plus smoke checks: 203.65 seconds. VM: 2 CPUs/2 GB, ARM64 host with AMD64 emulation. Historical cold run: 365.719 seconds, before integration. Final-source cold timing and three-minute compliance remain unverified. [Methods and records](PERFORMANCE.md).
 
 ## 7. Trade-Off Analysis & Scalability Limits
-Rules stay explainable; unseen markets test generalization. Fixed-4 earns more in default calm/mixed flow; adaptive improves risk, not universal profit. Replays transfer compact numeric arrays, preserving complete chart results without JSON. At 10× replay demand, JavaScript object reconstruction and main-thread rendering are likely bottlenecks; move batches to a worker if measured demand warrants it. Native pipes/reader pauses dominate execution throughput; partition independent sessions before changing per-quote flush semantics. Separate cost sensitivity deducts hypothetical per-fill haircuts; venue fees, queue priority, latency and multi-lot execution remain unmodeled.
 
-Official integration needs the venue specification/SDK and sandbox; reconnect/resync/cancellation and live opposing agents remain unverified. Full Docker initialization and the PDF's three-minute requirement remain unverified because Colima is full. Independent review remains outstanding.
+Quiet drawdown is 1.80× incumbent against a 1.10× ceiling; offline runtime gates failed and toxic mean remains negative. Default selection leaves this evidence unchanged. Independent review and venue/live-opponent compatibility remain outstanding.
+
+At 10× demand, main-thread simulation/SVG may bottleneck; measured demand would justify worker batches. Partition independent sessions under reader backpressure while preserving flushing. Venue fees, queue priority and multi-lot execution remain uncalibrated.
 
 ## 8. AI Assistance Audit Log
-Recorded utilities: OpenAI Codex and Claude Code; this audit uses GPT-6.1-Sol. Earlier engine versions require confirmation. An AI comparison omitted the stronger fixed-width baseline. Testing widths 1–12 exposed fixed-4's higher mean profit; adding it corrected the claim to risk-adjusted performance. An AI sweep also reused Node's cached strategy module; unique module paths exposed differing results and corrected tuning.
+
+OpenAI Codex only (candidate-confirmed); current audit: GPT-6.1-Sol. AI omitted the stronger baseline. A 1–12 width sweep exposed fixed-4 and corrected the profit claim. Intl formatting/regression checks fixed a reproduced half-even percentage error.

@@ -1,0 +1,83 @@
+{
+  "recordedAtUtc": "2026-12-06T07:33:55.349541+00:00",
+  "revision": "Measured before commit; the implementation commit identifies the tested application sources. Source hashes preserve the measurement inputs.",
+  "platform": "linux/amd64",
+  "hostArchitecture": "aarch64",
+  "vm": {
+    "cpus": 2,
+    "memoryBytes": 2054840320
+  },
+  "cacheState": "warm",
+  "buildSeconds": 142.462683,
+  "buildAndSmokeSeconds": 203.645957834,
+  "functionalPassed": true,
+  "allBuildInputsUnchanged": true,
+  "dockerfileSha256": "9415f32cec75a97461b90355c5cc9f6af9c9b95863589391682dbd88b529081a",
+  "image": {
+    "id": "sha256:ecd8a75cabfb5e072566800d377761a425cbcdcd4000165a3bca49ae2488bb7c",
+    "bytes": 22520917,
+    "user": "nginx",
+    "httpReadySeconds": 0.6858771250000046,
+    "elfMachine": 62
+  },
+  "checks": {
+    "rustUnit": 16,
+    "rustIntegration": 9,
+    "optionalComparison": 98,
+    "skipped": 0,
+    "integratedBrowserCases": 9
+  },
+  "coldHistorical": {
+    "startedAtUtc": "2026-12-06T06:54:41.930467+00:00",
+    "predatesDefaultIntegration": true,
+    "buildSeconds": 361.06100716699996,
+    "buildAndSmokeSeconds": 365.7193185,
+    "functionalPassed": true,
+    "underThreeMinutes": false
+  },
+  "limits": [
+    "Warm result is not a cold-build speedup or proof of the three-minute requirement.",
+    "HTTP readiness is not browser paint latency.",
+    "AMD64 tests execute through emulation on an ARM64 VM; native AMD64 throughput is unmeasured.",
+    "Independent review and finalist per-quote latency remain outstanding."
+  ],
+  "sourceHashes": {
+    "Dockerfile": "9415f32cec75a97461b90355c5cc9f6af9c9b95863589391682dbd88b529081a",
+    ".dockerignore": "c96640682d50ad1b996eae9a10a4741fc1d886c6ef278fc3bd7ed3981ba5f7d5",
+    "Cargo.toml": "d3abe30495d690efad28f188c40d528fe74ab5067daf100d3637ef1a5cfd3c6b",
+    "Cargo.lock": "c1718aba2b92dc67e0864475bf6d63445dc32f2a93c1170f7092c345be2253e5",
+    "rust-toolchain.toml": "83bbfa09682f05ce3db258799c980efab362f7bfa07b3b38dac06ec1eb84d4bb",
+    "deploy/nginx.conf": "eaf2f0fad660c8f382f75242b6cf3d5458469f85f7b14c0c7587c66821918801",
+    "tests/native.rs": "82214d9da713eb5182daf289003a52222dce92c748b35c448d3848f5b19d0a8b",
+    "src/lib.rs": "cfd969f1fdbf672cd0c9fbb3c65d5338e466213482cf11526b043bf1a178196d",
+    "src/main.rs": "add368c405ec6a42f6965d604e49f49b7a2d47b34b47fbe2e71254e3282500f7",
+    "src/bin/profit-replay.rs": "488f3b5d17bec85d1f94039b3c7d68026371fddf155959173e27e8ffecd2718d",
+    "src/bin/market-benchmark.rs": "f73fc4aeeb4042bab8a68dd3ee31e3650d17b32f95976c88a818658a5f6d064b",
+    "src/adapters/benchmark.rs": "9aad300430ce8c8d5da849fd20da81c7af4907dbe9bfd077d40e19c034bc191f",
+    "src/adapters/dashboard_browser.rs": "11cc1f319eb8b2ae1c55d07e487ae023905a49617c3d32e08f952f7a6aca95ee",
+    "src/adapters/mod.rs": "5be505b6ed460898ff901a8da3978694015891e353e6b068b6869f70fe049aaf",
+    "src/adapters/stdio.rs": "80d3969bee6b685f61270a79d6ecbd8c86f4c0ac599eefc5d487d6d79c503921",
+    "src/adapters/experiment.rs": "e0ef55a2c12557251efc3636ded93fe23c04f6dab48ca11d80925174be433dc1",
+    "src/adapters/dashboard.rs": "b0c349b9b733d4271c5a9d32e2512376a6fc2b63c7c929c0e6ccf8cfabe77bba",
+    "src/adapters/wasm.rs": "070d264d97abb8ec714b6b0bf0916c03b32d6a38e2ce85dd8cc4cfeda9633860",
+    "src/domain/strategy.rs": "3539370b60560d5c21d302c58736cd089aaf69e9230de46524d46b089988cbb5",
+    "src/domain/policy.rs": "5e0dfa13cb943b3033f5ce257e73ee5ecadea1f71b3b84f4bae95e7f9396750e",
+    "src/domain/execution.rs": "598e3568f78cdce671c38ae072389b14355f0d221112816c2b41c3c55ebab0cc",
+    "src/domain/mod.rs": "c739c96b07b65584a76e6a6204828d3fdff4e3a8bc399cd20f1259fed91d89d0",
+    "src/domain/replay_tests.rs": "9cb9bc9389f26ac375bb6a3163f2d2b2fb0e2918cbc14b406e51fb49a8e0d2ba",
+    "src/domain/finalist-policy.json": "2ae7443d496d50727eb179331edef07ffda3c8f566466449d0a45a1523522fec",
+    "src/domain/quoting.rs": "cad2bbaaac82921ca72f71db65e26663c9aeae9390590a1882d9d7f80d1f0db5",
+    "src/domain/replay.rs": "01dc7ef9281c46c38edf4d80c08c42a67098cdd132246830bddbcc23b6b57a31",
+    "scripts/build-wasm.sh": "740ad79adfb82f0e10d6726f774b28cefe8adb027a90327c5af6abf71c21dd5c",
+    "scripts/build-dashboard.sh": "f594a6817f04daab9f9259c6e9dc999848f3cc3d80457ef00e630cd805b7ef53",
+    "web/rust/index.html": "471ec0cdc6f070a2e0db1f28ce7f8036f64990bbe0a3b4b5f6299e2391d227af",
+    "web/rust/dashboard.css": "7d5c22c9a219329b8d35eff4ebbaf501a318b8ec95227c6de15cac50477fcee1",
+    "web/rust/dashboard.html": "263f0ded6146241e28a6400bef1d3a2c914cfe1ebff2f0ca656ca61c8528eb91",
+    "web/rust/fonts/LICENSE": "f4188e74621b3efe8ed0acfac37ae0476d58233db1f8a535b973ddeb517bf436",
+    "web/rust/fonts/geist-mono.woff2": "684ad5b531f81d43c1e8c7038262d5db7cdc1f68006e04d6c7769efa8d33c8cc",
+    "web/rust/fonts/geist.woff2": "19f9c92546aa300c312235e3125af1b81394d8db9a4bc4a425cd5b641d2d54e1",
+    "tests/fixtures/held-out-benchmark.json": "36122d3d425a0569aa11c59e3a618e13530d34fc22d56e178fcdffda889a0953",
+    "tests/fixtures/held-out-benchmark.txt": "c1dbf08182ece49dc107862bb80c705b6485b0c43c599ae1bae5dfafb64ee8e0"
+  },
+  "implementationCommit": "5c4f94bb9d4cf3c84cb94e3216c88b3832bffb86"
+}

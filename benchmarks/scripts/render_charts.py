@@ -2,6 +2,7 @@
 import json
 import math
 from pathlib import Path
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -103,5 +104,125 @@ def main():
         print(OUT / name)
 
 
+def submission_charts():
+    """Evaluator-facing figures from frozen results, without rerunning experiments."""
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+
+    final = load("profit-v1/final.json")
+    runtime = load("profit-v1/runtime.json")
+    build = load("build-verification-2026-12-06.json")
+    finalist = final["finalist"]
+    modes = ["quiet", "mixed", "stress"]
+    labels = ["Quiet", "Mixed", "Toxic"]
+    teal, blue, amber, muted = "#27cbb6", "#3975f6", "#ffb65b", "#9299a6"
+    plt.rcParams.update({"figure.facecolor": "#090b10", "axes.facecolor": "#090b10", "savefig.facecolor": "#090b10", "font.size": 12})
+    assert final["split"] == {"firstSeed": 1000000, "runs": 5000}
+    assert final["gates"]["drawdown"] is False
+    assert build["cacheState"] == "warm" and build["functionalPassed"]
+
+    def canvas(title, subtitle, height=7.2):
+        fig = plt.figure(figsize=(14, height))
+        fig.text(.065, .945, "YUBI  /  ENGINEERING EVIDENCE", color=teal, fontsize=10, weight="bold")
+        fig.text(.065, .865, title, fontsize=25, weight="bold")
+        fig.text(.065, .815, subtitle, fontsize=11, color=muted)
+        return fig
+
+    def clean(ax):
+        for spine in ax.spines.values():
+            spine.set_visible(False)
+        ax.tick_params(length=0, pad=12)
+        ax.xaxis.grid(True, color="#20252f", linewidth=.7)
+        ax.set_axisbelow(True)
+
+    def legend(fig, items):
+        fig.legend(handles=[Patch(color=c, label=l) for c, l in items], loc="upper left", bbox_to_anchor=(.055, .77), ncol=len(items), frameon=False, fontsize=11, handlelength=1.3, columnspacing=2.5)
+
+    def finish(fig, name, lines):
+        for i, line in enumerate(lines):
+            fig.text(.065, .115 - i * .035, line, fontsize=10, color=muted)
+        fig.savefig(OUT / name, dpi=160)
+        plt.close(fig)
+        assert (OUT / name).stat().st_size > 1000
+        print(OUT / name)
+
+    fig = canvas("Selective quoting, measured on held-out flow", "Mean terminal net P&L · ticks per session · higher is better")
+    legend(fig, [(teal, "Incumbent"), (blue, "Frozen finalist · selected default")])
+    ax = fig.add_axes([.15, .25, .78, .43])
+    for i, mode in enumerate(modes):
+        rows = final["summaries"][mode]
+        for offset, key, color in [(-.15, "incumbent", teal), (.15, finalist, blue)]:
+            value = rows[key]["mean"]
+            assert math.isfinite(value)
+            ax.barh(i + offset, value, height=.23, color=color, zorder=3)
+            ax.text(value + (10 if value >= 0 else -10), i + offset, f"{value:,.2f}", va="center", ha="left" if value >= 0 else "right", fontsize=13)
+        delta = rows[finalist]["mean"] - rows["incumbent"]["mean"]
+        ax.text(630, i, f"Δ {delta:+.2f}", va="center", ha="right", fontsize=11, color=muted)
+    ax.set_yticks(range(3), labels)
+    ax.set_ylim(2.55, -.55)
+    ax.set_xlim(-390, 660)
+    ax.set_xticks([-250, 0, 250, 500])
+    ax.axvline(0, color="#727b8a", linewidth=1)
+    clean(ax)
+    finish(fig, "finalist-outcomes.png", ["5,000 frozen final sessions/regime · seeds 1,000,000–1,004,999 · 360 events/session · paired tapes.", "0.5 tick/fill · activation/cancel delay 1 event · terminal close 2 ticks/lot plus fee. Toxic mean remains negative."])
+
+    fig = canvas("The risk gate that did not pass", "Worst within-session drawdown ratio · finalist ÷ incumbent · lower is better")
+    ax = fig.add_axes([.15, .25, .78, .43])
+    for i, mode in enumerate(modes):
+        rows = final["summaries"][mode]
+        a, b = rows[finalist]["maxDrawdown"], rows["incumbent"]["maxDrawdown"]
+        ratio = a / b
+        ax.barh(i, ratio, height=.34, color=amber if ratio > 1.1 else blue, zorder=3)
+        ax.text(ratio + .045, i, f"{ratio:.2f}×", va="center", fontsize=14)
+        ax.text(2.55, i, f"{a:,.2f} / {b:,.2f} ticks", va="center", ha="right", fontsize=10, color=muted)
+    ax.axvline(1.1, color=amber, linestyle=(0, (4, 4)), linewidth=1.3)
+    ax.text(1.13, -.6, "1.10× ceiling", fontsize=11, color=amber)
+    ax.set_yticks(range(3), labels)
+    ax.set_ylim(2.55, -.75)
+    ax.set_xlim(0, 2.6)
+    ax.set_xticks([0, .5, 1, 1.5, 2, 2.5], ["0", "0.5×", "1.0×", "1.5×", "2.0×", "2.5×"])
+    clean(ax)
+    finish(fig, "finalist-risk-gate.png", ["Quiet drawdown: 1.80× against a frozen 1.10× ceiling. User-selected default does not mean promotion gates passed.", "Same 5,000 final sessions/regime and terminal-close assumptions as the P&L figure; observed extremes are not future bounds."])
+
+    fig = canvas("Offline runtime remains a failed gate", "Mixed-flow p99 · whole 360-event replay response · µs · lower is better")
+    legend(fig, [(teal, "Incumbent"), (blue, "Frozen finalist")])
+    ax = fig.add_axes([.15, .27, .78, .4])
+    for i, engine in enumerate(["native", "wasm"]):
+        rows = runtime["timings"]["mixed"][engine]
+        for offset, key, color in [(-.14, "incumbent", teal), (.14, "candidate", blue)]:
+            value = rows[key]["p99Us"]
+            ax.barh(i + offset, value, height=.22, color=color, zorder=3)
+            ax.text(value - 4 if key == "incumbent" else value + 5, i + offset, f"{value:.2f}", va="center", ha="right" if key == "incumbent" else "left", color="#07100e" if key == "incumbent" else "#ededed", fontsize=13)
+        ceiling = rows["incumbent"]["p99Us"] * 1.2
+        ax.vlines(ceiling, i-.32, i+.32, color=amber, linestyle=(0, (3, 3)), linewidth=1.4, zorder=4)
+    ax.set_yticks([0, 1], ["Native JSON", "Wasm JSON"])
+    ax.set_ylim(1.55, -.55)
+    ax.set_xlim(0, 415)
+    ax.set_xticks([0, 100, 200, 300, 400])
+    clean(ax)
+    fig.legend(handles=[Line2D([0], [0], color=amber, linestyle="--", label="Frozen p99 ceiling: 1.20× incumbent")], loc="upper left", bbox_to_anchor=(.055, .21), frameon=False, fontsize=10)
+    finish(fig, "finalist-runtime.png", ["10,000 samples/policy/engine/regime · 200 warmups · alternating order · JSON transfer/parse included · Apple M3.", "All six regime/engine runtime comparisons failed. These are offline responses, not native per-quote latency measurements."])
+
+    fig = canvas("A verified build, with the cache state explicit", "AMD64 image on a 2-CPU / 2-GB ARM64 VM · 6 December 2026", height=6.8)
+    seconds = build["buildSeconds"]
+    total = build["buildAndSmokeSeconds"]
+    for x, value, label in [(.065, f"{seconds:.2f} s", "WARM BUILD + TESTS + IMAGE LOAD"), (.39, f"{total:.2f} s", "BUILD + RUNTIME VERIFICATION"), (.735, "25 + 98", "RUST + OPTIONAL CHECKS PASSED")]:
+        fig.text(x, .64, value, fontsize=31, weight="bold")
+        fig.text(x, .59, label, fontsize=9, color=muted)
+    ax = fig.add_axes([.065, .33, .86, .13])
+    ax.barh(0, seconds, color=blue, height=.52)
+    ax.barh(0, total-seconds, left=seconds, color=teal, height=.52)
+    ax.text(seconds/2, 0, f"Build  {seconds:.2f} s", va="center", ha="center", fontsize=12, weight="bold")
+    ax.text(seconds+(total-seconds)/2, 0, f"Verify  {total-seconds:.2f} s", va="center", ha="center", fontsize=11, color="#07100e", weight="bold")
+    ax.set_xlim(0, total)
+    ax.axis("off")
+    finish(fig, "build-verification.png", ["Warm caches. This does not establish cold-build speedup or the three-minute cold initialization requirement.", f"Last cold run: {build['coldHistorical']['buildAndSmokeSeconds']:.3f} s, before default integration. Final-source cold timing remains unverified."])
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--submission"]:
+        submission_charts()
+    elif not sys.argv[1:]:
+        main()
+    else:
+        raise SystemExit("Usage: render_charts.py [--submission]")
